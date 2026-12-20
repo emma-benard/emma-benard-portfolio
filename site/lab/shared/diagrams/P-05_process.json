@@ -1,0 +1,259 @@
+{
+ "id": "P-05_process",
+ "project": "P-05",
+ "level": "detail",
+ "type": "swimlane",
+ "title": "P-05 · Executive action tracker: AI extracts, a human approves twice, code does the rest",
+ "subtitle": "Built after interviewing 7 executives: actions were scattered across 6 places and typed 2-3 times. Now one append-only tracker feeds 4 views and a Slack recap.",
+ "sourceImage": "d-15_P-05_process.png",
+ "blocks": [
+  {
+   "kind": "lanes",
+   "lanes": [
+    {
+     "id": "cos",
+     "label": "CHIEF OF STAFF",
+     "role": "human"
+    },
+    {
+     "id": "ai",
+     "label": "AI",
+     "note": "Gemini in Sheets",
+     "role": "ai"
+    },
+    {
+     "id": "code",
+     "label": "CODE + SHEET",
+     "note": "formulas · Apps Script",
+     "role": "code"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "meeting-ends",
+     "lane": "cos",
+     "col": 1,
+     "label": "Meeting ends",
+     "detail": "transcript emailed",
+     "role": "neutral",
+     "shape": "start"
+    },
+    {
+     "id": "run-prompt",
+     "lane": "cos",
+     "col": 2,
+     "n": "1",
+     "label": "Run the prompt",
+     "detail": "agenda + transcript",
+     "role": "human",
+     "shape": "box"
+    },
+    {
+     "id": "cross-check",
+     "lane": "ai",
+     "col": 3,
+     "n": "2",
+     "label": "Cross-check",
+     "detail": "transcript vs agenda\nfix names, speakers",
+     "role": "ai",
+     "shape": "box"
+    },
+    {
+     "id": "owner-unclear",
+     "lane": "ai",
+     "col": 4,
+     "label": "Owner unclear?",
+     "detail": "",
+     "role": "ai",
+     "shape": "decision"
+    },
+    {
+     "id": "answer",
+     "lane": "cos",
+     "col": 4,
+     "label": "Answer the",
+     "detail": "AI's question",
+     "role": "human",
+     "shape": "box"
+    },
+    {
+     "id": "decision-action",
+     "lane": "ai",
+     "col": 5,
+     "n": "3",
+     "label": "Decision or Action?",
+     "detail": "1 row per commitment\n9 exact columns",
+     "role": "ai",
+     "shape": "box"
+    },
+    {
+     "id": "approve",
+     "lane": "cos",
+     "col": 6,
+     "n": "4",
+     "badge": "CHECKPOINT",
+     "label": "Approve the preview table",
+     "detail": "",
+     "role": "check",
+     "shape": "box"
+    },
+    {
+     "id": "append",
+     "lane": "code",
+     "col": 7,
+     "n": "5",
+     "label": "Append rows only",
+     "detail": "dates normalized\nFR / US formats",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "live-tracker",
+     "lane": "code",
+     "col": 8,
+     "n": "6",
+     "label": "Live tracker",
+     "detail": "4 views\n58 items so far",
+     "role": "output",
+     "shape": "box"
+    },
+    {
+     "id": "send-recap",
+     "lane": "cos",
+     "col": 9,
+     "n": "7",
+     "badge": "CHECKPOINT",
+     "label": "Click 'Send recap'",
+     "detail": "",
+     "role": "check",
+     "shape": "box"
+    },
+    {
+     "id": "build-recap",
+     "lane": "code",
+     "col": 10,
+     "n": "8",
+     "label": "Build recap",
+     "detail": "new + overdue by owner",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "slack-recap",
+     "lane": "code",
+     "col": 11,
+     "n": "9",
+     "label": "Slack recap",
+     "detail": "executive channel",
+     "role": "output",
+     "shape": "end"
+    }
+   ],
+   "edges": [
+    {
+     "from": "meeting-ends",
+     "to": "run-prompt",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "run-prompt",
+     "to": "cross-check",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "cross-check",
+     "to": "owner-unclear",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "owner-unclear",
+     "to": "answer",
+     "label": "yes",
+     "style": "solid"
+    },
+    {
+     "from": "owner-unclear",
+     "to": "decision-action",
+     "label": "no",
+     "style": "solid"
+    },
+    {
+     "from": "answer",
+     "to": "decision-action",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "decision-action",
+     "to": "approve",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "approve",
+     "to": "append",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "append",
+     "to": "live-tracker",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "live-tracker",
+     "to": "send-recap",
+     "label": "any time",
+     "style": "dashed"
+    },
+    {
+     "from": "send-recap",
+     "to": "build-recap",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "build-recap",
+     "to": "slack-recap",
+     "label": "",
+     "style": "solid"
+    }
+   ]
+  },
+  {
+   "kind": "legend",
+   "items": [
+    {
+     "role": "human",
+     "label": "Human step"
+    },
+    {
+     "role": "ai",
+     "label": "AI step"
+    },
+    {
+     "role": "code",
+     "label": "Code step"
+    },
+    {
+     "role": "check",
+     "label": "Checkpoint"
+    },
+    {
+     "role": "output",
+     "label": "Output"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Gemini in Sheets · Google Sheets formulas · Apps Script · Slack Workflow Builder",
+   "role": "neutral"
+  }
+ ],
+ "notes": "Schema extensions: lanes[].note (lane sub-label), nodes[].n (numbered circles 1-9), nodes[].badge (CHECKPOINT tags on steps 4 and 7). 'Meeting ends' is a solid dark-navy box (a trigger, not in the legend), so role neutral + shape start. 'Answer the' / 'AI's question' is kept as label/detail because the drawing bolds only the first half; titles bolded over two lines ('Owner' / 'unclear?', 'Approve the' / 'preview table', 'Click' / ''Send recap'') are joined into one label. The footer line is in the SVG/PNG only, not the drawio. Public version (external.txt p.38) has the same wording, including '58 items so far'."
+}

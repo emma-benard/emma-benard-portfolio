@@ -1,0 +1,105 @@
+{
+ "id": "T-08_simple",
+ "project": "T-08",
+ "level": "simple",
+ "type": "steps",
+ "title": "T-08 · US sales closing assistant: up to 5 priorities in Slack every morning",
+ "subtitle": "Built with the head of IT, a sales manager and the CEO. Five at most, so reps act on every one.",
+ "sourceImage": "d-10_T-08_simple.png",
+ "blocks": [
+  {
+   "kind": "lanes",
+   "lanes": [
+    {
+     "id": "flow",
+     "label": "",
+     "role": "neutral"
+    },
+    {
+     "id": "aside",
+     "label": "",
+     "role": "neutral"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "read",
+     "lane": "flow",
+     "col": 1,
+     "label": "1 · Every morning, the agent reads 4 sources",
+     "detail": "Salesforce · Gmail · Slack · calendar",
+     "role": "ai",
+     "shape": "box"
+    },
+    {
+     "id": "keep",
+     "lane": "flow",
+     "col": 2,
+     "label": "2 · Keeps the 5 most urgent actions",
+     "detail": "each with a next step",
+     "role": "ai",
+     "shape": "box"
+    },
+    {
+     "id": "slack",
+     "lane": "flow",
+     "col": 3,
+     "label": "3 · The rep gets them in Slack",
+     "detail": "at the time they chose",
+     "role": "output",
+     "shape": "box"
+    },
+    {
+     "id": "ask",
+     "lane": "flow",
+     "col": 4,
+     "label": "4 · The rep asks for a brief or a draft",
+     "detail": "drafts only, never sent alone",
+     "role": "human",
+     "shape": "box"
+    },
+    {
+     "id": "detour",
+     "lane": "aside",
+     "col": 3,
+     "label": "Why the detour? The agent can't post to Slack.",
+     "detail": "So it emails the rep; a Gmail rule and a script every 15 minutes pass it to Slack.",
+     "role": "data",
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "read",
+     "to": "keep",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "keep",
+     "to": "slack",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "slack",
+     "to": "ask",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "slack",
+     "to": "detour",
+     "label": "",
+     "style": "dashed"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Gemini Enterprise agent · Salesforce · Gmail · Slack · Google Calendar",
+   "role": "neutral"
+  }
+ ],
+ "notes": "The drawing is a plain 4-step row with one grey dashed call-out below step 3, not a swimlane. 'lanes' is used only to hold that call-out and its dashed link: the two unlabelled lanes are the drawing's two rows. The call-out is wide (centred under step 3, spanning roughly steps 2.5 to 4.5); col 3 is its centre. Its grey colour maps to role 'data' by the colour rule, though it is an explanatory note rather than a data store. Step numbers are part of Emma's box text, so they stay in the label. Footer line is in the SVG and PNG but not in the .drawio; taken from the SVG."
+}

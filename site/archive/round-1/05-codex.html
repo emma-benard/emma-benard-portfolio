@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Emma Benard, a sheet of studies: 19 projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#6F8696; --ink:#1B1714; --chalk:#FBF7EC; --red:#742114;
+  --hair:rgba(27,23,20,.5); --faint:rgba(27,23,20,.24);
+  --disp:"IM Fell English","Iowan Old Style",Georgia,serif;
+  --text:"Alegreya Sans","Gill Sans","Trebuchet MS",sans-serif;
+  --laid:repeating-linear-gradient(90deg,rgba(27,23,20,.03) 0 1px,transparent 1px 5px);
+}
+*{box-sizing:border-box}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+html.locked{overflow:hidden}
+body{margin:0;color:var(--ink);background:var(--paper) var(--laid);font:500 1.0625rem/1.55 var(--text);text-rendering:optimizeLegibility;overflow-wrap:break-word}
+h1,h2,h3,p,dl,dd,ol,ul,figure,blockquote{margin:0;padding:0}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-wrap:balance}
+p,dd,li{text-wrap:pretty}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-color:var(--chalk);text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--chalk);outline-offset:3px}
+.note{font-family:var(--disp);font-style:italic}
+.num{font-variant-numeric:lining-nums tabular-nums}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* drawn figures: three tones only */
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.fig path{fill:none;stroke:var(--ink);stroke-width:var(--sw,1.15);stroke-linejoin:round}
+.fig .cn{stroke-width:var(--sc,.7);opacity:.5;transition:opacity .2s ease-out}
+.fig .wh{stroke:var(--chalk);stroke-width:var(--sh,2)}
+.fig text{font:italic 5px var(--disp);fill:var(--ink)}
+.fig.draw .s{stroke-dasharray:1 1;stroke-dashoffset:1;animation:trace .3s cubic-bezier(.2,.7,.3,1) var(--d,0ms) forwards}
+.fig.draw text{opacity:0;animation:appear .25s ease-out var(--d,0ms) forwards}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+
+/* prints tipped in on white */
+.kit-media,.pr{background:var(--chalk);border:1px solid var(--hair);box-shadow:3px 4px 0 rgba(27,23,20,.16)}
+.kit-media{padding:12px 12px 10px}
+.kit-media figcaption{font:italic 1.05rem/1.3 var(--disp);padding-top:9px}
+.kit-media img{transition:opacity .15s ease-out}
+.kit-media img:hover{opacity:.86}
+
+main{max-width:1360px;margin:0 auto;padding:0 40px 120px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;padding:26px 0 18px;border-bottom:1px solid var(--hair)}
+.top h1{font-size:1.7rem;line-height:1.1}
+.top p{font-size:1rem}
+.who{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap}
+.links{display:flex;gap:22px;list-style:none}
+
+/* title sheet: 61.8 / 38.2 */
+.title{display:grid;grid-template-columns:61.8fr 38.2fr;position:relative;border-bottom:1px solid var(--hair)}
+.title::before{content:"";position:absolute;left:61.8%;top:0;bottom:0;border-left:1px solid var(--faint)}
+.title-l{padding:52px 48px 52px 0;min-width:0}
+.title-r{padding:36px 0 44px 48px;min-width:0}
+.headline{font:400 1.5rem/1.25 var(--disp);margin-bottom:22px;max-width:30em}
+.mirror{display:block;font:italic clamp(2.3rem,5.2vw,4.6rem)/1.05 var(--disp);color:var(--chalk);max-width:13em;text-wrap:balance}
+.mirror span{display:block;transform:scaleX(-1);transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.mirror[aria-pressed="true"] span{transform:none}
+.hint{font-size:1rem;margin-top:14px}
+.sub{font-size:1.3rem;line-height:1.4;max-width:34em;margin-top:30px}
+.intro{max-width:38em;margin-top:20px}
+.intro p+p{margin-top:.8em}
+.index.fig{max-width:290px;--sw:.8;--sc:.5;--sh:1.5}
+.index text{font:400 12px var(--disp)}
+.index-cap{margin:10px 0 16px;font-size:1.2rem;line-height:1.3}
+.pillars{list-style:none;border-top:1px solid var(--hair)}
+.pillars button{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;width:100%;padding:11px 6px;border-bottom:1px solid var(--faint);align-items:baseline;transition:background-color .15s ease-out}
+.pillars button:hover{background:rgba(251,247,236,.14)}
+.pillars .r{font:400 1.35rem/1 var(--disp)}
+.pillars button:hover .t{text-decoration:underline;text-decoration-color:var(--chalk);text-decoration-thickness:2px;text-underline-offset:.2em}
+
+.reading{display:grid;grid-template-columns:61.8fr 38.2fr;padding:32px 0 42px}
+.reading>div{padding-right:48px;min-width:0}
+.reading>div+div{padding:0 0 0 48px}
+.reading h2,.band h2{font-size:1.5rem;margin-bottom:8px}
+.reading p{max-width:40em}
+.key{display:inline-block;width:.8em;height:.8em;vertical-align:-.05em}
+.key path,.star path{stroke:var(--red);stroke-width:2.6;fill:none}
+
+/* the sheets */
+.sheet{border:1px solid var(--ink);margin-bottom:56px;background:var(--laid)}
+.sheet:focus{outline:none}
+.sheet-head{display:grid;grid-template-columns:23.6fr 76.4fr;align-items:end;border-bottom:1px solid var(--hair)}
+.sheet-head .roman{font:400 clamp(3.4rem,6vw,5.4rem)/.9 var(--disp);color:var(--chalk);padding:22px 24px 14px}
+.sheet-head .ht{padding:22px 24px 16px;border-left:1px solid var(--faint);min-width:0}
+.sheet-head h2{font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.12}
+.sheet-head p{max-width:44em;margin-top:4px}
+.sheet-body{display:grid;grid-template-columns:23.6fr 76.4fr}
+.sheet.flip .sheet-body{grid-template-columns:76.4fr 23.6fr}
+.sheet.flip .margin{order:2;border-left:1px solid var(--faint);border-right:0}
+.margin{padding:22px 24px 26px;border-right:1px solid var(--faint);display:flex;flex-direction:column;gap:24px;min-width:0}
+.margin h3{font:500 1rem/1.3 var(--text)}
+.mnote summary{font:italic 1.2rem/1.28 var(--disp);cursor:pointer;text-wrap:balance}
+.mnote summary:hover{text-decoration:underline;text-decoration-color:var(--chalk);text-decoration-thickness:2px;text-underline-offset:.18em}
+.mnote p{font-size:1rem;line-height:1.5;margin-top:10px;padding-left:12px;border-left:1px solid var(--hair)}
+.ref{font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;font-variant-numeric:lining-nums}
+.ref:hover{text-decoration-color:var(--chalk);text-decoration-thickness:2px}
+
+.field{position:relative;display:grid;grid-template-columns:38.2fr 23.6fr 38.2fr;grid-auto-flow:row dense;grid-auto-rows:minmax(150px,auto);min-width:0}
+.arm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.arm line{stroke:var(--ink);stroke-opacity:.2;stroke-width:1;vector-effect:non-scaling-stroke}
+.arm .v50{display:none}
+.study{position:relative;grid-column:var(--col);grid-row:span var(--span);padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;align-self:stretch;width:100%;min-width:0;transition:background-color .18s ease-out,box-shadow .18s ease-out}
+.study:hover,.study:focus-visible{background:rgba(251,247,236,.13);box-shadow:inset 0 0 0 1px var(--ink)}
+.study:hover .cn,.study:focus-visible .cn{opacity:1}
+.study:hover .go,.study:focus-visible .go{text-decoration-color:var(--chalk);text-decoration-thickness:2px}
+.study:hover .pr,.study:focus-visible .pr{transform:translate(-1px,-2px)}
+.study .pics{display:flex;gap:14px;align-items:flex-start}
+.study .fig{display:block;flex:0 0 118px;width:118px}
+.pr{display:block;flex:1 1 0;min-width:0;padding:5px;transition:transform .18s ease-out}
+.study .pr img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top;cursor:pointer;background:#fff}
+.study .tx{display:block;min-width:0}
+.study .id{display:block;font-weight:700;font-size:.95rem;letter-spacing:.02em}
+.study .nm{display:block;font:400 1.4rem/1.15 var(--disp)}
+.study .st{display:block;font:400 1.75rem/1.1 var(--disp);color:var(--chalk);margin-top:8px}
+.study .sl{display:block;font-size:.95rem;line-height:1.35;margin-top:2px}
+.study .ol{display:block;font-size:1rem;line-height:1.42;margin-top:8px;max-width:30em}
+.study .go{display:inline-block;margin-top:10px;font-weight:700;font-size:.98rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.study .star{position:absolute;top:10px;right:10px;width:15px;height:15px}
+.sz-L .fig{flex-basis:44%;width:44%;max-width:230px;--sw:.9;--sc:.55;--sh:1.7}
+.sz-L .pics.solo .fig{flex-basis:230px;width:min(100%,230px)}
+.sz-L .nm{font-size:1.8rem}
+.sz-L .st{font-size:2.4rem}
+.sz-S{flex-direction:row;gap:8px}
+.sz-S .tx{writing-mode:vertical-rl;transform:rotate(180deg);flex:none;max-height:210px;align-self:flex-start}
+.sz-S .id{display:inline;margin-bottom:.5em}
+.sz-S .nm{display:inline;font-size:1.15rem}
+.sz-S .col{display:block;flex:1 1 0;min-width:0;max-width:170px}
+.sz-S .fig{width:100%;flex:none}
+.sz-S .pr{margin-top:10px}
+.sz-S .st{font-size:1.5rem}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .study:hover .wh{stroke-dasharray:1 1;animation:trace .5s cubic-bezier(.2,.7,.3,1)}
+}
+
+/* how it fits together */
+.band{border-top:1px solid var(--ink);padding:30px 0 56px}
+.band .lead{max-width:44em;margin-bottom:22px}
+.zoomhint{font-size:1.05rem;margin:0 0 14px}
+.ov{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ov>:first-child{grid-column:1/-1}
+
+/* verso */
+.verso{border-top:1px solid var(--ink);padding-top:30px;display:grid;grid-template-columns:38.2fr 61.8fr}
+.verso h2{font-size:2.1rem;line-height:1.1;padding-right:40px}
+.verso .lead{margin-top:10px;padding-right:40px;max-width:24em}
+.verso-r{border-left:1px solid var(--faint);padding-left:48px;min-width:0}
+.int{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px}
+.int dt{font:italic 1.2rem/1.2 var(--disp)}
+.facts{display:grid;grid-template-columns:1.3fr 1.3fr .6fr;gap:28px 36px;margin-top:34px;padding-top:22px;border-top:1px solid var(--faint)}
+.facts h3{font:italic 1.1rem/1.2 var(--disp);margin-bottom:6px}
+.facts ul{list-style:none;font-size:1rem;line-height:1.4}
+.facts li+li{margin-top:6px}
+.gloss{margin-top:30px;padding-top:18px;border-top:1px solid var(--faint)}
+.gloss summary{font:italic 1.25rem/1.3 var(--disp);cursor:pointer}
+.gloss summary:hover{text-decoration:underline;text-decoration-color:var(--chalk);text-decoration-thickness:2px;text-underline-offset:.18em}
+.gloss dl{columns:2;column-gap:40px;margin-top:14px;font-size:1rem;line-height:1.42}
+.gloss dl div{break-inside:avoid;padding-bottom:12px}
+.gloss dt{font-weight:700}
+.sign{margin-top:44px;display:flex;gap:12px 28px;align-items:baseline;flex-wrap:wrap}
+.sign a{font:400 1.6rem/1.1 var(--disp)}
+
+/* project sheet */
+#pv{position:fixed;inset:0;z-index:20;overflow-y:auto;background:var(--paper) var(--laid);overscroll-behavior:contain}
+#pv[hidden]{display:none}
+#pv.in{animation:appear .22s ease-out}
+.pv-bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px 40px;background:var(--paper);border-bottom:1px solid var(--ink)}
+.pv-bar button{padding:6px 0;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.pv-bar button:hover{text-decoration-color:var(--chalk);text-decoration-thickness:2px}
+.pv-bar .sp{flex:1}
+.pv-wrap{max-width:1360px;margin:0 auto;padding:0 40px 120px}
+.pv-grid{display:grid;grid-template-columns:38.2fr 61.8fr;position:relative}
+.pv-grid::before{content:"";position:absolute;left:38.2%;top:0;bottom:0;border-left:1px solid var(--faint)}
+.pv-fig{padding:34px 44px 40px 0;align-self:start;position:sticky;top:52px;min-width:0}
+.pv-fig .fig{width:min(100%,44vh,420px);--sw:.55;--sc:.34;--sh:1.05}
+.pv-cap{font-size:1.02rem;line-height:1.35;margin-top:10px;max-width:24em}
+.pv-stat{font:400 clamp(2.4rem,4.2vw,3.8rem)/1.02 var(--disp);color:var(--chalk);margin-top:24px}
+.pv-sl{max-width:22em;margin-top:6px}
+.pv-ba{margin-top:20px;border-top:1px solid var(--hair);max-width:26em}
+.pv-ba div{display:grid;grid-template-columns:4.6em 1fr;padding:9px 0;border-bottom:1px solid var(--faint)}
+.pv-ba dt,.pv-meta dt{font:italic 1.05rem/1.5 var(--disp)}
+.pv-notes{padding:34px 0 20px 48px;min-width:0}
+.pv-id{font-size:1rem}
+.pv-id b{font-weight:700;letter-spacing:.02em}
+.pv-notes h1{font-size:clamp(1.9rem,3.5vw,3.1rem);line-height:1.06;margin:6px 0 14px;max-width:18em}
+.pv-one{font-size:1.3rem;line-height:1.4;max-width:32em}
+.pv-meta{margin:26px 0 10px;border-top:1px solid var(--hair);max-width:44em}
+.pv-meta div{display:grid;grid-template-columns:5em 1fr;padding:7px 0;border-bottom:1px solid var(--faint)}
+.pv-sec{margin-top:26px;max-width:40em}
+.pv-sec h2,.pv-media h2{font:italic 1.3rem/1.2 var(--disp);margin-bottom:4px}
+.pv-sec p{font-size:1.09rem;line-height:1.6}
+.pv-sec ul{list-style:none;columns:2;column-gap:32px;font-size:1rem;line-height:1.4}
+.pv-sec li{break-inside:avoid;padding:3px 0 3px 14px;position:relative}
+.pv-sec li::before{content:"";position:absolute;left:0;top:.72em;width:7px;border-top:1px solid var(--ink)}
+.pv-code{max-width:52em}
+.kit-code{border-bottom:1px solid var(--faint);padding:9px 0}
+.kit-code summary{font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.kit-code summary:hover{text-decoration-color:var(--chalk);text-decoration-thickness:2px}
+.kit-code pre{border:1px solid var(--ink)}
+.pv-quote{margin-top:34px;max-width:30em}
+.pv-quote p{font:italic 1.9rem/1.2 var(--disp);color:var(--chalk)}
+.pv-quote footer{margin-top:8px;font-size:1rem}
+.pv-media{border-top:1px solid var(--hair);padding-top:26px;margin-top:10px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
+.gal>:first-child{grid-column:1/-1;max-width:1100px}
+.gal.two{grid-template-columns:1fr 1fr}
+.pv-foot{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);margin-top:44px}
+.pv-foot button{padding:18px 8px;display:block;min-width:0;transition:background-color .15s ease-out}
+.pv-foot button:hover{background:rgba(251,247,236,.13)}
+.pv-foot button+button{text-align:right;border-left:1px solid var(--faint)}
+.pv-foot .k{display:block;font:italic 1rem/1.2 var(--disp)}
+.pv-foot .n{display:block;font:400 1.5rem/1.15 var(--disp)}
+
+@media (max-width:1180px){
+  .title-l{padding-right:32px}.title-r{padding-left:32px}
+  .study{padding:16px 16px 18px}
+  .sz-M .pics{flex-direction:column}
+  .sz-M .pr{flex:none;width:100%}
+}
+@media (max-width:900px){
+  main,.pv-wrap{padding-left:24px;padding-right:24px}
+  .pv-bar{padding:8px 24px}
+  .sheet-body,.sheet.flip .sheet-body{grid-template-columns:1fr}
+  .margin,.sheet.flip .margin{order:0;border:0;border-bottom:1px solid var(--faint);display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+  .margin h3{grid-column:1/-1}
+  .verso{grid-template-columns:1fr}.verso-r{border:0;padding:26px 0 0}
+  .pv-grid{grid-template-columns:1fr}.pv-grid::before{display:none}
+  .pv-fig{position:static;padding:26px 0 8px;display:grid;grid-template-columns:minmax(160px,280px) 1fr;gap:0 28px;align-items:start}
+  .pv-fig .fig{grid-row:1/span 4;width:100%}
+  .pv-cap{margin-top:0}
+  .pv-ba{grid-column:1/-1}
+  .pv-notes{padding:22px 0 20px}
+  .gal{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:1rem}
+  main,.pv-wrap{padding-left:16px;padding-right:16px}
+  .top{padding-top:18px}
+  .title,.reading{grid-template-columns:1fr}.title::before{display:none}
+  .title-l{padding:30px 0}
+  .title-r{padding:22px 0 30px;border-top:1px solid var(--faint);display:grid;grid-template-columns:112px 1fr;gap:0 18px;align-items:center}
+  .index-cap{margin:0}
+  .title-r .pillars{grid-column:1/-1;margin-top:16px}
+  .pillars button{grid-template-columns:2em 1fr}
+  .pillars button .num{grid-column:2}
+  .reading>div,.reading>div+div{padding:0}.reading>div+div{margin-top:20px}
+  .sub{font-size:1.15rem;margin-top:24px}
+  .sheet{margin-bottom:36px}
+  .sheet-head{grid-template-columns:auto 1fr}
+  .sheet-head .roman{padding:14px 14px 10px}.sheet-head .ht{padding:14px 14px 12px}
+  .margin,.sheet.flip .margin{grid-template-columns:1fr;padding:16px 14px 18px}
+  .field{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .arm .v38,.arm .v62{display:none}.arm .v50{display:inline}
+  .study{grid-column:auto;grid-row:auto;padding:16px 12px 18px}
+  .sz-L{grid-column:1/-1}
+  .sz-L .nm{font-size:1.5rem}.sz-L .st{font-size:1.9rem}
+  .sz-M .fig{flex-basis:auto;width:112px}
+  .sz-S .tx{max-height:180px}
+  .study .star{top:6px;right:6px}
+  .ov{grid-template-columns:1fr}
+  .int,.facts{grid-template-columns:1fr}
+  .gloss dl{columns:1}
+  .pv-bar{padding:6px 16px;gap:2px 16px}.pv-bar .count,.pv-bar .w{display:none}
+  .pv-fig{grid-template-columns:1fr}.pv-fig .fig{grid-row:auto;width:min(100%,240px)}.pv-cap{margin-top:10px}
+  .pv-sec ul{columns:1}
+  .pv-one{font-size:1.15rem}
+  .gal,.gal.two{grid-template-columns:1fr;gap:20px}
+  .kit-media{padding:8px 8px 7px}
+  .pv-foot .n{font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main id="page">
+  <header class="top">
+    <div class="who"><h1 id="name"></h1><p id="role"></p></div>
+    <ul class="links" id="links-top"></ul>
+  </header>
+
+  <section class="title" aria-label="Introduction">
+    <div class="title-l">
+      <p class="headline" id="headline"></p>
+      <button type="button" class="mirror" id="mirror" aria-pressed="false" aria-describedby="mirror-hint"><span id="thesis"></span></button>
+      <p class="hint note" id="mirror-hint">First set down in mirror hand, as Leonardo kept his notes. Tap the sentence to turn it over.</p>
+      <p class="sub" id="sub"></p>
+      <div class="intro" id="intro"></div>
+    </div>
+    <div class="title-r">
+      <div class="fig index" id="index-fig"></div>
+      <p class="index-cap note" id="index-cap"></p>
+      <ul class="pillars" id="pillar-nav"></ul>
+    </div>
+  </section>
+
+  <section class="reading" aria-label="How to read the sheets">
+    <div>
+      <h2>How to read a study</h2>
+      <p>Every project below is a study you can open. Its drawing is built from the project's own figures: two squares on one diagonal are a before and an after, their areas in that proportion; a circle carries a share of the whole, or a count stepped round its rim. The rule beneath has one division per part of the write-up and one small ring per tool used.
+      <svg class="key" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2L10 10M10 2L2 10"/></svg> A red chalk cross marks the ones to open first.</p>
+    </div>
+    <div>
+      <h2>In the margins</h2>
+      <p id="decision-note"></p>
+    </div>
+  </section>
+
+  <div id="sheets"></div>
+
+  <section class="band" aria-labelledby="ov-h">
+    <h2 id="ov-h">How it fits together</h2>
+    <p class="lead" id="ov-lead"></p>
+    <p class="zoomhint note">Click any print to enlarge it.</p>
+    <div class="ov" id="ov"></div>
+  </section>
+
+  <section class="verso" aria-labelledby="verso-h">
+    <div>
+      <h2 id="verso-h">On the back of the sheet</h2>
+      <p class="lead note">What I draw on when I am not building.</p>
+    </div>
+    <div class="verso-r">
+      <dl class="int" id="interests"></dl>
+      <div class="facts" id="facts"></div>
+      <details class="gloss"><summary>Glossary of the techniques named in the studies</summary><dl id="gloss"></dl></details>
+      <p class="sign" id="links-foot"></p>
+    </div>
+  </section>
+</main>
+
+<div id="pv" role="dialog" aria-modal="true" aria-labelledby="pv-title" hidden>
+  <div class="pv-bar">
+    <button type="button" id="pv-close">Back to the sheets</button>
+    <span class="sp"></span>
+    <span class="count num" id="pv-count"></span>
+    <button type="button" id="pv-prev" class="num"></button>
+    <button type="button" id="pv-next" class="num"></button>
+  </div>
+  <div class="pv-wrap" id="pv-body"></div>
+</div>
+
+<script src="shared/data.js"></script>
+<script src="shared/kit.js"></script>
+<script src="shared/mocks.js"></script>
+<script>
+(function () {
+  var D = KIT.data, el = KIT.el, P = D.person, TAU = Math.PI * 2;
+  var still = KIT.thumb || KIT.reducedMotion;
+
+  /* ---------- geometry ---------- */
+  function f(n) { return Math.round(n * 100) / 100; }
+  function pt(cx, cy, r, a) { return f(cx + r * Math.sin(a)) + " " + f(cy - r * Math.cos(a)); }
+  function circ(cx, cy, r) { return "M" + pt(cx, cy, r, 0) + "A" + r + " " + r + " 0 1 1 " + pt(cx, cy, r, Math.PI) + "A" + r + " " + r + " 0 1 1 " + pt(cx, cy, r, 0); }
+  function arc(cx, cy, r, a0, a1) { return "M" + pt(cx, cy, r, a0) + "A" + r + " " + r + " 0 " + (a1 - a0 > Math.PI ? 1 : 0) + " 1 " + pt(cx, cy, r, a1); }
+  function seg(cx, cy, r0, r1, a) { return "M" + pt(cx, cy, r0, a) + "L" + pt(cx, cy, r1, a); }
+  function ticks(cx, cy, r0, r1, n, rLong) { var d = "", i; for (i = 0; i < n; i++) d += seg(cx, cy, rLong != null && i % 10 === 0 ? rLong : r0, r1, i * TAU / n); return d; }
+  function gon(cx, cy, r, n) { var d = "", i; for (i = 0; i < n; i++) d += (i ? "L" : "M") + pt(cx, cy, r, i * TAU / n); return d + "Z"; }
+
+  /* ---------- read the stat as a quantity ---------- */
+  var TIME = { h: 60, min: 1, s: 1 / 60 };
+  function num(s) {
+    var m = /(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*([a-z%]*)/i.exec(s);
+    return m ? { v: m[2] ? (+m[1] + +m[2]) / 2 : +m[1], u: (m[3] || "").toLowerCase() } : null;
+  }
+  function read(p) {
+    var s = p.stat, two = s.split("→"), a, b, x;
+    if (two.length === 2 && (a = num(two[0])) && (b = num(two[1])) && a.v > 0 && b.v > 0) {
+      var au = a.u || b.u, bu = b.u || a.u, la = two[0].trim(), lb = two[1].trim();
+      if (au === bu) return { t: "ratio", a: a.v, b: b.v, la: la, lb: lb };
+      if (TIME[au] && TIME[bu]) return { t: "ratio", a: a.v * TIME[au], b: b.v * TIME[bu], la: la, lb: lb };
+      if (au === "min" || au === "s") return { t: "dial", f: Math.min(.96, a.v / 60), la: la, lb: lb };
+    }
+    if (s.indexOf("/") > -1) { two = s.split("/"); a = num(two[0]); b = num(two[1]); if (a && b && b.v >= a.v && a.v > 0) return { t: "part", f: Math.min(.97, a.v / b.v), n: Math.round(b.v) }; }
+    x = num(s);
+    if (!x || !x.v) return { t: "rose" };
+    if (x.u === "%") return { t: "part", f: Math.min(.97, x.v / 100), n: 10 };
+    if (x.u === "s" || x.u === "min") return { t: "part", f: Math.min(.96, x.v / 60), n: 12, clock: true };
+    var n = Math.round(x.v);
+    return n >= 3 && n <= 16 ? { t: "gon", n: n } : n > 16 && n <= 120 ? { t: "ring", n: n } : { t: "rose" };
+  }
+
+  /* ---------- one study, drawn from the project ---------- */
+  function study(p, big) {
+    var g = read(p), L = [], T = [], cx = 60, cy = 54, R = 46, cap = "", i;
+    var sq = "M14 8H106V100H14Z", diags = "M14 100L106 8M14 8L106 100";
+    var k = (p.concepts || []).length;
+    function add(c, d) { L.push({ c: c, d: d }); }
+
+    if (g.t === "ratio") {
+      var afterSmall = g.b <= g.a, s = 92 * Math.sqrt(Math.min(g.a, g.b) / Math.max(g.a, g.b)), rr = s * Math.SQRT2;
+      add("cn", "M14 100L106 8");
+      if (rr <= 92.5) {
+        add("cn", "M" + f(14 + s) + " " + f(100 - s) + "A" + f(rr) + " " + f(rr) + " 0 0 1 " + f(14 + rr) + " 100");
+        add("ln", "M" + f(14 + rr) + " 97V103");
+      }
+      add(afterSmall ? "ln" : "wh", sq);
+      add(afterSmall ? "wh" : "ln", "M14 " + f(100 - s) + "H" + f(14 + s) + "V100H14Z");
+      T.push({ x: 103, y: 15, a: "end", s: afterSmall ? g.la : g.lb });
+      T.push(s >= 30 ? { x: f(14 + s / 2), y: f(100 - s / 2 + 1.6), a: "middle", s: afterSmall ? g.lb : g.la }
+                     : { x: f(14 + s + 3), y: f(100 - s / 2 + 1.6), a: "start", s: afterSmall ? g.lb : g.la });
+      cap = "Two squares on one diagonal. Their areas stand as " + g.la + " to " + g.lb + "; the arc carries the small diagonal down to the base.";
+    } else if (g.t === "part") {
+      var a1 = g.f * TAU;
+      add("cn", sq); add("cn", diags);
+      add("ln", arc(cx, cy, R, a1, TAU));
+      add("ln", ticks(cx, cy, R - 5, R, g.n));
+      add("ln", seg(cx, cy, 0, R, 0) + seg(cx, cy, 0, R, a1));
+      add("wh", arc(cx, cy, R, 0, a1));
+      cap = (g.clock ? "A dial of sixty, marked in twelve. The white arc runs " : "A circle in its square, divided in " + g.n + ". The white arc covers ") + p.stat + ".";
+    } else if (g.t === "dial") {
+      var a2 = g.f * TAU, h = "";
+      for (i = 1; i < 8; i++) h += seg(cx, cy, 9, R - 4, a2 * i / 8);
+      add("cn", sq); add("cn", diags); add("cn", h);
+      add("ln", circ(cx, cy, R));
+      add("ln", ticks(cx, cy, R - 5, R, 12));
+      add("ln", seg(cx, cy, 5, R, 0) + seg(cx, cy, 5, R, a2));
+      add("wh", circ(cx, cy, 3.2));
+      cap = "A dial of sixty. The hatched sector is " + g.la + "; the white point at the centre is " + g.lb + ".";
+    } else if (g.t === "gon") {
+      var rad = "";
+      for (i = 0; i < g.n; i++) rad += seg(cx, cy, 0, R, i * TAU / g.n);
+      add("cn", sq); add("cn", rad);
+      add("ln", circ(cx, cy, R));
+      add("wh", gon(cx, cy, R, g.n));
+      cap = "A regular figure of " + g.n + " sides set in its circle: one side for each one counted.";
+    } else if (g.t === "ring") {
+      add("cn", sq); add("cn", diags);
+      add("ln", circ(cx, cy, R)); add("ln", circ(cx, cy, R - 9));
+      if (k >= 3) add("ln", gon(cx, cy, R - 19, Math.min(k, 12)));
+      add("wh", ticks(cx, cy, R - 9, R, g.n, R - 14));
+      cap = g.n + " divisions stepped round the rim, every tenth cut longer." + (k >= 3 ? " Inside, one side per technique listed in the notes." : "");
+    } else {
+      var kk = Math.max(2, Math.min(8, k || 3));
+      add("cn", sq); add("cn", diags);
+      add("ln", circ(cx, cy, R));
+      for (i = 0; i < kk; i++) add("ln", circ(f(cx + R / 2 * Math.sin(i * TAU / kk)), f(cy - R / 2 * Math.cos(i * TAU / kk)), R / 2));
+      add("wh", kk >= 3 ? gon(cx, cy, R / 2, kk) : seg(cx, cy, R / 2, -R / 2, 0));
+      cap = kk + " circles through one centre, one per technique listed in the notes. The white figure joins their centres.";
+    }
+    /* the rule beneath: one division per section, one ring per tool */
+    var ns = Math.max(1, KIT.sections(p).length), rule = "M14 112H106", tools = "";
+    for (i = 0; i <= ns; i++) rule += "M" + f(14 + 92 * i / ns) + " 109.5V114.5";
+    add("ln", rule);
+    for (i = 0; i < Math.min(p.stack.length, 12); i++) tools += circ(16 + i * 7, 121, 1.8);
+    if (tools) add("ln", tools);
+
+    var order = { cn: 0, ln: 1, wh: 2 };
+    L = L.map(function (x, n) { x.n = n; return x; }).sort(function (a, b) { return order[a.c] - order[b.c] || a.n - b.n; });
+    var inks = L.filter(function (x) { return x.c !== "wh"; }).length, step = Math.min(70, 620 / inks), wd = Math.round(inks * step + 140);
+    var out = '<svg viewBox="0 0 120 126" aria-hidden="true" focusable="false">';
+    L.forEach(function (x, n) {
+      out += '<path class="s ' + x.c + '" pathLength="1" style="--d:' + (x.c === "wh" ? wd : Math.round(n * step)) + 'ms" d="' + x.d + '"/>';
+    });
+    if (big) T.forEach(function (t) { out += '<text x="' + t.x + '" y="' + t.y + '" text-anchor="' + t.a + '" style="--d:' + (wd + 150) + 'ms">' + esc(t.s) + "</text>"; });
+    return { svg: out + "</svg>", cap: cap };
+  }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  /* ---------- title sheet ---------- */
+  function $(id) { return document.getElementById(id); }
+  function text(id, s) { $(id).textContent = s; }
+  var nAll = D.projects.length;
+  text("name", P.name); text("role", P.role + ", " + P.where);
+  text("headline", nAll + " projects, in " + D.pillars.length + " groups. Open any of them.");
+  text("thesis", P.thesis); text("sub", P.sub);
+  D.intro.forEach(function (t) { $("intro").appendChild(el("p", null, t)); });
+  text("decision-note", D.decisionNote);
+  var mirror = $("mirror");
+  function turn(on) { mirror.setAttribute("aria-pressed", on ? "true" : "false"); }
+  mirror.onclick = function () { turn(mirror.getAttribute("aria-pressed") !== "true"); };
+  if (still) turn(true); else setTimeout(function () { turn(true); }, 1500);
+
+  var CONTACT = [["Email", "email"], ["LinkedIn", "linkedin"], ["CV", "cv"]];
+  CONTACT.forEach(function (c) {
+    $("links-top").appendChild(el("li", null, el("a", { href: P.contact[c[1]] }, c[0])));
+    $("links-foot").appendChild(el("a", { href: P.contact[c[1]] }, c[0]));
+  });
+
+  /* index figure: every project a spoke, every pillar a sector */
+  (function () {
+    var c = 100, R = 80, d = "", bounds = "", lab = "", acc = 0, i;
+    for (i = 0; i < nAll; i++) d += seg(c, c, 34, R - 6, (i + .5) * TAU / nAll);
+    D.pillars.forEach(function (pl) {
+      var cnt = KIT.inPillar(pl.n).length, a0 = acc / nAll * TAU, mid = (acc + cnt / 2) / nAll * TAU;
+      bounds += seg(c, c, 26, R + 9, a0);
+      lab += '<text text-anchor="middle" x="' + f(c + (R + 12) * Math.sin(mid)) + '" y="' + f(c - (R + 12) * Math.cos(mid) + 4) + '">' + esc(pl.roman) + "</text>";
+      acc += cnt;
+    });
+    $("index-fig").innerHTML = '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">' +
+      '<path class="cn" d="M20 20H180V180H20Z"/><path class="cn" d="M20 20L180 180M180 20L20 180"/>' +
+      '<path class="ln" d="' + circ(c, c, R) + '"/><path class="ln" d="' + circ(c, c, 26) + '"/><path class="ln" d="' + bounds + '"/>' +
+      '<path class="wh" d="' + d + '"/>' + lab + "</svg>";
+    text("index-cap", P.headline + ": one white stroke for each, on " + D.pillars.length + " sheets.");
+  })();
+
+  /* ---------- the sheets ---------- */
+  var sheets = $("sheets"), per = Math.ceil(D.decision.length / D.pillars.length);
+  function refs(str) {
+    var out = [], re = /\b([PTS]-\d\d)\b/g, last = 0, m;
+    function btn(id) { return el("button.ref", { type: "button", "aria-label": id + ", " + KIT.get(id).short + ": open the study", onclick: function () { KIT.go(id); } }, id); }
+    while ((m = re.exec(str))) {
+      if (m.index > last) out.push(str.slice(last, m.index));
+      out.push(KIT.get(m[1]) ? btn(m[1]) : m[1]); last = re.lastIndex;
+    }
+    out.push(str.slice(last));
+    return out;
+  }
+  function thumb(p) {
+    var ms = (p.media || []).filter(function (m) { return m.type !== "video"; });
+    var m = ms.filter(function (x) { return x.type === "shot"; })[0] || ms[0];
+    return m ? el("span.pr", null, el("img", { src: m.src, alt: "", loading: "lazy", "data-nozoom": "" })) : null;
+  }
+  function card(pl) {
+    var p = pl.p, st = study(p, false), pr = thumb(p), kids;
+    var fig = el("span.fig", { html: st.svg });
+    var facts = [el("span.st.num", null, p.stat), el("span.sl", null, p.statLabel), el("span.go", null, "Open the study")];
+    if (pl.size === "S") {
+      kids = [el("span.tx", null, [el("span.id.num", null, p.id), " ", el("span.nm", null, p.short)]),
+              el("span.col", null, [fig].concat(pr ? [pr] : [], facts))];
+    } else {
+      kids = [el("span.pics" + (pr ? "" : ".solo"), null, pr ? [fig, pr] : [fig]),
+              el("span.tx", null, [el("span.id.num", null, p.id), el("span.nm", null, p.short)]
+                .concat(pl.size === "L" ? [el("span.ol", null, p.oneLine)] : [], facts))];
+    }
+    var b = el("button.study.sz-" + pl.size, { type: "button", style: "--col:" + pl.col + ";--span:" + pl.span, onclick: function () { KIT.go(p.id); } }, kids);
+    if (p.featured) {
+      b.insertAdjacentHTML("beforeend", '<svg class="star" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2L10 10M10 2L2 10"/></svg>');
+      b.appendChild(el("span.vh", null, ", start here"));
+    }
+    return b;
+  }
+  D.pillars.forEach(function (pl, si) {
+    var list = KIT.inPillar(pl.n), feats = list.filter(function (p) { return p.featured; }).length, nf = list.length - feats;
+    var rowsWanted = list.length >= 6 ? 4 : 2, room = Math.max(0, 2 * rowsWanted - 2 * feats);
+    var m = Math.max(0, Math.min(nf - 1, room)), nb = nf - m, li = 0, mi = 0, j = 0, rows = { 1: 0, 3: 0 }, plan = [];
+    list.forEach(function (p) {
+      var c;
+      if (p.featured) { c = li++ % 2 ? 3 : 1; rows[c] += 2; plan.push({ p: p, size: "L", col: c, span: 2 }); return; }
+      var mid = nb > 0 && (j * nb) % nf < nb; j++;
+      if (mid) plan.push({ p: p, size: "S", col: 2, span: 1 });
+      else { c = mi++ % 2 ? 1 : 3; rows[c] += 1; plan.push({ p: p, size: "M", col: c, span: 1 }); }
+    });
+    var total = Math.max(rows[1], rows[3], 1), inMid = plan.filter(function (x) { return x.size === "S"; }).length;
+    plan.forEach(function (x) { if (x.size === "S") x.span = Math.max(1, Math.floor(total / inMid)); });
+
+    var field = el("div.field", { html: '<svg class="arm" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+      '<line class="v38" x1="38.2" y1="0" x2="38.2" y2="100"/><line class="v62" x1="61.8" y1="0" x2="61.8" y2="100"/><line class="v50" x1="50" y1="0" x2="50" y2="100"/>' +
+      '<line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg>' });
+    plan.forEach(function (x) { field.appendChild(card(x)); });
+
+    var margin = el("aside.margin", { "aria-label": "Margin notes: questions asked before building" }, el("h3", null, "Asked before building"));
+    D.decision.slice(si * per, si * per + per).forEach(function (q) {
+      margin.appendChild(el("details.mnote", null, [el("summary", null, q.q), el("p", null, refs(q.a))]));
+    });
+    sheets.appendChild(el("section.sheet" + (si % 2 ? ".flip" : ""), { id: "sheet-" + pl.n, "aria-labelledby": "sheet-h-" + pl.n, tabindex: "-1" }, [
+      el("header.sheet-head", null, [
+        el("div.roman", { "aria-hidden": "true" }, pl.roman),
+        el("div.ht", null, [el("h2", { id: "sheet-h-" + pl.n }, pl.title), el("p", null, pl.tagline)])
+      ]),
+      el("div.sheet-body", null, [margin, field])
+    ]));
+    $("pillar-nav").appendChild(el("li", null, el("button", { type: "button", onclick: function () {
+      var s = $("sheet-" + pl.n);
+      s.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); s.focus({ preventScroll: true });
+    } }, [el("span.r", null, pl.roman), el("span.t", null, pl.title), el("span.num", null, list.length + " studies")])));
+  });
+
+  /* ---------- how it fits together, verso ---------- */
+  text("ov-lead", D.decisionClosing + (D.milestone ? " " + D.milestone.label + ": " + D.milestone.note : ""));
+  (D.overview || []).forEach(function (m) { $("ov").appendChild(KIT.mediaEl(m)); });
+  P.interests.forEach(function (o) { $("interests").appendChild(el("div", null, [el("dt", null, o.k), el("dd", null, o.v)])); });
+  [["Studies", P.education], ["Before this", P.before], ["Speaks", P.languages]].forEach(function (g) {
+    $("facts").appendChild(el("div", null, [el("h3", null, g[0]), el("ul", null, g[1].map(function (t) { return el("li", null, t); }))]));
+  });
+  (D.glossary || []).forEach(function (g) { $("gloss").appendChild(el("div", null, [el("dt", null, g.term), el("dd", null, [g.def + " "].concat(refs(g.where)))])); });
+
+  /* ---------- project sheet ---------- */
+  var pv = $("pv"), body = $("pv-body"), page = $("page");
+  var bPrev = $("pv-prev"), bNext = $("pv-next"), bClose = $("pv-close");
+  function step(dir) { var c = KIT.current(); if (c) KIT.go(KIT.neighbours(c.id)[dir].id, true); }
+  bClose.onclick = function () { KIT.back(); };
+  bPrev.onclick = function () { step("prev"); };
+  bNext.onclick = function () { step("next"); };
+
+  function row(k, v) { return el("div", null, [el("dt", null, k), el("dd", null, v)]); }
+  function open(p) {
+    var nb = KIT.neighbours(p.id), pl = KIT.pillar(p.pillar), kind = D.kinds[p.kind], st = study(p, true), was = pv.hidden;
+    var media = p.media || [], code = p.code || [];
+    body.textContent = "";
+    var meta = [row("Made", p.dateLabel + " " + p.date.slice(0, 4)), row("For", p.users.join(", ")), row("With", p.stack.join(", "))];
+    if (kind) meta.push(row("Kind", kind.label + ", " + kind.note));
+    var notes = el("article.pv-notes", null, [
+      el("p.pv-id.num", null, [el("b", null, p.id), ", sheet " + pl.roman + ", " + pl.short]),
+      el("h1", { id: "pv-title" }, p.title),
+      el("p.pv-one", null, p.oneLine),
+      el("dl.pv-meta", null, meta)
+    ]);
+    KIT.sections(p).forEach(function (s) { notes.appendChild(el("section.pv-sec", null, [el("h2", null, s.label), el("p", null, s.text)])); });
+    if (p.concepts && p.concepts.length) notes.appendChild(el("section.pv-sec", null, [el("h2", null, "Techniques"), el("ul", null, p.concepts.map(function (c) { return el("li", null, c); }))]));
+    if (code.length) notes.appendChild(el("section.pv-sec.pv-code", null, [el("h2", null, "Code and prompts")].concat(code.map(function (c) { return KIT.codeEl(c); }))));
+    if (p.quote) notes.appendChild(el("blockquote.pv-quote", null, [el("p", null, "\u201C" + p.quote.text.replace(/^["\u201C]|["\u201D]$/g, "") + "\u201D"), el("footer", null, p.quote.by)]));
+
+    body.appendChild(el("div.pv-grid", null, [
+      el("aside.pv-fig", { "aria-label": "The study and its measure" }, [
+        el("div.fig" + (still ? "" : ".draw"), { html: st.svg }),
+        el("p.pv-cap.note", null, st.cap),
+        el("p.pv-stat.num", null, p.stat),
+        el("p.pv-sl", null, p.statLabel),
+        el("dl.pv-ba", null, [row("Before", p.before), row("After", p.after)])
+      ]),
+      notes
+    ]));
+    if (media.length) {
+      body.appendChild(el("section.pv-media", null, [
+        el("h2", null, media.length > 1 ? "Prints, " + media.length + " in all" : "Print"),
+        el("p.zoomhint.note", null, "Click any image to enlarge it."),
+        el("div.gal" + (media.length === 3 || media.length === 5 ? ".two" : ""), null, media.map(function (m) { return KIT.mediaEl(m); }))
+      ]));
+    }
+    body.appendChild(el("nav.pv-foot", { "aria-label": "Other studies" }, [
+      el("button", { type: "button", onclick: function () { step("prev"); } }, [el("span.k", null, "Previous study"), el("span.n", null, nb.prev.id + " " + nb.prev.short)]),
+      el("button", { type: "button", onclick: function () { step("next"); } }, [el("span.k", null, "Next study"), el("span.n", null, nb.next.id + " " + nb.next.short)])
+    ]));
+    text("pv-count", nb.index + " of " + nb.total);
+    bPrev.textContent = ""; bPrev.appendChild(el("span", null, "Previous")); bPrev.appendChild(el("span.w", null, ", " + nb.prev.id));
+    bNext.textContent = ""; bNext.appendChild(el("span", null, "Next")); bNext.appendChild(el("span.w", null, ", " + nb.next.id));
+    document.title = p.id + " " + p.short + " | " + P.name;
+    pv.hidden = false; pv.scrollTop = 0;
+    page.inert = true; document.documentElement.classList.add("locked");
+    if (was) { if (!still) pv.classList.add("in"); bClose.focus({ preventScroll: true }); }
+  }
+  function close() {
+    pv.hidden = true; pv.classList.remove("in"); body.textContent = "";
+    page.inert = false; document.documentElement.classList.remove("locked");
+    document.title = P.name + ", a sheet of studies: " + P.headline;
+  }
+  KIT.route({ open: open, close: close });
+})();
+</script>
+<script src="shared/switcher.js"></script>
+</body>
+</html>

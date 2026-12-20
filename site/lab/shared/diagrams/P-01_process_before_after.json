@@ -1,0 +1,501 @@
+{
+ "id": "P-01_process_before_after",
+ "project": "P-01",
+ "level": "detail",
+ "type": "before-after",
+ "title": "P-01 · Before / after: the order-to-cash process, redesigned and then automated",
+ "subtitle": "Before: as the sales admin described it. After: what humans still do (A-D) and what the script does every 2 hours. Roles, not names.",
+ "sourceImage": "d-12_P-01_process_before_after.png",
+ "blocks": [
+  {
+   "kind": "steps",
+   "title": "BEFORE",
+   "steps": [
+    {
+     "n": "1",
+     "label": "Order arrives",
+     "detail": "by email: PDFs, many languages",
+     "actor": "sales admin",
+     "role": "human"
+    },
+    {
+     "n": "2",
+     "label": "Enter in the ERP",
+     "detail": "to get an order number",
+     "actor": "sales admin",
+     "role": "human"
+    },
+    {
+     "n": "3",
+     "label": "Release the order",
+     "detail": "outside US: quality form + email logistics; US: to US team",
+     "actor": "sales admin · quality · logistics",
+     "role": "human"
+    },
+    {
+     "n": "4",
+     "label": "Personal to-do list",
+     "detail": "the only record of open orders",
+     "actor": "sales admin",
+     "role": "human"
+    },
+    {
+     "n": "5",
+     "label": "Chase delivery",
+     "detail": "carrier website, air-freight contact, US log",
+     "actor": "sales admin · air freight",
+     "role": "human"
+    },
+    {
+     "n": "6",
+     "label": "Save proof of delivery",
+     "detail": "in the client folder, sorted by country",
+     "actor": "sales admin",
+     "role": "human"
+    },
+    {
+     "n": "7",
+     "label": "Invoice",
+     "detail": "create in ERP, file in 2 folders, email client",
+     "actor": "sales admin",
+     "role": "human"
+    },
+    {
+     "n": "8",
+     "label": "Match payments",
+     "detail": "cash team notes name + amount; matched by hand",
+     "actor": "cash team · sales admin",
+     "role": "human"
+    }
+   ],
+   "note": "8 manual steps · 5 roles · 6+ tools (email, ERP, carrier sites, shipping log, folders, to-do list) · no single view of where each order stands",
+   "noteRole": "fail"
+  },
+  {
+   "kind": "lanes",
+   "title": "AFTER",
+   "lanes": [
+    {
+     "id": "people",
+     "label": "4 human actions",
+     "role": "human"
+    },
+    {
+     "id": "script",
+     "label": "SCRIPT · every 2 h · no AI at run time (no paid API)",
+     "role": "code"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "a",
+     "lane": "people",
+     "col": 1,
+     "n": "A",
+     "label": "Label the order email",
+     "detail": "or type one row for monthly pay-per-use billing (no email)",
+     "role": "human",
+     "shape": "box"
+    },
+    {
+     "id": "b",
+     "lane": "people",
+     "col": 3,
+     "n": "B",
+     "label": "Enter the ERP order number",
+     "detail": "when the row asks for it",
+     "role": "human",
+     "shape": "box"
+    },
+    {
+     "id": "c",
+     "lane": "people",
+     "col": 4,
+     "n": "C",
+     "label": "Review and send drafts",
+     "detail": "release · invoice · reminder",
+     "role": "human",
+     "shape": "box"
+    },
+    {
+     "id": "d",
+     "lane": "people",
+     "col": 6,
+     "n": "D",
+     "label": "Drop the invoice PDF",
+     "detail": "into one folder",
+     "role": "human",
+     "shape": "box"
+    },
+    {
+     "id": "s1",
+     "lane": "script",
+     "col": 1,
+     "label": "Read + OCR the PDF",
+     "detail": "order details extracted",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "s2",
+     "lane": "script",
+     "col": 2,
+     "label": "Match the client",
+     "detail": "points score ≥ 65\nelse 2 suggestions, red row",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "s3",
+     "lane": "script",
+     "col": 3,
+     "label": "Create folders",
+     "detail": "client · order",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "s4",
+     "lane": "script",
+     "col": 4,
+     "label": "Release drafts",
+     "detail": "outside US: to logistics\nUS: to the US team",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "s5",
+     "lane": "script",
+     "col": 5,
+     "label": "Track delivery",
+     "detail": "carrier emails + US log\nsave proof of delivery",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "s6",
+     "lane": "script",
+     "col": 6,
+     "label": "File invoice",
+     "detail": "client + finance folders\ndraft email to client",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "s7",
+     "lane": "script",
+     "col": 7,
+     "label": "Reconcile payments",
+     "detail": "cash receipts sheet\nreminders: D-3, weekly from D+7",
+     "role": "code",
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "s1",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "b",
+     "to": "s3",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "c",
+     "to": "s4",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "d",
+     "to": "s6",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "s1",
+     "to": "s2",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "s2",
+     "to": "s3",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "s3",
+     "to": "s4",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "s4",
+     "to": "s5",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "s5",
+     "to": "s6",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "s6",
+     "to": "s7",
+     "label": "",
+     "style": "solid"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "One status per order, 0 to 5 · red rows send unclear cases to a human · emails are always drafts",
+   "role": "output"
+  },
+  {
+   "kind": "matrix",
+   "title": "SAME SCRIPT, 7 KINDS OF ORDER",
+   "subtitle": "each kind takes a different path through the same stages",
+   "cols": [
+    "How the order comes in",
+    "ERP order number",
+    "Release (goods sent)",
+    "Delivery + proof",
+    "Invoice email",
+    "Payment check"
+   ],
+   "rows": [
+    {
+     "label": "Standard order",
+     "detail": "client outside the US",
+     "role": "neutral",
+     "cells": [
+      "order email, labeled in Gmail",
+      "typed by the sales admin",
+      "quality form + email to logistics (draft)",
+      "read from carrier emails, proof saved",
+      "standard invoice email (draft)",
+      "checked in cash sheet, reminders until paid"
+     ],
+     "cellRoles": [
+      "human",
+      "human",
+      "code",
+      "code",
+      "code",
+      "code"
+     ]
+    },
+    {
+     "label": "US order",
+     "detail": "client in the US",
+     "role": "neutral",
+     "cells": [
+      "order email, labeled in Gmail",
+      "typed by the sales admin",
+      "order forwarded to the US team (draft)",
+      "US shipping log + carrier emails",
+      "standard invoice email (draft)",
+      "checked in cash sheet, reminders until paid"
+     ],
+     "cellRoles": [
+      "human",
+      "human",
+      "code",
+      "code",
+      "code",
+      "code"
+     ]
+    },
+    {
+     "label": "Pay-per-use probes",
+     "detail": "probes shipped to a pay-per-use client",
+     "role": "neutral",
+     "cells": [
+      "order email, labeled in Gmail",
+      "typed by the sales admin",
+      "same as a standard order",
+      "same as a standard order",
+      "standard invoice email (draft)",
+      "checked in cash sheet, reminders until paid"
+     ],
+     "cellRoles": [
+      "human",
+      "human",
+      "code",
+      "code",
+      "code",
+      "code"
+     ]
+    },
+    {
+     "label": "Monthly pay-per-use bill",
+     "detail": "monthly usage bill: no order email",
+     "role": "neutral",
+     "cells": [
+      "sales admin types one row",
+      "— skipped not needed",
+      "— skipped nothing shipped",
+      "— skipped nothing shipped",
+      "pay-per-use invoice email (draft)",
+      "checked in cash sheet, reminders until paid"
+     ],
+     "cellRoles": [
+      "human",
+      "neutral",
+      "neutral",
+      "neutral",
+      "code",
+      "code"
+     ]
+    },
+    {
+     "label": "Service contract",
+     "detail": "a service year, nothing shipped",
+     "role": "neutral",
+     "cells": [
+      "order email, labeled in Gmail",
+      "typed by the sales admin",
+      "— skipped nothing shipped",
+      "— skipped nothing shipped",
+      "standard invoice email (draft)",
+      "checked in cash sheet, reminders until paid"
+     ],
+     "cellRoles": [
+      "human",
+      "human",
+      "neutral",
+      "neutral",
+      "code",
+      "code"
+     ]
+    },
+    {
+     "label": "Intercompany order",
+     "detail": "order from our own US subsidiary",
+     "role": "neutral",
+     "cells": [
+      "order email, labeled in Gmail",
+      "typed by the sales admin",
+      "same as standard; type set from client name",
+      "read from carrier emails, proof saved",
+      "standard invoice email (draft)",
+      "checked in cash sheet, reminders until paid"
+     ],
+     "cellRoles": [
+      "human",
+      "human",
+      "code",
+      "code",
+      "code",
+      "code"
+     ]
+    },
+    {
+     "label": "Order cancelled",
+     "detail": "by a credit note (4 names detected)",
+     "role": "fail",
+     "cells": [
+      "started as one of the orders above",
+      "",
+      "",
+      "",
+      "credit note filed, no email drafted",
+      "order closed, no reminder"
+     ],
+     "cellRoles": [
+      "neutral",
+      null,
+      null,
+      null,
+      "code",
+      "code"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Orange = done by a person · blue = done by the script (every email is a draft a person sends) · white = step skipped for that kind of order",
+   "role": "neutral"
+  },
+  {
+   "kind": "columns",
+   "columns": [
+    {
+     "label": "Process changes I made",
+     "note": "REDESIGN",
+     "role": "check",
+     "items": [
+      {
+       "label": "carrier notifications go to the sales admin inbox"
+      },
+      {
+       "label": "one Gmail label starts the whole flow"
+      },
+      {
+       "label": "new folder structure the team agreed to: one permanent folder per client, not per year"
+      },
+      {
+       "label": "email templates the business can edit itself"
+      }
+     ]
+    },
+    {
+     "label": "Found while building (not in the first description)",
+     "note": "EDGE CASES",
+     "role": "fail",
+     "items": [
+      {
+       "label": "credit notes under 4 different names"
+      },
+      {
+       "label": "partial payments · several invoices per order"
+      },
+      {
+       "label": "7 kinds of order (table above)"
+      },
+      {
+       "label": "year-end folder split"
+      },
+      {
+       "label": "unknown clients and look-alike names"
+      }
+     ]
+    },
+    {
+     "label": "Result",
+     "note": "",
+     "role": "output",
+     "items": [
+      {
+       "label": "live since 12 November"
+      },
+      {
+       "label": "\"about 80% more productive on this process\""
+      },
+      {
+       "label": "sales admin manager"
+      },
+      {
+       "label": "one status view instead of a to-do list"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Roles only; no client names, amounts or IDs",
+   "role": "neutral"
+  }
+ ],
+ "notes": "Schema extensions used where the drawing holds more than the schema: steps[].actor (the role printed under each BEFORE box); steps block noteRole (the BEFORE summary bar is red); lanes block title; lanes nodes[].n (the A-D letters); matrix subtitle, rows[].detail and rows[].cellRoles (each table cell is coloured: orange = person, blue = script, grey = skipped; null = empty cell). Row-label cells and skipped cells are grey in the drawing but the diagram's own legend calls skipped steps 'white', so they are 'neutral'. The three bottom boxes are a columns block; their corner badges (REDESIGN, EDGE CASES) are in note. The footer 'Roles only; no client names, amounts or IDs' is in the SVG/PNG only, not the drawio. Line breaks inside boxes were joined with a space where a phrase wraps, and kept as \\n where each line is a separate item; 'air-' + 'freight' joined as 'air-freight'. Public version (external.txt p.35) uses the same wording, so no publicValue was needed."
+}

@@ -1,0 +1,104 @@
+{
+ "id": "T-04_simple",
+ "project": "T-04",
+ "level": "simple",
+ "type": "steps",
+ "title": "T-04 · 30-mile drop-in agent: who to visit near my next hospital trip",
+ "subtitle": "Market data sometimes places doctors at a billing office, so the agent checks where they really practise before suggesting them.",
+ "sourceImage": "d-09_T-04_simple.png",
+ "blocks": [
+  {
+   "kind": "lanes",
+   "lanes": [
+    {
+     "id": "flow",
+     "label": "",
+     "role": "neutral"
+    },
+    {
+     "id": "fallback",
+     "label": "",
+     "role": "neutral"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "visit",
+     "lane": "flow",
+     "col": 1,
+     "label": "1 · Rep gives the visit",
+     "detail": "hospital, address or city",
+     "role": "human",
+     "shape": "box"
+    },
+    {
+     "id": "list",
+     "lane": "flow",
+     "col": 2,
+     "label": "2 · Agent lists the best doctors within 30 miles",
+     "detail": "in seconds, top 3 per area",
+     "role": "ai",
+     "shape": "box"
+    },
+    {
+     "id": "pick",
+     "lane": "flow",
+     "col": 3,
+     "label": "3 · Rep picks 1 to 3",
+     "role": "human",
+     "shape": "box"
+    },
+    {
+     "id": "card",
+     "lane": "flow",
+     "col": 4,
+     "label": "4 · Agent checks and writes a drop-in card",
+     "detail": "address, best day, talking point",
+     "role": "ai",
+     "shape": "box"
+    },
+    {
+     "id": "notlocal",
+     "lane": "fallback",
+     "col": 4,
+     "label": "Not really local?",
+     "detail": "next backup swapped in",
+     "role": "fail",
+     "shape": "box"
+    }
+   ],
+   "edges": [
+    {
+     "from": "visit",
+     "to": "list",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "list",
+     "to": "pick",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "pick",
+     "to": "card",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "card",
+     "to": "notlocal",
+     "label": "",
+     "style": "fail"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Gemini Enterprise agent · market data · CRM · geocoding",
+   "role": "neutral"
+  }
+ ],
+ "notes": "The drawing is a plain 4-step row with one red dashed branch below step 4, not a swimlane. 'lanes' is used only to hold that branch: the two unlabelled lanes are the drawing's two rows. Step numbers are part of Emma's box text ('1 · ...'), so they stay in the label. Footer line is in the SVG and PNG but not in the .drawio; taken from the SVG."
+}

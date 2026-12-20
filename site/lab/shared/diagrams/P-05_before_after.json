@@ -1,0 +1,178 @@
+{
+ "id": "P-05_before_after",
+ "project": "P-05",
+ "level": "simple",
+ "type": "before-after",
+ "title": "P-05 · Before / after: from 6 scattered places to one tracker (4 views, an archive and a Slack recap)",
+ "subtitle": "What 7 executive interviews revealed (July), and what replaced it.",
+ "sourceImage": "d-05_P-05_before_after.png",
+ "blocks": [
+  {
+   "kind": "graph",
+   "groups": [
+    {
+     "id": "before",
+     "label": "BEFORE",
+     "note": "7 executive interviews, July",
+     "role": "fail",
+     "col": 1,
+     "row": 1
+    },
+    {
+     "id": "after",
+     "label": "AFTER",
+     "note": "inside the company workspace",
+     "role": "check",
+     "col": 2,
+     "row": 1
+    }
+   ],
+   "nodes": [
+    {
+     "id": "agenda",
+     "group": "before",
+     "label": "Meeting agenda docs",
+     "detail": "",
+     "role": "fail"
+    },
+    {
+     "id": "scorecard",
+     "group": "before",
+     "label": "Corporate goals scorecard",
+     "detail": "",
+     "role": "fail"
+    },
+    {
+     "id": "goaldocs",
+     "group": "before",
+     "label": "Long goal-tracking docs",
+     "detail": "",
+     "role": "fail"
+    },
+    {
+     "id": "freetool",
+     "group": "before",
+     "label": "Free project tool (low adoption)",
+     "detail": "",
+     "role": "fail"
+    },
+    {
+     "id": "slack",
+     "group": "before",
+     "label": "Slack threads",
+     "detail": "",
+     "role": "fail"
+    },
+    {
+     "id": "trackers",
+     "group": "before",
+     "label": "Per-project trackers",
+     "detail": "",
+     "role": "fail"
+    },
+    {
+     "id": "pain",
+     "group": "before",
+     "label": "Pain points",
+     "detail": "• the same update typed 2-3 times in different tools\n• no single view of who owes what, by when\n• manual chasing before every meeting\n• data the company AI could not read",
+     "role": "data"
+    },
+    {
+     "id": "tracker",
+     "group": "after",
+     "label": "One tracker",
+     "detail": "9 columns · dropdowns\nappend-only\n58 items so far",
+     "role": "output",
+     "shape": "store"
+    },
+    {
+     "id": "kanban",
+     "group": "after",
+     "label": "Kanban board",
+     "detail": "",
+     "role": "code"
+    },
+    {
+     "id": "grid",
+     "group": "after",
+     "label": "Data grid",
+     "detail": "",
+     "role": "code"
+    },
+    {
+     "id": "roadmap",
+     "group": "after",
+     "label": "Execution roadmap",
+     "detail": "",
+     "role": "code"
+    },
+    {
+     "id": "workload",
+     "group": "after",
+     "label": "Workload per executive",
+     "detail": "",
+     "role": "code"
+    },
+    {
+     "id": "archive",
+     "group": "after",
+     "label": "Completed / dropped archive",
+     "detail": "",
+     "role": "code"
+    },
+    {
+     "id": "recap",
+     "group": "after",
+     "label": "Slack recap: new + overdue",
+     "detail": "",
+     "role": "code"
+    }
+   ],
+   "edges": [
+    {
+     "from": "before",
+     "to": "after",
+     "label": "replace",
+     "style": "solid"
+    },
+    {
+     "from": "tracker",
+     "to": "kanban",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "tracker",
+     "to": "grid",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "tracker",
+     "to": "roadmap",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "tracker",
+     "to": "workload",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "tracker",
+     "to": "archive",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "tracker",
+     "to": "recap",
+     "label": "",
+     "style": "solid"
+    }
+   ]
+  }
+ ],
+ "notes": "A compare block cannot hold the tracker fanning out to six outputs, so this is a graph with BEFORE and AFTER as groups. BEFORE: the six red boxes are a 2x3 grid read row by row, with the grey 'Pain points' panel below them. AFTER: the tracker (cylinder, shape 'store') on the left, the six blue outputs stacked on the right. Multi-line details keep the drawing's line breaks as \\n; the bullets are the drawing's own."
+}

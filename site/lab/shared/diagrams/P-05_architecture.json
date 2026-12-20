@@ -1,0 +1,257 @@
+{
+ "id": "P-05_architecture",
+ "project": "P-05",
+ "level": "detail",
+ "type": "architecture",
+ "title": "P-05 · Architecture: executive action tracker",
+ "subtitle": "AI turns a messy meeting transcript into clean rows; formulas and a small script do the rest. Two human checkpoints: before writing, and before posting to Slack.",
+ "sourceImage": "d-16_P-05_architecture.png",
+ "blocks": [
+  {
+   "kind": "graph",
+   "groups": [
+    {
+     "id": "workspace",
+     "label": "GOOGLE WORKSPACE (company domain)",
+     "note": "",
+     "role": "neutral",
+     "col": 1,
+     "row": 1
+    },
+    {
+     "id": "sheet",
+     "parent": "workspace",
+     "label": "GOOGLE SHEET · TRACKER",
+     "note": "",
+     "role": "data",
+     "col": 3,
+     "row": 1
+    },
+    {
+     "id": "script",
+     "parent": "workspace",
+     "label": "APPS SCRIPT",
+     "note": "bound to the sheet",
+     "role": "code",
+     "col": 3,
+     "row": 2
+    },
+    {
+     "id": "slack",
+     "label": "SLACK",
+     "note": "external",
+     "role": "data",
+     "col": 5,
+     "row": 1
+    }
+   ],
+   "nodes": [
+    {
+     "id": "transcript",
+     "group": "workspace",
+     "label": "Meeting transcript",
+     "detail": "Google Meet → email",
+     "role": "data"
+    },
+    {
+     "id": "agenda",
+     "group": "workspace",
+     "label": "Agenda & decisions",
+     "detail": "Google Doc",
+     "role": "data"
+    },
+    {
+     "id": "gemini",
+     "group": "workspace",
+     "label": "Gemini (Sheets side panel)",
+     "detail": "prompt stored in 'How to update' tab\ncross-checks transcript vs agenda\nfixes speaker labels and names\nDecision vs Action litmus test\nasks when an owner is unclear",
+     "role": "ai"
+    },
+    {
+     "id": "chief-of-staff",
+     "group": "workspace",
+     "badge": "CHECKPOINT 1",
+     "label": "Chief of staff approves the preview",
+     "detail": "",
+     "role": "check"
+    },
+    {
+     "id": "tasks-tracker",
+     "group": "sheet",
+     "shape": "store",
+     "label": "Tasks tracker",
+     "detail": "9 columns · dropdown validation · append-only",
+     "role": "data"
+    },
+    {
+     "id": "calc-tab",
+     "group": "sheet",
+     "shape": "store",
+     "label": "Calc tab",
+     "detail": "COUNTIF · QUERY",
+     "role": "data"
+    },
+    {
+     "id": "archive",
+     "group": "sheet",
+     "shape": "store",
+     "label": "Completed / Dropped",
+     "detail": "FILTER archive tabs",
+     "role": "data"
+    },
+    {
+     "id": "dashboard",
+     "group": "sheet",
+     "label": "Dashboard · 4 views",
+     "detail": "Kanban · data grid · roadmap · workload per executive",
+     "role": "output"
+    },
+    {
+     "id": "onedit",
+     "group": "script",
+     "label": "onEdit()",
+     "detail": "normalizes FR / US date formats",
+     "role": "code"
+    },
+    {
+     "id": "recap-menu",
+     "group": "script",
+     "label": "Recap menu",
+     "detail": "new + overdue by owner\nUrlFetchApp → webhook",
+     "role": "code"
+    },
+    {
+     "id": "send-recap",
+     "group": "workspace",
+     "badge": "CHECKPOINT 2",
+     "label": "Click 'Send recap'",
+     "detail": "",
+     "role": "check"
+    },
+    {
+     "id": "webhook",
+     "group": "slack",
+     "label": "Workflow webhook",
+     "detail": "trigger URL (secret)",
+     "role": "data"
+    },
+    {
+     "id": "exec-channel",
+     "group": "slack",
+     "label": "Executive channel",
+     "detail": "or a DM",
+     "role": "output"
+    }
+   ],
+   "edges": [
+    {
+     "from": "transcript",
+     "to": "gemini",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "agenda",
+     "to": "gemini",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "gemini",
+     "to": "chief-of-staff",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "chief-of-staff",
+     "to": "tasks-tracker",
+     "label": "append rows",
+     "style": "solid"
+    },
+    {
+     "from": "tasks-tracker",
+     "to": "calc-tab",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "tasks-tracker",
+     "to": "archive",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "calc-tab",
+     "to": "dashboard",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "onedit",
+     "to": "tasks-tracker",
+     "label": "on every edit",
+     "style": "dashed"
+    },
+    {
+     "from": "recap-menu",
+     "to": "dashboard",
+     "label": "reads the tracker",
+     "style": "dashed"
+    },
+    {
+     "from": "send-recap",
+     "to": "recap-menu",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "recap-menu",
+     "to": "webhook",
+     "label": "POST JSON",
+     "style": "solid"
+    },
+    {
+     "from": "webhook",
+     "to": "exec-channel",
+     "label": "",
+     "style": "solid"
+    }
+   ]
+  },
+  {
+   "kind": "legend",
+   "items": [
+    {
+     "role": "human",
+     "label": "Human"
+    },
+    {
+     "role": "ai",
+     "label": "AI"
+    },
+    {
+     "role": "code",
+     "label": "Code"
+    },
+    {
+     "role": "data",
+     "label": "Service / data store"
+    },
+    {
+     "role": "check",
+     "label": "Checkpoint / safeguard"
+    },
+    {
+     "role": "output",
+     "label": "Output"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Gemini in Sheets · formulas · Apps Script (onEdit, UrlFetchApp) · Slack Workflow Builder",
+   "role": "neutral"
+  }
+ ],
+ "notes": "Schema extensions: groups[].parent (GOOGLE SHEET and APPS SCRIPT boxes sit inside the dashed GOOGLE WORKSPACE frame; SLACK is a separate dashed frame to its right), nodes[].shape ('store' for the cylinders), nodes[].badge (CHECKPOINT 1 / CHECKPOINT 2 tags). Group grid: workspace-level nodes fill col 1-2 (inputs and Gemini, then Chief of staff below), sheet over script in col 3, 'Click 'Send recap'' at col 4 row 2 inside the workspace frame, Slack col 5. Titles bolded over two lines ('Chief of staff' / 'approves the preview', 'Click' / ''Send recap'') are joined into one label. 'reads the tracker' is drawn from Recap menu up to the Dashboard box. The footer line is in the SVG/PNG only, not the drawio. Public version (external.txt p.39) has the same wording."
+}

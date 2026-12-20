@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Emma Benard, project library (Plein air)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #2A2C3A; --soft: #3b3d4c; --mute: #646777; --line: rgba(42, 44, 58, .17); --wash: rgba(42, 44, 58, .05);
+    --wall: #F5F6F5; --acc: #55638F; --ground: #EFEDE6;
+    --ui: "Bricolage Grotesque", "Helvetica Neue", sans-serif;
+    --txt: "Newsreader", Georgia, serif;
+  }
+  body[data-hour="1"] { --wall: #F8F7F0; --acc: #56805F; }
+  body[data-hour="2"] { --wall: #F9F4EF; --acc: #C6453B; }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--wall); color: var(--ink); font: 400 1.0625rem/1.55 var(--txt); transition: background-color .7s ease-out; overflow-x: hidden; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  h1, h2, h3 { font-family: var(--ui); text-wrap: balance; }
+  p, dd, li { text-wrap: pretty; overflow-wrap: break-word; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .num { font-variant-numeric: tabular-nums; }
+  svg.dabs { display: block; flex: none; }
+
+  /* ---------- two halves: the easel and the list ---------- */
+  .page { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }
+  .easel { position: sticky; top: 0; align-self: start; height: 100vh; padding: 40px 48px 40px 56px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .hung { width: min(100%, calc((100vh - 372px) * 1.3333)); min-width: 240px; }
+  #motif { display: block; width: 100%; aspect-ratio: 4 / 3; background: var(--ground); border: 1px solid rgba(42, 44, 58, .28); box-shadow: 7px 9px 0 rgba(42, 44, 58, .07); touch-action: pan-y; cursor: pointer; }
+  .label { font: 400 .8125rem/1.45 var(--ui); color: var(--mute); max-width: 40ch; margin-top: 16px; }
+  .label b { color: var(--ink); font-weight: 600; }
+
+  .hours { display: grid; border-top: 1px solid var(--line); max-width: 30rem; }
+  .hours button { display: grid; grid-template-columns: 74px 5.4rem minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 8px 11px 0; border-bottom: 1px solid var(--line); font: 400 .9375rem/1.25 var(--ui); position: relative; width: 100%; transition: background-color .15s ease-out; }
+  .hours button::before { content: ""; position: absolute; left: -14px; top: 9px; bottom: 9px; width: 4px; background: var(--acc); transform: scaleY(0); transition: transform .2s ease-out; }
+  .hours button[aria-current="true"]::before { transform: scaleY(1); }
+  .hours button[aria-current="true"] .h { font-weight: 650; }
+  .hours button:hover { background: var(--wash); }
+  .hours .h { font-weight: 500; }
+  .hours .p, .hours .c { color: var(--mute); }
+  .hours .v { display: none; }
+
+  .list-side { padding: 72px 60px 0 24px; max-width: 920px; min-width: 0; }
+  .who h1 { font-size: 1.0625rem; font-weight: 650; }
+  .who .role { font: 400 .9375rem/1.4 var(--ui); color: var(--mute); }
+  .who .big { font: 600 clamp(2.9rem, 5.4vw, 5rem)/.95 var(--ui); letter-spacing: -.028em; margin: 34px 0 26px; text-wrap: balance; max-width: 11ch; }
+  .who .sub { font-size: 1.3125rem; line-height: 1.38; max-width: 34ch; margin-bottom: 24px; }
+  .who .intro p { max-width: 62ch; color: var(--soft); }
+  .who .intro p + p { margin-top: .8em; }
+  .what { margin-top: 30px; padding: 12px 0 12px 16px; border-left: 4px solid var(--acc); font: 550 1.125rem/1.35 var(--ui); transition: border-color .7s ease-out; }
+
+  .hour { padding-top: 76px; }
+  .hour-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 24px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .hour-head .when { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; font: 500 .9375rem/1 var(--ui); margin-bottom: 14px; }
+  .hour-head h2 { font-size: clamp(1.7rem, 2.6vw, 2.35rem); line-height: 1.05; font-weight: 600; letter-spacing: -.018em; }
+  .hour-head .n { font: 400 .9375rem/1.3 var(--ui); color: var(--mute); padding-bottom: 4px; }
+  .hour-head .tag { grid-column: 1 / -1; margin-top: 10px; max-width: 56ch; color: var(--soft); }
+
+  .row { display: grid; grid-template-columns: 176px minmax(0, 1fr); column-gap: 24px; align-items: start; width: 100%; padding: 20px 12px 20px 0; border-bottom: 1px solid var(--line); transition: background-color .15s ease-out; position: relative; }
+  .row::before { content: ""; position: absolute; left: -14px; top: 20px; bottom: 20px; width: 4px; background: var(--acc); transform: scaleY(0); transform-origin: top; transition: transform .2s ease-out; }
+  .row:hover, .row:focus-visible { background: var(--wash); }
+  .row:hover::before, .row:focus-visible::before { transform: scaleY(1); }
+  .pic { display: block; width: 100%; aspect-ratio: 4 / 3; background: #fff center top / cover no-repeat; border: 1px solid rgba(42, 44, 58, .28); transition: box-shadow .18s ease-out, transform .18s ease-out; overflow: hidden; }
+  .pic canvas { display: block; width: 100%; height: 100%; background: var(--ground); }
+  .row:hover .pic, .row:focus-visible .pic { box-shadow: 5px 6px 0 rgba(42, 44, 58, .12); transform: translate(-2px, -2px); }
+  .row .body { display: block; min-width: 0; }
+  .row .meta { display: flex; align-items: center; gap: 10px; font: 400 .875rem/1 var(--ui); color: var(--mute); font-variant-numeric: tabular-nums; }
+  .row .t { display: block; font: 620 1.375rem/1.15 var(--ui); letter-spacing: -.012em; margin-top: 7px; }
+  .row .one { display: block; margin-top: 6px; color: var(--soft); max-width: 56ch; }
+  .row .stat { display: block; margin-top: 8px; font: 400 .9375rem/1.4 var(--ui); color: var(--mute); }
+  .row .stat b { color: var(--ink); font-weight: 650; margin-right: .4em; font-variant-numeric: tabular-nums; }
+  .row .open { display: inline-block; margin-top: 12px; font: 600 .9375rem/1.2 var(--ui); padding-bottom: 3px; border-bottom: 2px solid var(--acc); transition: border-color .15s ease-out; }
+  .row:hover .open, .row:focus-visible .open { border-bottom-color: var(--ink); }
+
+  .after { padding-top: 92px; }
+  .after > h2 { font-size: 1.0625rem; font-weight: 650; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+  .hint { font: 400 .875rem/1.4 var(--ui); color: var(--mute); margin-top: 12px; }
+  .plates { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+  .plates figure { background: #fff; border: 1px solid var(--line); padding: clamp(8px, 1.4vw, 16px); min-width: 0; transition: border-color .15s ease-out; }
+  .plates figure:first-child { grid-column: 1 / -1; }
+  .plates figure:hover { border-color: var(--ink); }
+  .plates figcaption { font: 400 .875rem/1.4 var(--ui); color: var(--mute); padding-top: 10px; }
+  .plates img:focus-visible { outline-offset: 4px; }
+  .around { margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 36px; font: 400 .9375rem/1.45 var(--ui); }
+  .around dt { font-weight: 650; }
+  .around dd { color: var(--soft); }
+
+  .thesis { font-size: clamp(1.7rem, 2.8vw, 2.4rem); line-height: 1.16; max-width: 20ch; margin: 28px 0 14px; text-wrap: balance; }
+  .note { color: var(--mute); max-width: 56ch; font-size: 1rem; }
+  .fold { margin-top: 22px; border-top: 1px solid var(--line); }
+  .fold details, details.kit-code { border-bottom: 1px solid var(--line); }
+  .fold summary, .kit-code summary { cursor: pointer; list-style: none; padding: 13px 36px 13px 0; font: 550 1.0625rem/1.3 var(--ui); position: relative; overflow-wrap: anywhere; }
+  .fold summary::-webkit-details-marker, .kit-code summary::-webkit-details-marker { display: none; }
+  .fold summary:hover, .kit-code summary:hover { background: var(--wash); }
+  .fold summary::after, .kit-code summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 11px; height: 2px; margin-top: -1px; background: var(--ink); }
+  .fold summary::before, .kit-code summary::before { content: ""; position: absolute; right: 12.5px; top: 50%; width: 2px; height: 11px; margin-top: -5.5px; background: var(--ink); transition: transform .18s ease-out; }
+  .fold details[open] > summary::before, .kit-code[open] > summary::before { transform: scaleY(0); }
+  .fold details p { padding: 0 0 16px; max-width: 62ch; color: var(--soft); }
+  .fold dl { padding: 0 0 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; font-size: 1rem; line-height: 1.45; }
+  .fold dl dt { font: 650 .9375rem/1.3 var(--ui); }
+  .fold dl dd { color: var(--soft); }
+  .kit-code pre { margin: 0 0 16px !important; max-width: 100%; }
+
+  .side dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 36px; margin-top: 24px; }
+  .side dt, .side h3 { font: 650 .9375rem/1.3 var(--ui); margin-bottom: 3px; }
+  .side dd, .side li { font-size: 1rem; line-height: 1.45; color: var(--soft); }
+  .lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 36px; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .lists li + li { margin-top: 4px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 10px 34px; margin-top: 24px; font: 600 clamp(1.5rem, 2.4vw, 2rem)/1.2 var(--ui); letter-spacing: -.015em; }
+  .contact a { text-decoration-color: var(--acc); text-decoration-thickness: 3px; text-underline-offset: .22em; }
+  .contact a:hover { text-decoration-color: var(--ink); }
+  .colophon { margin-top: 64px; padding: 16px 0 96px; border-top: 1px solid var(--line); font: 400 .8125rem/1.5 var(--ui); color: var(--mute); max-width: 60ch; }
+
+  /* ---------- the close look ---------- */
+  #look { position: fixed; inset: 0; z-index: 50; background: var(--wall); overflow-y: auto; overscroll-behavior: contain; opacity: 0; transform: translateY(10px); transition: opacity .22s ease-out, transform .22s ease-out; }
+  #look.on { opacity: 1; transform: none; }
+  #strip { display: block; width: 100%; height: 34px; background: var(--ground); border-bottom: 1px solid var(--line); }
+  .bar { position: sticky; top: 0; z-index: 2; background: var(--wall); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 28px; min-height: 54px; font: 500 .9375rem/1 var(--ui); }
+  .bar button { padding: 10px 12px; margin: 0 -12px; }
+  .bar button:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .bar .step { display: flex; align-items: center; gap: 26px; }
+  .bar .pos { color: var(--mute); font-variant-numeric: tabular-nums; }
+  .x { display: inline-block; width: 11px; height: 11px; margin-right: 9px; position: relative; top: 1px; background: linear-gradient(45deg, transparent 44%, currentColor 44%, currentColor 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, currentColor 44%, currentColor 56%, transparent 56%); }
+  .sheet { max-width: 1040px; margin: 0 auto; padding: 56px 28px 110px; }
+  .col { max-width: 44rem; }
+  .sheet .kick { font: 400 .9375rem/1.3 var(--ui); color: var(--mute); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .sheet .kick b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .sheet h2.title { font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1; font-weight: 600; letter-spacing: -.026em; margin: 18px 0 20px; max-width: 18ch; overflow-wrap: break-word; }
+  .sheet .one { font-size: 1.375rem; line-height: 1.36; max-width: 40ch; }
+  .ba { margin-top: 36px; border-top: 2px solid var(--ink); }
+  .ba div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); font: 400 1.125rem/1.35 var(--ui); }
+  .ba dt { color: var(--mute); }
+  .ba .now dd { font-weight: 620; }
+  .result-line { margin-top: 20px; font: 400 1rem/1.4 var(--ui); color: var(--soft); display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; }
+  .result-line b { font-weight: 650; font-size: 1.75rem; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; border-bottom: 4px solid var(--acc); }
+  .facts { margin-top: 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; font: 400 .9375rem/1.4 var(--ui); }
+  .facts dt { color: var(--mute); }
+  .lead { margin-top: 44px; }
+  .lead figure:first-child { grid-column: 1 / -1; }
+  .lead .plates { margin-top: 0; }
+  .parts { margin-top: 46px; }
+  .parts > section { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 20px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .parts h3, .sheet h3.sub { font-size: .9375rem; font-weight: 650; line-height: 1.5; padding-top: 2px; }
+  .parts p { max-width: 62ch; }
+  .parts ul { columns: 2; column-gap: 28px; font: 400 .9375rem/1.4 var(--ui); color: var(--soft); }
+  .parts li { break-inside: avoid; padding: 2px 0 6px 14px; position: relative; }
+  .parts li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 3px; background: var(--acc); transform: rotate(-18deg); }
+  .more { margin-top: 48px; padding-top: 18px; border-top: 2px solid var(--ink); }
+  .more .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .more .plates figure:first-child { grid-column: auto; }
+  .code { margin-top: 48px; padding-top: 18px; border-top: 2px solid var(--ink); max-width: 56rem; min-width: 0; }
+  .code .fold { margin-top: 14px; }
+  .said { margin-top: 52px; max-width: 30ch; }
+  .said p { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.18; font-style: italic; }
+  .said footer { margin-top: 12px; font: 400 .9375rem/1.4 var(--ui); color: var(--mute); }
+  .turn { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 2px solid var(--ink); }
+  .turn button { padding: 16px 12px 18px 0; font: 400 .875rem/1.3 var(--ui); color: var(--mute); transition: background-color .15s ease-out; }
+  .turn button:hover { background: var(--wash); }
+  .turn button + button { text-align: right; border-left: 1px solid var(--line); padding: 16px 0 18px 12px; }
+  .turn b { display: block; font-size: 1.125rem; font-weight: 620; color: var(--ink); margin-top: 3px; }
+
+  /* ---------- tablet ---------- */
+  @media (max-width: 1180px) {
+    .easel { padding: 32px 30px 32px 32px; }
+    .list-side { padding: 56px 32px 0 16px; }
+    .hours button { grid-template-columns: 74px minmax(0, 1fr) auto; }
+    .hours svg { grid-row: 1 / 3; }
+    .hours .h { grid-column: 2; }
+    .hours .p { grid-column: 2; grid-row: 2; font-size: .8125rem; }
+    .hours .c { grid-column: 3; grid-row: 1 / 3; }
+    .row { grid-template-columns: 132px minmax(0, 1fr); column-gap: 18px; }
+    .row .t { font-size: 1.25rem; }
+  }
+
+  /* ---------- phone: the painting becomes a strip that stays with you ---------- */
+  @media (max-width: 859px) {
+    .page { display: block; }
+    .easel { z-index: 5; height: auto; padding: 0; gap: 0; background: var(--wall); border-bottom: 1px solid var(--line); transition: background-color .7s ease-out; }
+    .hung { width: 100%; min-width: 0; }
+    #motif { aspect-ratio: auto; height: 104px; border: 0; border-bottom: 1px solid rgba(42, 44, 58, .28); box-shadow: none; }
+    .label { display: none; }
+    .hours { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0; max-width: none; }
+    .hours button { display: block; padding: 9px 4px 10px 14px; border-bottom: 0; border-left: 1px solid var(--line); font-size: .875rem; }
+    .hours button:first-child { border-left: 0; }
+    .hours button::before { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 3px; transform: scaleX(0); transform-origin: left; }
+    .hours button[aria-current="true"]::before { transform: scaleX(1); }
+    .hours svg, .hours .p, .hours .c { display: none; }
+    .hours .h, .hours .v { display: block; }
+    .hours .v { color: var(--mute); font-size: .8125rem; margin-top: 2px; }
+    .list-side { padding: 34px 20px 0; max-width: none; }
+    .who .big { font-size: clamp(2.7rem, 13.5vw, 3.6rem); margin: 22px 0 20px; }
+    .who .sub { font-size: 1.1875rem; }
+    .hour { padding-top: 56px; scroll-margin-top: 158px; }
+    .hour-head { grid-template-columns: minmax(0, 1fr); }
+    .hour-head .n { padding: 6px 0 0; }
+    .row { grid-template-columns: minmax(0, 1fr); padding: 18px 0 20px; row-gap: 14px; }
+    .row::before { display: none; }
+    .pic { aspect-ratio: 16 / 9; }
+    .after { padding-top: 64px; }
+    .plates, .more .plates { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .around, .side dl, .lists, .fold dl { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .bar { padding: 0 18px; }
+    .bar .step { gap: 14px; }
+    .sheet { padding: 34px 20px 110px; }
+    .sheet .one { font-size: 1.1875rem; }
+    .ba div { grid-template-columns: 4.2rem minmax(0, 1fr); font-size: 1rem; }
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    .parts > section { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .parts ul { columns: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0s !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body data-hour="0">
+
+<div class="page" id="page">
+  <aside class="easel" aria-label="Project groups">
+    <div class="hung">
+      <canvas id="motif" role="img" aria-label="A painted grainstack in a field. Its colours change with the hour as you move between the three project groups."></canvas>
+      <p class="label" id="wall-label"></p>
+    </div>
+    <nav class="hours" id="hours" aria-label="Jump to a group"></nav>
+  </aside>
+
+  <main class="list-side" id="main">
+    <header class="who" id="who"></header>
+    <div id="groups"></div>
+    <section class="after" id="fits"></section>
+    <section class="after" id="questions"></section>
+    <section class="after side" id="side"></section>
+    <section class="after" id="contact"></section>
+    <p class="colophon" id="colophon"></p>
+  </main>
+</div>
+
+<div id="look" role="dialog" aria-modal="true" aria-labelledby="look-title" hidden>
+  <canvas id="strip" aria-hidden="true"></canvas>
+  <div class="bar">
+    <button type="button" id="look-close"><span class="x" aria-hidden="true"></span>All projects</button>
+    <div class="step">
+      <button type="button" id="look-prev" aria-label="Previous project">Previous</button>
+      <span class="pos" id="look-pos"></span>
+      <button type="button" id="look-next" aria-label="Next project">Next</button>
+    </div>
+  </div>
+  <article class="sheet" id="sheet"></article>
+</div>
+
+<script src="shared/data.js"></script>
+<script src="shared/kit.js"></script>
+<script src="shared/mocks.js"></script>
+<script>
+(function () {
+  var D = KIT.data, el = KIT.el;
+  var still = KIT.thumb || KIT.reducedMotion;
+  var narrow = matchMedia("(max-width: 859px)");
+
+  /* Three hours of one motif. Five colours each, read by eye from Monet's Grainstacks (1890 to 91). */
+  var HOURS = [
+    { name: "Morning", src: "Snow effect, morning", acc: "#55638F", wall: "#F5F6F5",
+      c: ["#C5D3E8", "#F1DCC0", "#E3A693", "#8E9CC2", "#55638F"],
+      role: { sky: [1, 1, 0, 0, 1], skyLow: [1, 1, 2, 0], far: [3, 3, 4, 0], field: [0, 0, 0, 1, 3], fieldLow: [0, 0, 3, 2, 1], lit: [2, 2, 1, 2], dark: [4, 4, 3], shade: [3, 3, 4, 0] },
+      dir: 1, bias: -.05, sx: -.2, rx: .26, ry: .05 },
+    { name: "Midday", src: "End of summer", acc: "#56805F", wall: "#F8F7F0",
+      c: ["#A9C6DE", "#E0C862", "#9FB45A", "#56805F", "#B9783F"],
+      role: { sky: [0, 0, 0, 0, 1], skyLow: [0, 0, 0, 1], far: [3, 3, 2, 3, 0], field: [1, 1, 2, 1, 2], fieldLow: [2, 2, 1, 3], lit: [1, 1, 4, 1], dark: [4, 4, 3, 4], shade: [3, 3, 0, 2] },
+      dir: .35, bias: .22, sx: .02, rx: .2, ry: .032 },
+    { name: "Dusk", src: "Sunset", acc: "#C6453B", wall: "#F9F4EF",
+      c: ["#F2B950", "#E77B3C", "#C6453B", "#8A4A7A", "#3A3F73"],
+      role: { sky: [0, 0, 0, 1, 0], skyLow: [1, 1, 0, 2], far: [3, 3, 2, 4], field: [1, 1, 2, 0, 2], fieldLow: [2, 2, 3, 1], lit: [2, 1, 2], dark: [4, 4, 3, 4], shade: [4, 3, 3, 4] },
+      dir: -.7, bias: -.3, sx: .22, rx: .28, ry: .052 }
+  ];
+  var ORDER = { sky: 0, skyLow: .5, far: 1.5, field: 2.4, fieldLow: 3, shade: 3.9, dark: 4.8, lit: 5.5 };
+  var GROUND = "#EFEDE6";
+
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function hash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
+  function rgb(hex) { var n = parseInt(hex.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }
+  HOURS.forEach(function (h) { h.rgb = h.c.map(rgb); });
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function tone(c, j, k, f) {
+    var m = (1 + (j - .5) * .17) * f, d = (k - .5) * 12;
+    return "rgb(" + clamp(Math.round(c[0] * m + d), 0, 255) + "," + clamp(Math.round(c[1] * m), 0, 255) + "," + clamp(Math.round(c[2] * m - d), 0, 255) + ")";
+  }
+
+  /* The motif, in a 4:3 picture measured 0 to 1 each way. */
+  function stackHalf(y) { return y >= .30 && y < .52 ? (y - .30) / .22 * .17 + .01 : y >= .52 && y < .74 ? .165 - (y - .52) * .07 : 0; }
+  function treeTop(x) { return .478 + .018 * Math.sin(x * 9) + .011 * Math.sin(x * 23 + 1); }
+  function part(d, S) {
+    var x = d.xn, y = d.yn, dx = x - .46, hw = stackHalf(y);
+    if (hw && Math.abs(dx) < hw) return d.j[0] < clamp(.5 + S.bias + S.dir * dx / .16 * .6, .06, .94) ? "lit" : "dark";
+    if (y > .7) { var ex = (dx - S.sx) / S.rx, ey = (y - .757) / S.ry; if (ex * ex + ey * ey < 1) return "shade"; }
+    if (y < .56) return y > treeTop(x) ? "far" : y > .34 + d.j[0] * .1 ? "skyLow" : "sky";
+    return y > .76 + d.j[0] * .1 ? "fieldLow" : "field";
+  }
+  /* Stroke direction belongs to the motif, not the hour, so each repaint covers the last one exactly. */
+  function lean(d) {
+    var x = d.xn, y = d.yn, dx = x - .46, w = d.j[1] - .5, hw = stackHalf(y);
+    if (hw && Math.abs(dx) < hw) return y < .52 ? (dx < 0 ? -1 : 1) * .95 + w * .3 : 1.45 + w * .3;
+    if (y < .56) return y > treeTop(x) ? 1.25 + w * .5 : -.12 + w * .45;
+    return .26 + w * .5;
+  }
+
+  /* kind: "motif" (the grainstack) or "strip" (a band of colour notes). frame() says which part of the picture the canvas shows. */
+  function Painter(cv, kind, seed, frame) {
+    var ctx = cv.getContext("2d"), dabs = [], extra = [], W = 0, H = 0, raf = 0, hour = 0, fr, unit = 6;
+    function place(d) {
+      if (kind === "strip") { d.xn = d.x / W; d.yn = d.y / H; d.a = .35 + (d.j[1] - .5) * .7; return d; }
+      d.yn = fr.y0 + d.y / H * fr.span;
+      d.xn = .46 + (d.x - W * fr.cx) / (H / fr.span * 4 / 3);
+      d.a = lean(d);
+      if (d.a > 1 && d.a < 1.42 && !stackHalf(d.yn)) d.l *= .72;
+      return d;
+    }
+    function layout() {
+      cancelAnimationFrame(raf);
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = cv.clientWidth; H = cv.clientHeight;
+      if (!W || !H) return false;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = GROUND; ctx.fillRect(0, 0, W, H);
+      fr = frame ? frame() : null;
+      unit = kind === "strip" ? Math.max(4.6, H / 6.4) : Math.max(4.3, H / fr.div);
+      var r = rng(seed), rows = Math.ceil(H / (unit * 1.1)) + 1, cols = Math.ceil(W / (unit * 2.2)) + 2;
+      dabs = []; extra = [];
+      for (var i = 0; i < rows; i++) for (var k = 0; k < cols; k++) {
+        var q = [r(), r(), r(), r(), r(), r(), r(), r()];
+        if (q[7] < .055) continue;
+        dabs.push(place({
+          x: (k - .5 + (i % 2) * .5) * unit * 2.2 + (q[0] - .5) * unit * .8, y: (i + .35) * unit * 1.1 + (q[1] - .5) * unit * .55,
+          l: unit * (1.45 + q[2] * .95), t: unit * (.66 + q[3] * .36), j: [q[4], q[5], q[6], q[0], q[1]]
+        }));
+      }
+      return true;
+    }
+    function look(d, S) {
+      if (kind === "strip") return S.rgb[Math.floor(clamp(d.xn * 5 + (d.j[0] - .5) * 1.3, 0, 4.99))];
+      var list = S.role[d.p];
+      return S.rgb[list[Math.floor(d.j[2] * list.length)]];
+    }
+    function dab(d, S) {
+      var c = look(d, S);
+      ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.a);
+      ctx.fillStyle = tone(c, d.j[3], d.j[4], 1); ctx.fillRect(-d.l / 2, -d.t / 2, d.l, d.t);
+      ctx.fillStyle = tone(c, d.j[3], d.j[4], .87); ctx.fillRect(-d.l / 2, d.t / 2 - d.t * .24, d.l * (.55 + d.j[0] * .45), d.t * .24);
+      ctx.restore();
+    }
+    function paint(h, ms) {
+      cancelAnimationFrame(raf);
+      hour = h;
+      if (!W && !layout()) return;
+      var S = HOURS[h], list = dabs.concat(extra);
+      list.forEach(function (d) { d.p = kind === "strip" ? "strip" : part(d, S); d.k = kind === "strip" ? d.xn * 3 + d.j[2] : ORDER[d.p] + d.yn * .6 + d.j[2] * .9; });
+      list.sort(function (a, b) { return a.k - b.k; });
+      if (!ms || still) { list.forEach(function (d) { dab(d, S); }); return; }
+      var t0 = performance.now(), done = 0;
+      (function step(now) {
+        var p = clamp((now - t0) / ms, 0, 1), upto = Math.floor((1 - Math.pow(1 - p, 1.6)) * list.length);
+        for (; done < upto; done++) dab(list[done], S);
+        if (p < 1) raf = requestAnimationFrame(step);
+      })(t0);
+    }
+    function touch(px, py) {
+      if (!W || kind === "strip" || extra.length > 220) return;
+      for (var n = 0; n < 2; n++) {
+        var d = place({ x: px + (Math.random() - .5) * unit * 2.4, y: py + (Math.random() - .5) * unit * 1.6, l: unit * (1.5 + Math.random() * .9), t: unit * (.7 + Math.random() * .3),
+          j: [Math.random(), Math.random(), Math.random(), Math.random(), Math.random()] });
+        d.p = part(d, HOURS[hour]); extra.push(d); dab(d, HOURS[hour]);
+      }
+    }
+    return { layout: layout, paint: paint, touch: touch };
+  }
+
+  /* A painter's colour note: a few separate strokes, as SVG. */
+  function note(cols, seed, w, h) {
+    var r = rng(seed), n = cols.length, s = '<svg class="dabs" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true" focusable="false">';
+    for (var i = 0; i < n; i++) {
+      var bw = w / n * (1.05 + r() * .45), bh = h * (.26 + r() * .1), cx = w / n * (i + .5) + (r() - .5) * 3, cy = h * (.32 + r() * .36), a = -32 + r() * 58;
+      s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + (cy - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + cols[i] + '" transform="rotate(' + a.toFixed(1) + " " + cx.toFixed(1) + " " + cy.toFixed(1) + ')"/>';
+    }
+    return s + "</svg>";
+  }
+  function swatch(p) {
+    var r = rng(hash(p.id)), c = HOURS[p.pillar - 1].c, n = 3 + Math.floor(r() * 3), cols = [], at = Math.floor(r() * 5);
+    for (var i = 0; i < n; i++) { cols.push(c[at % 5]); at += 1 + Math.floor(r() * 2); }
+    return note(cols, hash(p.id) + 3, 46, 26);
+  }
+  function words(n) { return n + (n === 1 ? " project" : " projects"); }
+  function cover(p) {
+    var m = (p.media || []).filter(function (x) { return x.type !== "video"; });
+    return m.filter(function (x) { return x.type === "shot"; })[0] || m[0] || null;
+  }
+  function gallery(items) { return el("div.plates", null, items.map(function (m) { return KIT.mediaEl(m); })); }
+
+  /* ---------- overview ---------- */
+  var P = D.person, studies = [], lazy = [];
+  document.getElementById("who").append(
+    el("h1", null, P.name),
+    el("p.role", null, P.role + ", " + P.where),
+    el("p.big", null, P.headline),
+    el("p.sub", null, P.sub),
+    el("div.intro", null, D.intro.map(function (t) { return el("p", null, t); })),
+    el("p.what", null, D.projects.length + " projects, in " + D.pillars.length + " groups. Open any of them for the full story, the visuals and the code.")
+  );
+
+  var hoursNav = document.getElementById("hours"), groups = document.getElementById("groups"), sections = [];
+  function goHour(i) { sections[i].scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); }
+  D.pillars.forEach(function (pl, i) {
+    var H = HOURS[i], list = KIT.inPillar(pl.n);
+    var sec = el("section.hour", { id: "hour-" + pl.n, "aria-labelledby": "hour-h-" + pl.n }, [
+      el("div.hour-head", null, [
+        el("p.when", null, [el("span", { html: note(H.c, 40 + i, 74, 22) }), H.name]),
+        el("h2", { id: "hour-h-" + pl.n }, pl.title),
+        el("p.n.num", null, words(list.length)),
+        el("p.tag", null, pl.tagline)
+      ]),
+      el("ul", null, list.map(function (p) {
+        var c = cover(p), pic = el("span.pic", { "aria-hidden": "true" });
+        if (c) { pic.setAttribute("data-bg", c.src); lazy.push(pic); }
+        else {
+          /* no screenshot for this one: a small study of the motif, framed differently for each project */
+          var cv = el("canvas"), r = rng(hash(p.id) + 11), cx = .2 + r() * .6, y0 = .12 + r() * .16;
+          pic.appendChild(cv);
+          studies.push({ p: Painter(cv, "motif", hash(p.id), function () { return { y0: y0, span: .64, cx: cx, div: 13 }; }), h: i });
+        }
+        return el("li", null, el("button.row", { type: "button", "data-id": p.id, onclick: function () { KIT.go(p.id); } }, [
+          pic,
+          el("span.body", null, [
+            el("span.meta", null, [el("span", { html: swatch(p) }), p.id]),
+            el("span.t", null, p.short),
+            el("span.one", null, p.oneLine),
+            el("span.stat", null, [el("b", null, p.stat), p.statLabel]),
+            el("span.open", null, "Open the project")
+          ])
+        ]));
+      }))
+    ]);
+    groups.appendChild(sec); sections.push(sec);
+    hoursNav.appendChild(el("button", { type: "button", onclick: function () { goHour(i); } }, [
+      el("span", { html: note(H.c, 40 + i, 74, 22) }),
+      el("span.h", null, H.name),
+      el("span.p", null, pl.short),
+      el("span.v", null, pl.verb + ", " + list.length),
+      el("span.c.num", null, String(list.length))
+    ]));
+  });
+
+  function showBg(n) { n.style.backgroundImage = 'url("' + n.getAttribute("data-bg") + '")'; }
+  if ("IntersectionObserver" in window && !KIT.thumb) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { showBg(e.target); io.unobserve(e.target); } }); }, { rootMargin: "500px 0px" });
+    lazy.forEach(function (n) { io.observe(n); });
+  } else lazy.forEach(showBg);
+
+  var fits = document.getElementById("fits");
+  fits.append(el("h2", null, "How it fits together"));
+  if (D.overview && D.overview.length) fits.append(el("p.hint", null, "Click any image to enlarge it."), gallery(D.overview));
+  fits.append(el("dl.around", null, [
+    D.usedBy ? el("div", null, [el("dt", null, "Used by"), el("dd", null, D.usedBy.join(", "))]) : null,
+    D.milestone ? el("div", null, [el("dt", null, D.milestone.label), el("dd", null, D.milestone.note)]) : null,
+    D.comingNext ? el("div", null, [el("dt", null, "Coming next"), el("dd", null, D.comingNext)]) : null
+  ].filter(Boolean)));
+
+  document.getElementById("questions").append(
+    el("h2", null, "Questions I asked before building"),
+    el("p.thesis", null, P.thesis),
+    el("p.note", null, D.decisionNote),
+    el("div.fold", null, D.decision.map(function (q, i) { return el("details", i === 0 ? { open: "" } : null, [el("summary", null, q.q), el("p", null, q.a)]); })
+      .concat(D.glossary && D.glossary.length ? [el("details", null, [el("summary", null, "Glossary of the technical terms (" + D.glossary.length + ")"),
+        el("dl", null, D.glossary.map(function (g) { return el("div", null, [el("dt", null, g.term), el("dd", null, g.def + (g.where ? " (" + g.where + ")" : ""))]); }))])] : []))
+  );
+  document.getElementById("side").append(
+    el("h2", null, "Away from the desk"),
+    el("dl", null, P.interests.map(function (o) { return el("div", null, [el("dt", null, o.k), el("dd", null, o.v)]); })),
+    el("div.lists", null, [["Studies", P.education], ["Before this", P.before], ["Languages", [P.languages.join(", ")]]].map(function (g) {
+      return el("div", null, [el("h3", null, g[0]), el("ul", null, g[1].map(function (t) { return el("li", null, t); }))]);
+    }))
+  );
+  document.getElementById("contact").append(
+    el("h2", null, "Get in touch"),
+    el("p.contact", null, [["Email", "email"], ["LinkedIn", "linkedin"], ["CV", "cv"]].map(function (x) { return el("a", { href: P.contact[x[1]] }, x[0]); }))
+  );
+  document.getElementById("colophon").textContent = "The painting is drawn in code, one stroke at a time: a single grainstack at three hours of the day, after Monet\u2019s series of 1890 to 91. Each group of projects takes one hour\u2019s colours.";
+
+  /* ---------- the painting and the hour ---------- */
+  var cvMotif = document.getElementById("motif");
+  var easel = Painter(cvMotif, "motif", 1891, function () { return narrow.matches ? { y0: .2, span: .64, cx: .5, div: 22 } : { y0: 0, span: 1, cx: .46, div: 46 }; });
+  var strip = Painter(document.getElementById("strip"), "strip", 77);
+  var wallLabel = document.getElementById("wall-label"), now = -1;
+  function setHour(h, ms) {
+    if (h === now) return;
+    now = h;
+    document.body.setAttribute("data-hour", h);
+    [].forEach.call(hoursNav.children, function (b, i) { if (i === h) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    wallLabel.innerHTML = "";
+    wallLabel.append(el("b", null, HOURS[h].name + ". "), "One grainstack, three hours. Colours after Monet, \u201C" + HOURS[h].src + "\u201D. Click the painting for the next hour.");
+    easel.paint(h, ms);
+  }
+  function hourAtScroll() {
+    var line = innerHeight * (narrow.matches ? .62 : .5), h = 0;
+    sections.forEach(function (s, i) { if (s.getBoundingClientRect().top < line) h = i; });
+    return h;
+  }
+  function drawStudies() { studies.forEach(function (s) { s.p.layout(); s.p.paint(s.h, 0); }); }
+  var ticking = false;
+  addEventListener("scroll", function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { ticking = false; setHour(hourAtScroll(), 1100); });
+  }, { passive: true });
+  var rz = 0, lastW = innerWidth;
+  addEventListener("resize", function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () {
+      if (innerWidth === lastW) return; /* ignore the phone address bar */
+      lastW = innerWidth; easel.layout(); easel.paint(now < 0 ? 0 : now, 0); drawStudies();
+      var cur = KIT.current && KIT.current();
+      if (cur) { strip.layout(); strip.paint(cur.pillar - 1, 0); }
+    }, 140);
+  });
+  var lastTouch = 0;
+  cvMotif.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse" || still || e.timeStamp - lastTouch < 45) return;
+    lastTouch = e.timeStamp;
+    var b = cvMotif.getBoundingClientRect(); easel.touch(e.clientX - b.left, e.clientY - b.top);
+  });
+  cvMotif.addEventListener("click", function () { goHour((now + 1) % sections.length); });
+  easel.layout();
+  setHour(hourAtScroll(), 1900);
+  drawStudies();
+
+  /* ---------- close look ---------- */
+  var look = document.getElementById("look"), sheet = document.getElementById("sheet"), page = document.getElementById("page"), hideT = 0;
+  function fact(k, v) { return el("div", null, [el("dt", null, k), el("dd", null, v)]); }
+  function render(p) {
+    var pl = KIT.pillar(p.pillar), nb = KIT.neighbours(p.id), H = HOURS[p.pillar - 1], kind = D.kinds && D.kinds[p.kind];
+    var media = p.media || [], code = p.code || [];
+    look.style.setProperty("--acc", H.acc);
+    look.style.setProperty("--wall", H.wall);
+    document.getElementById("look-pos").textContent = nb.index + " of " + nb.total;
+    sheet.innerHTML = "";
+    var kids = [
+      el("div.col", null, [
+        el("p.kick", null, [el("span", { html: swatch(p) }), el("b", null, p.id), H.name + ", " + pl.title]),
+        el("h2.title", { id: "look-title" }, p.title),
+        el("p.one", null, p.oneLine),
+        el("dl.ba", null, [
+          el("div", null, [el("dt", null, "Before"), el("dd", null, p.before)]),
+          el("div.now", null, [el("dt", null, "After"), el("dd", null, p.after)])
+        ]),
+        el("p.result-line", null, [el("b", null, p.stat), el("span", null, p.statLabel)]),
+        el("dl.facts", null, [
+          fact("Built with", p.stack.join(", ")),
+          fact("For", p.users.join(", ")),
+          fact("When", p.dateLabel),
+          kind ? fact("Kind", kind.label + " (" + kind.note + ")") : null
+        ].filter(Boolean))
+      ])
+    ];
+    if (media.length) kids.push(el("div.lead", null, [gallery([media[0]]), el("p.hint", null, media[0].type === "video" ? "" : "Click the image to enlarge it." + (media.length > 1 ? " " + (media.length - 1) + " more below." : ""))]));
+    kids.push(el("div.col.parts", null, KIT.sections(p).map(function (s) { return el("section", null, [el("h3", null, s.label), el("p", null, s.text)]); })
+      .concat(p.concepts && p.concepts.length ? [el("section", null, [el("h3", null, "Concepts used"), el("ul", null, p.concepts.map(function (c) { return el("li", null, c); }))])] : [])));
+    if (media.length > 1) kids.push(el("div.more", null, [el("h3.sub", null, "All the visuals (" + media.length + ")"), el("p.hint", null, "Click any image to enlarge it, then use the arrows."), gallery(media.slice(1))]));
+    if (code.length) kids.push(el("div.code", null, [el("h3.sub", null, "Code and prompts"), el("p.hint", null, "Sanitized excerpts. Open one to read it."), el("div.fold", null, code.map(function (c) { return KIT.codeEl(c); }))]));
+    if (p.quote) kids.push(el("blockquote.said", null, [el("p", null, "\u201C" + p.quote.text + "\u201D"), el("footer", null, p.quote.by)]));
+    kids.push(el("nav.turn", { "aria-label": "Other projects" }, [
+      el("button", { type: "button", onclick: function () { KIT.go(nb.prev.id, true); } }, [nb.prev.id + ", previous", el("b", null, nb.prev.short)]),
+      el("button", { type: "button", onclick: function () { KIT.go(nb.next.id, true); } }, [nb.next.id + ", next", el("b", null, nb.next.short)])
+    ]));
+    kids.forEach(function (k) { sheet.appendChild(k); });
+  }
+  KIT.route({
+    open: function (p) {
+      var fresh = look.hidden || !look.classList.contains("on");
+      clearTimeout(hideT);
+      render(p);
+      look.hidden = false;
+      look.scrollTop = 0;
+      document.documentElement.style.overflow = "hidden";
+      page.inert = true;
+      strip.layout(); strip.paint(p.pillar - 1, fresh ? 0 : 320);
+      if (fresh) {
+        void look.offsetWidth; look.classList.add("on");
+        document.getElementById("look-close").focus({ preventScroll: true });
+      }
+      document.title = p.id + " " + p.short + ", Emma Benard";
+    },
+    close: function () {
+      look.classList.remove("on");
+      page.inert = false;
+      document.documentElement.style.overflow = "";
+      document.title = "Emma Benard, project library (Plein air)";
+      hideT = setTimeout(function () { look.hidden = true; }, still ? 0 : 230);
+    }
+  });
+  document.getElementById("look-close").onclick = function () { KIT.back(); };
+  document.getElementById("look-prev").onclick = function () { KIT.go(KIT.neighbours(KIT.current().id).prev.id, true); };
+  document.getElementById("look-next").onclick = function () { KIT.go(KIT.neighbours(KIT.current().id).next.id, true); };
+})();
+</script>
+<script src="shared/switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Emma Benard, project library: Registres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stone:#DDE0DC;      /* limestone ground */
+  --stone-hi:#F0F1ED;   /* dressed, whitewashed stone: the sheet */
+  --stone-lo:#C6CAC5;
+  --blue:#24579F;       /* Egyptian blue */
+  --red:#A63F2A;        /* red ochre */
+  --ochre:#C9982E;      /* yellow ochre */
+  --green:#2E7A59;      /* malachite */
+  --black:#1C1B19;      /* carbon black */
+  --grid:rgba(166,63,42,.2);
+  --sans:"Archivo","Helvetica Neue",sans-serif;
+  --serif:"Literata",Georgia,serif;
+  --pad:40px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--stone);color:var(--black);font:400 17px/1.55 var(--serif);font-optical-sizing:auto}
+h1,h2,h3,p,dl,dd,ol,ul,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--black)}
+:focus-visible{outline:2px solid var(--black);outline-offset:3px}
+h1,h2,h3{font-family:var(--sans);text-wrap:balance}
+p{text-wrap:pretty}
+.k-ai{--pig:var(--blue);--on:var(--stone-hi)}
+.k-code{--pig:var(--ochre);--on:var(--black)}
+.k-tool{--pig:var(--green);--on:var(--stone-hi)}
+.k-adoption{--pig:var(--black);--on:var(--stone-hi)}
+
+/* ---------- head of the wall ---------- */
+.top{padding:34px var(--pad) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 56px;align-items:end}
+.who h1{font-weight:800;font-stretch:88%;font-size:clamp(44px,6.2vw,92px);line-height:.92;letter-spacing:-.02em}
+.who p{font-family:var(--sans);font-size:15px;line-height:1.4;margin-top:14px;max-width:34ch}
+.who p b{font-weight:700}
+.claim .thesis{font-family:var(--sans);font-weight:600;font-stretch:96%;font-size:clamp(22px,2.3vw,32px);line-height:1.15;color:var(--blue);max-width:22ch;text-wrap:balance}
+.claim .sub{margin-top:10px;max-width:56ch;font-size:16px}
+.lede{font-family:var(--sans);font-weight:700;font-size:19px;line-height:1.25}
+.legend{width:100%}
+.links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;margin-top:26px;padding-top:12px;border-top:2px solid var(--black);font-family:var(--sans);font-size:14px}
+.links .contact{display:flex;gap:22px;margin-left:auto;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 24px}
+.legend li{display:flex;align-items:center;gap:8px;line-height:1.25}
+.legend i{flex:none;width:12px;height:22px;background:var(--pig);border:1.5px solid var(--pig)}
+.legend i.sk{background:none;border-color:var(--red)}
+.legend small{font-size:inherit;color:#55534e}
+
+/* ---------- the wall ---------- */
+.wall-wrap{container-type:inline-size;margin:0 var(--pad);padding-bottom:10px}
+.wall{--u:calc(100cqw / 40);
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:var(--u) var(--u);border-right:1px solid var(--grid);padding-top:var(--u)}
+.reg{--fw:3;display:grid;grid-template-columns:calc(8 * var(--u)) minmax(0,1fr);margin-bottom:var(--u)}
+.reg-head{display:grid;grid-template-rows:calc(11 * var(--u)) 1fr}
+.reg-head > div:first-child{padding:calc(var(--u) * .5) var(--u) 0 0}
+.reg-head .roman{font-family:var(--sans);font-weight:800;font-stretch:75%;font-size:calc(var(--u) * 1.5);line-height:1;color:var(--red)}
+.reg-head h2{font-weight:700;font-stretch:92%;font-size:clamp(16px,1.55vw,23px);line-height:1.12;margin-top:.35em}
+.say{grid-column:1/-1;min-height:4.4em;padding:.7em 0 0;font-size:16px;line-height:1.42;max-width:none}
+.say b{font-family:var(--sans);font-weight:700;color:var(--red);margin-right:.5em}
+.say em{font-style:normal;font-family:var(--sans);font-weight:600;font-size:.92em;margin-left:.5em;color:var(--blue)}
+.reg-head .count{border-top:2px solid var(--black);padding-top:.5em;font-family:var(--sans);font-size:13px;color:#55534e}
+.track{display:flex}
+.cell{flex:none;width:calc(4 * var(--u));display:block}
+.cell{cursor:pointer}
+.cell:focus-visible{outline-offset:-2px}
+.figarea{display:flex;align-items:flex-end;height:calc(11 * var(--u))}
+.fig{position:relative;width:calc(var(--fw) * var(--u));height:calc(var(--h) * var(--u));border:1.5px solid var(--red);color:var(--red);
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:calc(var(--u) * .3);padding:calc(var(--u) * .25) calc(var(--u) * .25) calc(var(--u) * .3);transition:color 120ms linear var(--d,0ms)}
+.fig::before{content:"";position:absolute;inset:-1.5px;background:var(--pig);clip-path:inset(100% 0 0 0);transition:clip-path 250ms ease-out var(--d,0ms)}
+.feat .fig,.feat .fig::before{border-radius:calc(var(--fw) * var(--u) / 2) calc(var(--fw) * var(--u) / 2) 0 0}
+.scene{position:relative;flex:1 1 0;min-height:0;width:100%;overflow:hidden;background:var(--stone-hi);clip-path:inset(100% 0 0 0);transition:clip-path 250ms ease-out var(--d,0ms)}
+.feat .scene{border-radius:calc((var(--fw) - .5) * var(--u) / 2) calc((var(--fw) - .5) * var(--u) / 2) 0 0}
+.scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform 300ms ease-out}
+.scene.art img{object-position:center 30%}
+.painted .scene{clip-path:inset(0)}
+.cell:hover .scene img,.cell:focus-visible .scene img{transform:scale(1.07)}
+.fid{position:relative;flex:none;font-family:var(--sans);font-weight:800;font-stretch:78%;font-size:calc(var(--u) * .92);line-height:1;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.painted .cell:not(.sketch) .fig{color:var(--on)}
+.painted .cell:not(.sketch) .fig::before{clip-path:inset(0)}
+.cell:hover .fig,.cell:focus-visible .fig{outline:2px solid var(--black);outline-offset:3px}
+.lab{display:block;min-height:calc(3 * var(--u));border-top:2px solid var(--black);padding:.45em .7em .8em 0;overflow-wrap:anywhere;font-family:var(--sans);font-size:clamp(11.5px,.92vw,13.5px);line-height:1.2}
+.lab b{display:block;font-weight:650;font-stretch:88%}
+.lab .when{display:block;color:#55534e;font-stretch:88%;margin-top:.15em;font-variant-numeric:tabular-nums}
+.sketch .lab .when{color:var(--red)}
+.lab .one{display:none}
+.lab .open{display:inline-block;margin-top:.5em;padding:2px 8px 1px;border:1.5px solid var(--black);font-weight:700;transition:background-color 120ms linear,color 120ms linear}
+.cell:hover .lab .open,.cell:focus-visible .lab .open{background:var(--black);color:var(--stone-hi)}
+.cell:hover .lab b,.cell:focus-visible .lab b{text-decoration:underline;text-underline-offset:.18em}
+.now .fig,.now .fig::before,.now .scene,.now .sheet{transition:none!important;animation:none!important}
+
+/* ---------- text below the wall ---------- */
+.below{padding:56px var(--pad) 110px}
+.below h2{font-weight:750;font-stretch:90%;font-size:clamp(24px,2.5vw,34px);line-height:1.08;letter-spacing:-.01em}
+.intro{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 56px;padding-bottom:52px}
+.intro .two{columns:2 20rem;column-gap:40px}
+.intro .two p + p{margin-top:.9em}
+.intro .two p{break-inside:avoid}
+.fits{border-top:2px solid var(--black);padding:26px 0 52px}
+.hint{font-family:var(--sans);font-size:14px;color:#55534e;margin-top:6px}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px;align-items:start}
+.plates > :first-child{grid-column:1/-1}
+.fits .plates{grid-template-columns:repeat(2,minmax(0,1fr))}
+.plates .kit-media{background:#fff;border:1px solid var(--stone-lo);padding:14px}
+.plates figcaption{margin-top:10px;font-family:var(--sans);font-size:14px;line-height:1.35}
+.ask{border-top:2px solid var(--black);padding:26px 0 52px}
+.ask .note{max-width:62ch;margin-top:10px}
+.ask ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px;margin-top:30px}
+.ask li h3{font-weight:700;font-stretch:94%;font-size:17px;line-height:1.22;color:var(--red)}
+.ask li p{font-size:15.5px;line-height:1.5;margin-top:.5em}
+.ask .closing{margin-top:34px;padding-left:16px;border-left:6px solid var(--blue);max-width:60ch;font-family:var(--sans);font-weight:600;font-size:19px;line-height:1.3}
+.self{border-top:2px solid var(--black);padding-top:26px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:30px 56px}
+.self h2{grid-column:1/-1}
+.self dl.likes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px}
+.self dt,.facts h3{font-family:var(--sans);font-weight:700;font-size:15px;color:var(--red)}
+.self dd{font-size:15.5px;line-height:1.5}
+.facts h3{margin-top:18px}
+.facts h3:first-child{margin-top:0}
+.facts li{font-size:15.5px;line-height:1.45}
+.end{margin-top:48px;padding-top:14px;border-top:2px solid var(--black);display:flex;flex-wrap:wrap;gap:10px 30px;font-family:var(--sans);font-size:14px}
+.end .contact{display:flex;gap:22px;font-weight:600}
+.end p{margin-left:auto;max-width:64ch;color:#55534e;line-height:1.4}
+
+/* ---------- the sheet (project view) ---------- */
+.papyrus{position:fixed;inset:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;background:var(--stone-lo);display:none}
+.papyrus.on{display:block}
+.sheet{max-width:1320px;margin:0 auto;min-height:100%;background:var(--stone-hi);border-left:1px solid var(--stone-lo);border-right:1px solid var(--stone-lo);padding:0 44px 96px}
+.sheet.unroll{animation:unroll 320ms cubic-bezier(.2,.7,.2,1) both}
+@keyframes unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.bar{position:sticky;top:0;z-index:2;background:var(--stone-hi);display:flex;align-items:center;gap:20px;padding:12px 0;font-family:var(--sans);font-size:14px;font-weight:600}
+.bar button{padding:6px 0;border-bottom:1.5px solid currentColor}
+.bar button:hover{color:var(--blue)}
+.bar .pos{margin-left:auto;font-weight:400;color:#55534e;font-variant-numeric:tabular-nums}
+.vig{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) minmax(0,3.4fr);border-top:2px solid var(--black);border-bottom:2px solid var(--black)}
+.vig > div{padding:20px 26px 22px 0}
+.vig > div + div{padding-left:26px;border-left:1px solid var(--grid)}
+.rub{font-family:var(--sans);font-weight:700;font-size:14px;line-height:1.3;color:var(--red)}
+.v-title .pid{display:inline-block;margin-top:14px;padding:3px 9px 2px;background:var(--pig);color:var(--on);font-family:var(--sans);font-weight:800;font-stretch:80%;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.v-title h2{font-weight:750;font-stretch:90%;font-size:clamp(24px,2.5vw,36px);line-height:1.06;letter-spacing:-.012em;margin-top:10px}
+.change{display:grid;grid-template-columns:1fr 1fr;height:100%;min-height:150px}
+.change div{padding:12px 14px 14px;font-family:var(--sans);font-size:15.5px;line-height:1.3;font-weight:500}
+.change div span{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.change .was{border:1.5px solid var(--red);color:var(--red);background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.change .was p{color:var(--black)}
+.change .now-is{background:var(--pig);color:var(--on)}
+.v-stat .n{overflow-wrap:anywhere;font-family:var(--sans);font-weight:800;font-stretch:78%;font-size:clamp(34px,3.6vw,54px);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-wrap:balance}
+.v-stat p{font-family:var(--sans);font-size:14.5px;line-height:1.35;margin-top:10px}
+.meta{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr) minmax(0,3.4fr);gap:14px 26px;padding:16px 0 18px;border-bottom:1px solid var(--grid);font-family:var(--sans);font-size:14.5px;line-height:1.35}
+.meta dt{font-weight:700;color:var(--red);font-size:13px}
+.cols{columns:4 17.5rem;column-gap:34px;column-rule:1px solid var(--grid);padding-top:24px}
+.cols h3{font-weight:700;font-size:15px;line-height:1.3;color:var(--red);break-after:avoid;margin-bottom:.3em}
+.cols section{margin-bottom:1.3em}
+.cols p{font-size:15.5px;line-height:1.52;hyphens:auto;orphans:3;widows:3}
+.cols ul{font-family:var(--sans);font-size:14.5px;line-height:1.35}
+.cols ul li{padding:.28em 0;border-bottom:1px solid var(--grid);break-inside:avoid}
+.part{margin-top:34px;padding-top:14px;border-top:2px solid var(--black)}
+.part > h3{font-weight:700;font-size:17px;color:var(--red)}
+.codes .kit-code{border-bottom:1px solid var(--grid);padding:.7em 0}
+.codes .kit-code summary{font-family:var(--sans);font-weight:600;font-size:15.5px;line-height:1.3}
+.codes .kit-code summary:hover{color:var(--blue)}
+.pair{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:end;margin-top:34px;max-width:620px}
+.pair img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--stone-lo);padding:6px}
+.pair figcaption{font-family:var(--sans);font-size:14px;line-height:1.4}
+.pair figcaption b{display:block;color:var(--red)}
+.pair figcaption i{display:block;font-family:var(--serif);font-size:16px}
+.said{margin-top:30px;max-width:46ch;padding-left:16px;border-left:6px solid var(--pig)}
+.said p{font-size:24px;line-height:1.3;font-style:italic}
+.said footer{font-family:var(--sans);font-size:14px;margin-top:8px}
+.turn{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;border-top:2px solid var(--black);font-family:var(--sans)}
+.turn button{padding:14px 0 6px;font-size:16px;font-weight:600;line-height:1.25}
+.turn button + button{text-align:right;padding-left:20px;border-left:1px solid var(--grid)}
+.turn small{display:block;font-size:13px;font-weight:700;color:var(--red)}
+.turn button:hover{color:var(--blue)}
+
+/* ---------- narrower ---------- */
+@media (max-width:1100px){
+  :root{--pad:24px}
+  .ask ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vig{grid-template-columns:1fr 1fr}
+  .vig .v-title{grid-column:1/-1;border-bottom:1px solid var(--grid)}
+  .vig .v-chg{padding-left:0;border-left:0}
+  .meta{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  :root{--pad:20px}
+  body{font-size:16px}
+  .top{display:block;padding-top:22px}
+  .claim{margin-top:22px}
+  .links .contact{margin-left:0;width:100%;order:-1;padding-bottom:8px}
+  .wall-wrap{container-type:normal;margin:0}
+  .wall{--u:26px;background:none;border:0;padding-top:8px}
+  .reg{--fw:4.5;display:flex;flex-direction:column;margin-bottom:34px}
+  .say{order:1;padding:6px var(--pad) 0;min-height:0;font-size:14.5px}
+  .track{order:2}
+  .plates,.fits .plates{grid-template-columns:1fr}
+  .pair{grid-template-columns:110px minmax(0,1fr)}
+  .reg-head{display:block;padding:0 var(--pad)}
+  .reg-head > div:first-child{padding:0;display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:start}
+  .reg-head .roman{font-size:44px;grid-row:1/3}
+  .reg-head h2{font-size:20px;margin-top:2px}
+  .reg-head .count{border:0;padding:8px 0 0}
+  .track{overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);padding:0 var(--pad);margin-top:6px;
+    background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+    background-size:var(--u) var(--u);background-position:var(--pad) 0;background-attachment:local;scrollbar-width:thin}
+  .track::after{content:"";flex:none;width:var(--pad)}
+  .cell{width:calc(6 * var(--u));scroll-snap-align:start}
+  .figarea{height:calc(11 * var(--u))}
+  .fid{font-size:26px}
+  .lab{height:auto;min-height:150px;font-size:13.5px;padding:8px 14px 12px 0;background:var(--stone)}
+  .lab .one{display:block;font-family:var(--serif);font-style:normal;font-size:13.5px;line-height:1.4;margin-top:6px}
+  .below{padding:34px var(--pad) 110px}
+  .intro,.self{display:block}
+  .intro .two{margin-top:14px}
+  .ask ol{grid-template-columns:1fr;gap:22px}
+  .self dl.likes{grid-template-columns:1fr;margin:18px 0 26px}
+  .end p{margin-left:0}
+  .sheet{padding:0 var(--pad) 96px;border:0}
+  .vig{display:block}
+  .vig > div,.vig > div + div{padding:16px 0 18px;border-left:0}
+  .vig > div + div{border-top:1px solid var(--grid)}
+  .change{min-height:0}
+  .v-stat .n{font-size:40px}
+  .meta{grid-template-columns:1fr}
+  .said p{font-size:20px}
+  .turn button{font-size:14.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .fig,.fig::before,.scene,.scene img{transition:none}
+  .sheet.unroll{animation:none}
+}
+</style>
+</head>
+<body>
+<main id="main">
+  <header class="top">
+    <div class="who"><h1 id="name"></h1><p id="role"></p></div>
+    <div class="claim"><p class="thesis" id="thesis"></p><p class="sub" id="sub"></p></div>
+    <div class="links">
+      <p class="lede" id="lede"></p>
+      <nav class="contact" id="contact-top" aria-label="Contact"></nav>
+      <ul class="legend" id="legend" aria-label="How to read the wall"></ul>
+    </div>
+  </header>
+
+  <div class="wall-wrap"><div class="wall" id="wall"></div></div>
+
+  <div class="below">
+    <section class="intro"><h2>Where the projects came from</h2><div class="two" id="intro"></div></section>
+    <section class="fits">
+      <h2>How it fits together</h2>
+      <p class="hint">Click any diagram to enlarge it.</p>
+      <div class="plates" id="fits"></div>
+    </section>
+    <section class="ask">
+      <h2>What I asked before building</h2>
+      <p class="note" id="ask-note"></p>
+      <ol id="ask-list"></ol>
+      <p class="closing" id="ask-closing"></p>
+    </section>
+    <section class="self">
+      <h2>Outside the work</h2>
+      <dl class="likes" id="likes"></dl>
+      <div class="facts" id="facts"></div>
+    </section>
+    <footer class="end">
+      <nav class="contact" id="contact-end" aria-label="Contact"></nav>
+      <p>On unfinished tomb walls you can still see the order of work: a red grid snapped with a cord, a sketch in red, colour laid in flat. Scribes kept red ink for their headings. This page borrows both habits.</p>
+    </footer>
+  </div>
+</main>
+
+<div class="papyrus" id="papyrus" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <article class="sheet" id="sheet"></article>
+</div>
+
+<script src="shared/data.js"></script>
+<script src="shared/kit.js"></script>
+<script src="shared/mocks.js"></script>
+<script>
+(function () {
+  var D = KIT.data, el = KIT.el, P = D.person;
+  var still = KIT.thumb || KIT.reducedMotion;
+  if (still) document.documentElement.classList.add("now");
+
+  /* head */
+  document.getElementById("name").textContent = P.name;
+  document.getElementById("role").appendChild(el("b", null, P.headline));
+  document.getElementById("role").appendChild(document.createTextNode(". " + P.role + ", at " + P.where + "."));
+  document.getElementById("thesis").textContent = P.thesis;
+  document.getElementById("sub").textContent = P.sub;
+
+  function contact(id) {
+    var n = document.getElementById(id);
+    [["Email", "email"], ["LinkedIn", "linkedin"], ["CV", "cv"]].forEach(function (c) { n.appendChild(el("a", { href: P.contact[c[1]] }, c[0])); });
+  }
+  contact("contact-top"); contact("contact-end");
+  document.getElementById("lede").textContent = D.projects.length + " projects, in " + D.pillars.length + " groups. Each standing block is one project: click it to open the full write-up.";
+  var fits = document.getElementById("fits");
+  (D.overview || []).forEach(function (m) { fits.appendChild(KIT.mediaEl(m)); });
+
+  var legend = document.getElementById("legend");
+  Object.keys(D.kinds).forEach(function (k) {
+    legend.appendChild(el("li.k-" + k, null, [el("i"), el("span", null, [D.kinds[k].label + ", ", el("small", null, D.kinds[k].note)])]));
+  });
+
+  /* figure height: the length of the write-up, snapped to the grid (4 to 9 squares) */
+  function weight(p) { return KIT.sections(p).reduce(function (n, s) { return n + String(s.text).length; }, 0); }
+  var ws = D.projects.map(weight), lo = Math.min.apply(null, ws), hi = Math.max.apply(null, ws);
+  function squares(p) { return 5 + Math.round(Math.sqrt((weight(p) - lo) / ((hi - lo) || 1)) * 5); }
+  function isSketch(p) { return /rolling/i.test(p.dateLabel); }
+  var anySketch = D.projects.filter(isSketch)[0];
+  if (anySketch) legend.appendChild(el("li", null, [el("i.sk"), el("span", null, ["Red outline, ", el("small", null, "still " + anySketch.dateLabel)])]));
+  legend.appendChild(el("li", null, el("small", null, "Taller means a longer write-up")));
+
+  /* the wall: one register per pillar */
+  var wall = document.getElementById("wall"), order = 0;
+  D.pillars.forEach(function (pl) {
+    var list = KIT.inPillar(pl.n);
+    var say = el("p.say", null, el("span", null, pl.tagline));
+    function rest() { say.replaceChildren(el("span", null, pl.tagline)); }
+    function tell(p) { say.replaceChildren(el("b", null, p.id + " " + p.short), el("span", null, p.oneLine), el("em", null, p.stat + " " + p.statLabel)); }
+    function scene(p) {
+      var own = (p.media || []).filter(function (m) { return m.type === "shot"; })[0] || (p.media || []).filter(function (m) { return m.type !== "video"; })[0];
+      var src = own ? own.src : (p.art && p.art.src);
+      if (!src) return [];
+      var box = el("span.scene" + (own ? "" : ".art"));
+      box.appendChild(el("img", { src: src, alt: "", "data-nozoom": "", loading: "lazy", onerror: function () { box.remove(); } }));
+      return [box];
+    }
+    var track = el("div.track");
+    list.forEach(function (p) {
+      var cls = "button.cell.k-" + p.kind + (isSketch(p) ? ".sketch" : "") + (p.featured ? ".feat" : "");
+      track.appendChild(el(cls, {
+        type: "button", "data-id": p.id, style: "--h:" + squares(p) + ";--d:" + (still ? 0 : order * 45) + "ms",
+        "aria-label": p.id + ", " + p.title + ". " + p.oneLine,
+        onclick: function () { KIT.go(p.id); },
+        onmouseenter: function () { tell(p); }, onmouseleave: rest,
+        onfocus: function () { tell(p); }, onblur: rest
+      }, [
+        el("span.figarea", null, el("span.fig", null, scene(p).concat(el("span.fid", null, p.id)))),
+        el("span.lab", null, [el("b", null, p.short), el("span.when", null, p.dateLabel), el("span.one", null, p.oneLine), el("span.open", null, "Open")])
+      ]));
+      order++;
+    });
+    wall.appendChild(el("section.reg", { "aria-label": pl.title }, [
+      el("div.reg-head", null, [
+        el("div", null, [el("div.roman", { "aria-hidden": "true" }, pl.roman), el("h2", null, pl.title)]),
+        el("div.count", null, list.length + " projects, " + list[0].id + " to " + list[list.length - 1].id)
+      ]),
+      track, say
+    ]));
+  });
+  if (still) wall.classList.add("painted");
+  else requestAnimationFrame(function () { requestAnimationFrame(function () { wall.classList.add("painted"); }); });
+
+  /* below the wall */
+  var intro = document.getElementById("intro");
+  D.intro.forEach(function (t) { intro.appendChild(el("p", null, t)); });
+  document.getElementById("ask-note").textContent = D.decisionNote;
+  var ask = document.getElementById("ask-list");
+  D.decision.forEach(function (q) { ask.appendChild(el("li", null, [el("h3", null, q.q), el("p", null, q.a)])); });
+  document.getElementById("ask-closing").textContent = D.decisionClosing;
+  var likes = document.getElementById("likes");
+  P.interests.forEach(function (o) { likes.appendChild(el("div", null, [el("dt", null, o.k), el("dd", null, o.v)])); });
+  var facts = document.getElementById("facts");
+  [["Studies", P.education], ["Before this", P.before], ["Speaks", [P.languages.join(", ")]]].forEach(function (g) {
+    facts.appendChild(el("h3", null, g[0]));
+    facts.appendChild(el("ul", null, g[1].map(function (t) { return el("li", null, t); })));
+  });
+
+  /* the sheet */
+  var pap = document.getElementById("papyrus"), sheet = document.getElementById("sheet"), main = document.getElementById("main");
+  function step(dir) { var c = KIT.current(); if (c) KIT.go(KIT.neighbours(c.id)[dir].id, true); }
+
+  function draw(p) {
+    var pl = KIT.pillar(p.pillar), nb = KIT.neighbours(p.id), kind = D.kinds[p.kind];
+    sheet.className = "sheet k-" + p.kind;
+    var closeBtn = el("button", { type: "button", onclick: function () { KIT.back(); } }, "Roll up, back to the wall");
+    var kids = [
+      el("div.bar", null, [
+        closeBtn,
+        el("button", { type: "button", onclick: function () { step("prev"); } }, "Previous"),
+        el("button", { type: "button", onclick: function () { step("next"); } }, "Next"),
+        el("span.pos", null, nb.index + " of " + nb.total)
+      ]),
+      el("div.vig", null, [
+        el("div.v-title", null, [
+          el("p.rub", null, "Register " + pl.roman + ", " + pl.short),
+          el("div", null, el("span.pid", null, p.id)),
+          el("h2", { id: "sheet-title" }, p.title)
+        ]),
+        el("div.v-chg", null, el("div.change", null, [
+          el("div.was", null, [el("span", null, "Before"), el("p", null, p.before)]),
+          el("div.now-is", null, [el("span", null, "After"), el("p", null, p.after)])
+        ])),
+        el("div.v-stat", null, [el("div.n", null, p.stat), el("p", null, p.statLabel)])
+      ]),
+      el("dl.meta", null, [
+        el("div", null, [el("dt", null, "Made with"), el("dd", null, p.stack.join(", "))]),
+        el("div", null, [el("dt", null, "Made for"), el("dd", null, p.users.join(", "))]),
+        el("div", null, [el("dt", null, "Date"), el("dd", null, p.dateLabel)]),
+        el("div", null, [el("dt", null, "Kind"), el("dd", null, kind ? kind.label + ", " + kind.note : "")])
+      ])
+    ];
+    var cols = el("div.cols", null, KIT.sections(p).map(function (s) {
+      return el("section", null, [el("h3", null, s.label), el("p", null, s.text)]);
+    }));
+    if (p.concepts && p.concepts.length) {
+      cols.appendChild(el("section", null, [el("h3", null, "Key concepts"), el("ul", null, p.concepts.map(function (c) { return el("li", null, c); }))]));
+    }
+    kids.push(cols);
+    if (p.media && p.media.length) {
+      kids.push(el("section.part", null, [el("h3", null, "Screens and diagrams"), el("p.hint", null, "Click any image to enlarge it."),
+        el("div.plates", null, p.media.map(function (m) { return KIT.mediaEl(m); }))]));
+    }
+    if (p.code && p.code.length) {
+      kids.push(el("section.part.codes", null, [el("h3", null, "Code and prompts"), el("p.hint", null, "Sanitized excerpts. Click a line to unfold it.")].concat(p.code.map(function (c) { return KIT.codeEl(c); }))));
+    }
+    if (p.quote) kids.push(el("blockquote.said", null, [el("p", null, "\u201C" + p.quote.text + "\u201D"), el("footer", null, p.quote.by)]));
+    if (p.art && p.art.src) {
+      var pair = el("figure.pair");
+      pair.appendChild(el("img", { src: p.art.src, alt: p.art.title || "", loading: "lazy", onerror: function () { pair.remove(); } }));
+      pair.appendChild(el("figcaption", null, [el("b", null, "Hung beside this project"), el("i", null, p.art.title), [p.art.by, p.art.date].filter(Boolean).join(", "), el("span", { style: "display:block" }, p.art.credit || "")]));
+      kids.push(pair);
+    }
+    kids.push(el("nav.turn", { "aria-label": "Other projects" }, [
+      el("button", { type: "button", onclick: function () { step("prev"); } }, [el("small", null, "Previous, " + nb.prev.id), nb.prev.short]),
+      el("button", { type: "button", onclick: function () { step("next"); } }, [el("small", null, "Next, " + nb.next.id), nb.next.short])
+    ]));
+    sheet.replaceChildren.apply(sheet, kids);
+    document.title = p.id + " " + p.short + " | " + P.name;
+    return closeBtn;
+  }
+
+  KIT.route({
+    open: function (p) {
+      var first = !pap.classList.contains("on");
+      var closeBtn = draw(p);
+      pap.classList.add("on");
+      pap.scrollTop = 0;
+      main.inert = true;
+      document.documentElement.style.overflow = "hidden";
+      if (first) {
+        sheet.classList.remove("unroll");
+        if (!still) { void sheet.offsetWidth; sheet.classList.add("unroll"); }
+      }
+      closeBtn.focus({ preventScroll: true });
+    },
+    close: function () {
+      pap.classList.remove("on");
+      sheet.classList.remove("unroll");
+      main.inert = false;
+      document.documentElement.style.overflow = "";
+      document.title = "Emma Benard, project library: Registres";
+    }
+  });
+})();
+</script>
+<script src="shared/switcher.js"></script>
+</body>
+</html>

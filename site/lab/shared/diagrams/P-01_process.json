@@ -1,0 +1,361 @@
+{
+ "id": "P-01_process",
+ "project": "P-01",
+ "level": "detail",
+ "type": "swimlane",
+ "title": "P-01 · Order-to-cash process: from purchase order to payment, with a human on every email",
+ "subtitle": "Runs every 2 hours, stages in reverse (5 → 1) so a new order cannot race ahead of a human check. Sales admin manager: \"about 80% more productive on this process\".",
+ "sourceImage": "d-13_P-01_process.png",
+ "blocks": [
+  {
+   "kind": "lanes",
+   "lanes": [
+    {
+     "id": "external",
+     "label": "EXTERNAL",
+     "note": "customer · carrier · finance",
+     "role": "data"
+    },
+    {
+     "id": "sales",
+     "label": "SALES ADMIN",
+     "role": "human"
+    },
+    {
+     "id": "code",
+     "label": "CODE",
+     "note": "Apps Script",
+     "role": "code"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "customer",
+     "lane": "external",
+     "col": 1,
+     "label": "Customer",
+     "detail": "emails a PO (PDF)",
+     "role": "data",
+     "shape": "box"
+    },
+    {
+     "id": "trigger",
+     "lane": "code",
+     "col": 1,
+     "label": "Every 2 h",
+     "detail": "or 'Sync now'",
+     "role": "neutral",
+     "shape": "start"
+    },
+    {
+     "id": "label",
+     "lane": "sales",
+     "col": 2,
+     "n": "1",
+     "label": "Label the email",
+     "detail": "'New order'",
+     "role": "human",
+     "shape": "box"
+    },
+    {
+     "id": "ocr",
+     "lane": "code",
+     "col": 3,
+     "n": "2",
+     "label": "OCR + parse",
+     "detail": "PDF first, then email",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "matched",
+     "lane": "code",
+     "col": 4,
+     "label": "Client matched?",
+     "detail": "score ≥ 65",
+     "role": "code",
+     "shape": "decision"
+    },
+    {
+     "id": "pick",
+     "lane": "sales",
+     "col": 4,
+     "label": "Pick the client",
+     "detail": "2 suggestions given",
+     "role": "fail",
+     "shape": "box"
+    },
+    {
+     "id": "erp",
+     "lane": "sales",
+     "col": 5,
+     "n": "3",
+     "label": "Enter ERP",
+     "detail": "order number",
+     "role": "human",
+     "shape": "box"
+    },
+    {
+     "id": "release",
+     "lane": "code",
+     "col": 6,
+     "n": "4",
+     "label": "File + draft",
+     "detail": "release email\nUS / intl template",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "review",
+     "lane": "sales",
+     "col": 7,
+     "n": "5",
+     "badge": "CHECKPOINT",
+     "label": "Review & send",
+     "detail": "every Gmail draft",
+     "role": "check",
+     "shape": "box"
+    },
+    {
+     "id": "carrier",
+     "lane": "external",
+     "col": 8,
+     "label": "Carrier",
+     "detail": "delivery email or proof",
+     "role": "data",
+     "shape": "box"
+    },
+    {
+     "id": "delivered",
+     "lane": "code",
+     "col": 8,
+     "label": "Delivered?",
+     "detail": "strict filter",
+     "role": "check",
+     "shape": "decision"
+    },
+    {
+     "id": "proof",
+     "lane": "code",
+     "col": 9,
+     "n": "6",
+     "label": "Save proof of delivery",
+     "detail": "+ serial numbers",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "drop",
+     "lane": "sales",
+     "col": 9,
+     "n": "7",
+     "label": "Drop invoice",
+     "detail": "or credit note",
+     "role": "human",
+     "shape": "box"
+    },
+    {
+     "id": "finance-copy",
+     "lane": "code",
+     "col": 10,
+     "n": "8",
+     "label": "Copy to finance",
+     "detail": "+ draft invoice email\ncredit note: no email",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "finance",
+     "lane": "external",
+     "col": 11,
+     "label": "Finance",
+     "detail": "logs the payment",
+     "role": "data",
+     "shape": "box"
+    },
+    {
+     "id": "paid",
+     "lane": "code",
+     "col": 11,
+     "label": "All invoices paid?",
+     "detail": "",
+     "role": "code",
+     "shape": "decision"
+    },
+    {
+     "id": "closed",
+     "lane": "code",
+     "col": 12,
+     "n": "9",
+     "label": "Order closed",
+     "detail": "full audit folder",
+     "role": "output",
+     "shape": "end"
+    }
+   ],
+   "edges": [
+    {
+     "from": "customer",
+     "to": "label",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "label",
+     "to": "ocr",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "trigger",
+     "to": "ocr",
+     "label": "",
+     "style": "dashed"
+    },
+    {
+     "from": "ocr",
+     "to": "matched",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "matched",
+     "to": "pick",
+     "label": "no: staging + red row",
+     "style": "fail"
+    },
+    {
+     "from": "matched",
+     "to": "erp",
+     "label": "yes",
+     "style": "solid"
+    },
+    {
+     "from": "pick",
+     "to": "erp",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "erp",
+     "to": "release",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "release",
+     "to": "review",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "review",
+     "to": "delivered",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "carrier",
+     "to": "delivered",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "delivered",
+     "to": "proof",
+     "label": "yes",
+     "style": "solid"
+    },
+    {
+     "from": "proof",
+     "to": "drop",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "drop",
+     "to": "finance-copy",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "finance-copy",
+     "to": "review",
+     "label": "drafts to review",
+     "style": "solid"
+    },
+    {
+     "from": "finance-copy",
+     "to": "paid",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "finance",
+     "to": "paid",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "paid",
+     "to": "closed",
+     "label": "yes",
+     "style": "solid"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "about": "delivered",
+   "text": "'on its way' ≠ delivered: re-checked next run",
+   "role": "neutral"
+  },
+  {
+   "kind": "note",
+   "about": "paid",
+   "text": "not yet: reminder drafts at D-3, then weekly from D+7",
+   "role": "neutral"
+  },
+  {
+   "kind": "note",
+   "about": "paid",
+   "text": "cancelled by credit note: closed",
+   "role": "neutral"
+  },
+  {
+   "kind": "legend",
+   "items": [
+    {
+     "role": "data",
+     "label": "External"
+    },
+    {
+     "role": "human",
+     "label": "Human step"
+    },
+    {
+     "role": "code",
+     "label": "Code step"
+    },
+    {
+     "role": "check",
+     "label": "Checkpoint / safeguard"
+    },
+    {
+     "role": "fail",
+     "label": "Exception"
+    },
+    {
+     "role": "output",
+     "label": "Output"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "No generative AI: matching, parsing and filters are deterministic rules",
+   "role": "neutral"
+  }
+ ],
+ "notes": "Schema extensions: lanes[].note (lane sub-label), nodes[].n (the numbered circles 1-9), nodes[].badge (CHECKPOINT tag on step 5), note.about (the three grey italic captions sit under the 'Delivered?' and 'All invoices paid?' diamonds and describe their unlabelled 'no' outcomes; they are not edges in the drawing). 'Every 2 h' is a solid dark-navy box (a trigger, not an output frame and not in the legend), so role neutral + shape start. 'drafts to review' is a thin grey solid line in the drawing (secondary, not dashed). Where a box's bold title wraps onto two bold lines it is joined into one label; where the drawing bolds only the first half of a phrase (e.g. 'Enter ERP' / 'order number') the split is kept as label/detail, as drawn. Columns are ranked by x; external boxes share a column with the code box directly below them. The footer line is in the SVG/PNG only, not the drawio. Public version (external.txt p.36) has the same wording."
+}

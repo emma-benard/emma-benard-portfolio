@@ -1,0 +1,357 @@
+{
+ "id": "P-01_architecture",
+ "project": "P-01",
+ "level": "detail",
+ "type": "architecture",
+ "title": "P-01 · Architecture: order-to-cash cockpit",
+ "subtitle": "Built around a real constraint: scripts here cannot call an AI (no paid API). So every case, one-offs included, became an explicit rule, which also keeps each step predictable and easy to audit. A person sends every email.",
+ "sourceImage": "d-14_P-01_architecture.png",
+ "blocks": [
+  {
+   "kind": "graph",
+   "groups": [
+    {
+     "id": "workspace",
+     "label": "GOOGLE WORKSPACE (company domain)",
+     "note": "",
+     "role": "neutral",
+     "col": 1,
+     "row": 1
+    },
+    {
+     "id": "script",
+     "parent": "workspace",
+     "label": "APPS SCRIPT PROJECT",
+     "note": "JavaScript V8 · 3 files · ~2,000 lines",
+     "role": "code",
+     "col": 2,
+     "row": 1
+    },
+    {
+     "id": "sheet",
+     "parent": "workspace",
+     "label": "GOOGLE SHEET · ORDER COCKPIT",
+     "note": "",
+     "role": "data",
+     "col": 3,
+     "row": 1
+    },
+    {
+     "id": "status",
+     "parent": "sheet",
+     "label": "ORDER STATUS (state machine)",
+     "note": "",
+     "role": "neutral",
+     "col": 3,
+     "row": 2
+    },
+    {
+     "id": "other",
+     "parent": "workspace",
+     "label": "OTHER TEAMS' SHEETS",
+     "note": "read-only",
+     "role": "data",
+     "col": 4,
+     "row": 1
+    },
+    {
+     "id": "humans",
+     "parent": "workspace",
+     "label": "WHAT HUMANS GET",
+     "note": "",
+     "role": "output",
+     "col": 4,
+     "row": 2
+    }
+   ],
+   "nodes": [
+    {
+     "id": "sales-admin",
+     "group": "workspace",
+     "label": "Sales admin",
+     "detail": "labels emails · enters ERP no.",
+     "role": "human"
+    },
+    {
+     "id": "gmail",
+     "group": "workspace",
+     "label": "Gmail",
+     "detail": "label 'New order' → 'Processed'\ncarrier emails · drafts",
+     "role": "data"
+    },
+    {
+     "id": "drive-ocr",
+     "group": "workspace",
+     "label": "Drive OCR",
+     "detail": "PDF → temp Doc → text\ntemp file trashed",
+     "role": "data"
+    },
+    {
+     "id": "shared-drive",
+     "group": "workspace",
+     "shape": "store",
+     "label": "Shared drive",
+     "detail": "00 New clients (staging)\n01 Country / Client / Year_PO\n02 Finance / MM-YYYY",
+     "role": "data"
+    },
+    {
+     "id": "trigger",
+     "group": "workspace",
+     "shape": "start",
+     "label": "Time trigger: every 2 h",
+     "detail": "+ 'Sync now' · lock · 4m45s pause",
+     "role": "neutral"
+    },
+    {
+     "id": "mod-config",
+     "group": "script",
+     "label": "1 · Config & admin",
+     "detail": "menus · drive set-up\nbatch sync of new ERP clients",
+     "role": "code"
+    },
+    {
+     "id": "mod-parse",
+     "group": "script",
+     "label": "2 · Parsing & matching",
+     "detail": "OCR text · PO + order-type regex\npoints score ≥ 65 (name, ERP no., place)\nelse: 2 closest clients suggested",
+     "role": "code"
+    },
+    {
+     "id": "mod-workflow",
+     "group": "script",
+     "label": "3 · Workflow, stages 5 → 1",
+     "detail": "payments · reminders (D-3, weekly from D+7)\ninvoices · credit notes · delivery\nrelease drafts · pay-per-use · new orders",
+     "role": "code"
+    },
+    {
+     "id": "orders-tracker",
+     "group": "sheet",
+     "shape": "store",
+     "label": "Orders tracker",
+     "detail": "1 row per order · 13 columns · red row = needs a human",
+     "role": "data"
+    },
+    {
+     "id": "clients-master",
+     "group": "sheet",
+     "shape": "store",
+     "label": "Clients master",
+     "detail": "several hundred accounts\naliases · payer · folder link",
+     "role": "data"
+    },
+    {
+     "id": "email-templates",
+     "group": "sheet",
+     "shape": "store",
+     "label": "Email templates",
+     "detail": "subject · body · recipients\nedited by the business",
+     "role": "data"
+    },
+    {
+     "id": "erp-crm",
+     "group": "sheet",
+     "shape": "store",
+     "label": "ERP + CRM export tabs",
+     "detail": "raw ERP + CRM rows → clean accounts",
+     "role": "data"
+    },
+    {
+     "id": "st0",
+     "group": "status",
+     "n": "0",
+     "label": "New client to verify",
+     "detail": "",
+     "role": "fail"
+    },
+    {
+     "id": "st1",
+     "group": "status",
+     "n": "1",
+     "label": "To enter ERP no.",
+     "detail": "",
+     "role": "code"
+    },
+    {
+     "id": "st2",
+     "group": "status",
+     "n": "2",
+     "label": "Waiting delivery",
+     "detail": "",
+     "role": "code"
+    },
+    {
+     "id": "st3",
+     "group": "status",
+     "n": "3",
+     "label": "Ready to invoice",
+     "detail": "",
+     "role": "code"
+    },
+    {
+     "id": "st4",
+     "group": "status",
+     "n": "4",
+     "label": "Waiting payment",
+     "detail": "",
+     "role": "code"
+    },
+    {
+     "id": "st5",
+     "group": "status",
+     "n": "5",
+     "label": "Paid",
+     "detail": "",
+     "role": "output"
+    },
+    {
+     "id": "us-log",
+     "group": "other",
+     "shape": "store",
+     "label": "US shipping log",
+     "detail": "tracking numbers, deduplicated",
+     "role": "data"
+    },
+    {
+     "id": "cash-receipts",
+     "group": "other",
+     "shape": "store",
+     "label": "Finance cash receipts",
+     "detail": "paid invoice numbers + ranges",
+     "role": "data"
+    },
+    {
+     "id": "gmail-drafts",
+     "group": "humans",
+     "label": "Gmail drafts (a human sends)",
+     "detail": "release · invoice · payment reminders",
+     "role": "output"
+    },
+    {
+     "id": "audit-folder",
+     "group": "humans",
+     "label": "One audit folder per order",
+     "detail": "PO · shipping · proof of delivery · invoice",
+     "role": "output"
+    }
+   ],
+   "edges": [
+    {
+     "from": "sales-admin",
+     "to": "gmail",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "trigger",
+     "to": "script",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "mod-parse",
+     "to": "drive-ocr",
+     "label": "",
+     "style": "solid",
+     "both": true
+    },
+    {
+     "from": "mod-workflow",
+     "to": "gmail",
+     "label": "GmailApp",
+     "style": "solid",
+     "both": true
+    },
+    {
+     "from": "mod-workflow",
+     "to": "shared-drive",
+     "label": "DriveApp",
+     "style": "solid"
+    },
+    {
+     "from": "script",
+     "to": "sheet",
+     "label": "SpreadsheetApp",
+     "style": "solid",
+     "both": true
+    },
+    {
+     "from": "script",
+     "to": "other",
+     "label": "openById (read-only)",
+     "style": "solid"
+    },
+    {
+     "from": "script",
+     "to": "humans",
+     "label": "creates drafts + files",
+     "style": "solid"
+    },
+    {
+     "from": "st0",
+     "to": "st1",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "st1",
+     "to": "st2",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "st2",
+     "to": "st3",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "st3",
+     "to": "st4",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "st4",
+     "to": "st5",
+     "label": "",
+     "style": "solid"
+    }
+   ]
+  },
+  {
+   "kind": "legend",
+   "items": [
+    {
+     "role": "human",
+     "label": "Human"
+    },
+    {
+     "role": "ai",
+     "label": "AI"
+    },
+    {
+     "role": "code",
+     "label": "Code"
+    },
+    {
+     "role": "data",
+     "label": "Service / data store"
+    },
+    {
+     "role": "check",
+     "label": "Checkpoint / safeguard"
+    },
+    {
+     "role": "output",
+     "label": "Output"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Apps Script (V8) · GmailApp · DriveApp + Drive API OCR · SpreadsheetApp · LockService",
+   "role": "neutral"
+  }
+ ],
+ "notes": "Schema extensions: groups[].parent (the drawing nests boxes: every group sits inside the dashed GOOGLE WORKSPACE frame, and ORDER STATUS sits inside the GOOGLE SHEET box); nodes[].shape ('store' for the cylinders, 'start' for the trigger); nodes[].n (state numbers 0-5); edges[].both (the arrow has heads at both ends: Drive OCR <-> parsing, GmailApp, SpreadsheetApp); nodes[].publicDetail (public version, external.txt p.  The time trigger is a solid dark-navy box outside the Apps Script box (not in the legend), so role neutral; it points at the whole script group. The state labels were split over two lines in the drawing (e.g. 'New client' / 'to verify') and are joined. The footer line is in the SVG/PNG only, not the drawio. The legend lists AI though no AI box appears."
+}

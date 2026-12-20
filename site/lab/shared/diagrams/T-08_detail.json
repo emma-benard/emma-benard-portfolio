@@ -1,0 +1,205 @@
+{
+ "id": "T-08_detail",
+ "project": "T-08",
+ "level": "detail",
+ "type": "steps",
+ "title": "T-08 · Closing assistant: how the morning brief reaches Slack",
+ "subtitle": "The agent can't post to Slack, so the brief goes by email, then a Gmail rule and a relay script (set up with IT) send it to the rep as a Slack direct message.",
+ "sourceImage": "d-23_T-08_detail.png",
+ "notes": "A numbered 1-7 flow fed by a trigger and four sources, with no lanes or labelled frames: drawn as a graph with no groups. Extensions beyond the schema, all ignorable: node 'col'/'row' give each box's place on a coarse grid of the drawing ('Admin test modes' spans columns 2-3); node 'n' is the numbered badge; node 'tag' is the small label pinned on the box (HARD CAP); node 'shape' marks the start and end boxes. 'Every morning' is a dark filled box with no legend entry: role 'neutral', shape 'start'. 'Admin test modes' stands alone with no arrows. The drawing prints no legend.",
+ "blocks": [
+  {
+   "kind": "graph",
+   "groups": [],
+   "nodes": [
+    {
+     "id": "morning",
+     "col": 1,
+     "row": 1,
+     "label": "Every morning",
+     "detail": "time set by each rep",
+     "role": "neutral",
+     "shape": "start"
+    },
+    {
+     "id": "salesforce",
+     "col": 1,
+     "row": 2,
+     "label": "Salesforce",
+     "detail": "open deals · rep's tasks",
+     "role": "data"
+    },
+    {
+     "id": "gmail",
+     "col": 1,
+     "row": 3,
+     "label": "Gmail",
+     "detail": "unanswered emails · POs (spam too)",
+     "role": "data"
+    },
+    {
+     "id": "slack",
+     "col": 1,
+     "row": 4,
+     "label": "Slack",
+     "detail": "account channels · DMs",
+     "role": "data"
+    },
+    {
+     "id": "calendar",
+     "col": 1,
+     "row": 5,
+     "label": "Calendar",
+     "detail": "meetings · missing invites",
+     "role": "data"
+    },
+    {
+     "id": "rank",
+     "col": 2,
+     "row": 3,
+     "n": "1",
+     "label": "Rank with fixed rules",
+     "detail": "P0 purchase order · P1 deal back or about to close · P2 missed email · P3 meeting",
+     "role": "ai"
+    },
+    {
+     "id": "keep",
+     "col": 3,
+     "row": 3,
+     "n": "2",
+     "label": "Keep 0 to 5 items",
+     "detail": "quiet deals: only a count dates, never \"no activity\"",
+     "role": "check",
+     "tag": "HARD CAP"
+    },
+    {
+     "id": "email",
+     "col": 4,
+     "row": 3,
+     "n": "3",
+     "label": "Email to the rep's own address",
+     "detail": "plain text, no markdown",
+     "role": "ai"
+    },
+    {
+     "id": "rule",
+     "col": 4,
+     "row": 5,
+     "n": "4",
+     "label": "Gmail rule",
+     "detail": "forwards to a relay mailbox",
+     "role": "code"
+    },
+    {
+     "id": "script",
+     "col": 5,
+     "row": 5,
+     "n": "5",
+     "label": "Script, every 15 min",
+     "detail": "email + body → Slack webhook",
+     "role": "code"
+    },
+    {
+     "id": "dm",
+     "col": 5,
+     "row": 3,
+     "n": "6",
+     "label": "Slack DM to the rep",
+     "detail": "up to 5 actions, each with a next step",
+     "role": "output",
+     "shape": "end"
+    },
+    {
+     "id": "asks",
+     "col": 6,
+     "row": 3,
+     "n": "7",
+     "label": "Rep asks in the chat",
+     "detail": "\"Brief 2\" · \"Draft 2\" · \"Past due\" drafts only, never sent alone",
+     "role": "human"
+    },
+    {
+     "id": "admin",
+     "col": 2,
+     "row": 5,
+     "label": "Admin test modes",
+     "detail": "preview in chat, or an email to the admin only, never to the rep",
+     "role": "check"
+    }
+   ],
+   "edges": [
+    {
+     "from": "morning",
+     "to": "rank",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "salesforce",
+     "to": "rank",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "gmail",
+     "to": "rank",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "slack",
+     "to": "rank",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "calendar",
+     "to": "rank",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "rank",
+     "to": "keep",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "keep",
+     "to": "email",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "email",
+     "to": "rule",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "rule",
+     "to": "script",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "script",
+     "to": "dm",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "dm",
+     "to": "asks",
+     "label": "",
+     "style": "solid"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Gemini Enterprise agent · Salesforce · Gmail rule · Apps Script relay (IT) · Slack Workflow webhook",
+   "role": "neutral"
+  }
+ ]
+}

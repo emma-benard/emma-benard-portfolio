@@ -1,0 +1,235 @@
+{
+ "id": "P-06_validation_gate",
+ "project": "P-06",
+ "level": "detail",
+ "type": "gate",
+ "title": "P-06 · Compliance gate: what the code checks before a doctor-facing slide exists",
+ "subtitle": "Runs on 'Generate slides'. Rules live in config constants (fields, length caps, restricted terms), so approved limits change without touching the logic.",
+ "sourceImage": "d-19_P-06_validation_gate.png",
+ "blocks": [
+  {
+   "kind": "lanes",
+   "lanes": [
+    {
+     "id": "checks",
+     "label": "",
+     "role": "neutral"
+    },
+    {
+     "id": "errors",
+     "label": "",
+     "role": "fail"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "table",
+     "lane": "checks",
+     "col": 1,
+     "label": "Reviewed table",
+     "detail": "23 fields + 3 hidden\npublication IDs",
+     "role": "data",
+     "shape": "start"
+    },
+    {
+     "id": "structure",
+     "lane": "checks",
+     "col": 2,
+     "n": "1",
+     "label": "Structure",
+     "detail": "table exists\n23 keys, all strings\nno unknown key",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "content",
+     "lane": "checks",
+     "col": 3,
+     "n": "2",
+     "label": "Content rules",
+     "detail": "required fields filled\nlength caps per field\nno {{ }} template braces",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "wording",
+     "lane": "checks",
+     "col": 4,
+     "n": "3",
+     "label": "Wording rules",
+     "detail": "8 free-text fields:\nno digit except years\n23 restricted terms\naccent / case-insensitive",
+     "role": "check",
+     "shape": "box"
+    },
+    {
+     "id": "publications",
+     "lane": "checks",
+     "col": 5,
+     "n": "4",
+     "label": "Publications",
+     "detail": "title + source + PubMed ID:\nall three or none\nfilled in order",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "pubmed",
+     "lane": "checks",
+     "col": 6,
+     "n": "5",
+     "badge": "IF 1-4 CLEAN",
+     "label": "Live PubMed check",
+     "detail": "DOI → PubMed ID\nexists · doctor is author\n≤ 5 years · title match",
+     "role": "check",
+     "shape": "box"
+    },
+    {
+     "id": "anyerror",
+     "lane": "checks",
+     "col": 7,
+     "label": "Any error?",
+     "role": "data",
+     "shape": "decision"
+    },
+    {
+     "id": "generate",
+     "lane": "checks",
+     "col": 8,
+     "label": "Generate deck",
+     "detail": "warns if a\nplaceholder is left",
+     "role": "output",
+     "shape": "end"
+    },
+    {
+     "id": "accumulate",
+     "lane": "errors",
+     "col": 3,
+     "label": "Errors are accumulated, not first-fail: the rep sees every problem at once",
+     "role": "fail",
+     "shape": "box"
+    },
+    {
+     "id": "blocked",
+     "lane": "errors",
+     "col": 7,
+     "label": "Generation blocked",
+     "detail": "all errors listed",
+     "role": "fail",
+     "shape": "end"
+    }
+   ],
+   "edges": [
+    {
+     "from": "table",
+     "to": "structure",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "structure",
+     "to": "content",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "content",
+     "to": "wording",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "wording",
+     "to": "publications",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "publications",
+     "to": "pubmed",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "pubmed",
+     "to": "anyerror",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "anyerror",
+     "to": "generate",
+     "label": "no",
+     "style": "solid"
+    },
+    {
+     "from": "anyerror",
+     "to": "blocked",
+     "label": "yes",
+     "style": "solid"
+    },
+    {
+     "from": "content",
+     "to": "accumulate",
+     "label": "",
+     "style": "fail"
+    },
+    {
+     "from": "wording",
+     "to": "accumulate",
+     "label": "",
+     "style": "fail"
+    },
+    {
+     "from": "publications",
+     "to": "accumulate",
+     "label": "",
+     "style": "fail"
+    },
+    {
+     "from": "pubmed",
+     "to": "accumulate",
+     "label": "",
+     "style": "fail"
+    },
+    {
+     "from": "accumulate",
+     "to": "blocked",
+     "label": "",
+     "style": "fail"
+    },
+    {
+     "from": "structure",
+     "to": "blocked",
+     "label": "missing or unknown key: stop at once",
+     "style": "fail"
+    }
+   ]
+  },
+  {
+   "kind": "legend",
+   "items": [
+    {
+     "role": "code",
+     "label": "Structural check"
+    },
+    {
+     "role": "check",
+     "label": "Compliance safeguard"
+    },
+    {
+     "role": "fail",
+     "label": "Failure path"
+    },
+    {
+     "role": "output",
+     "label": "Output"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Google Apps Script · NCBI E-utilities",
+   "role": "neutral"
+  }
+ ],
+ "notes": "Fields added beyond the schema on lanes nodes: 'n' (the numbered badges 1 to 5 drawn on the check boxes) and 'badge' (the green 'IF 1-4 CLEAN' tag on check 5). Multi-line small text is kept with '\\n' at Emma's line breaks. The two lanes are the drawing's two rows (checks, error path), unlabelled in the drawing. 'Errors are accumulated…' is one wide box spanning cols 3 to 6 (under checks 2 to 5); col 3 is its left edge. 'Reviewed table' is a dark navy filled input box not in the legend; mapped to 'data' with shape 'start'. 'Any error?' is a grey diamond, mapped to 'data' by the colour rule. Footer line is in the SVG and PNG but not in the .drawio; taken from the SVG."
+}

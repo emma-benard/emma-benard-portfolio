@@ -1,0 +1,205 @@
+{
+ "id": "Overview_timeline",
+ "project": null,
+ "level": "overview",
+ "type": "timeline",
+ "title": "Timeline · 19 projects in 5 months (internship: 6 July to 11 December 2026)",
+ "subtitle": "Each dot is the date the first version was in use (P-07 built and tested, rolling out with the next intern).",
+ "sourceImage": "d-02_Overview_timeline.png",
+ "blocks": [
+  {
+   "kind": "timeline",
+   "start": "2026-07-06",
+   "end": "2026-12-11",
+   "rows": [
+    {
+     "group": "PROCESS AUTOMATION",
+     "ref": "P-05",
+     "label": "Executive action tracker",
+     "date": "2026-08-28",
+     "dateLabel": "28 Aug",
+     "role": "ai"
+    },
+    {
+     "group": "PROCESS AUTOMATION",
+     "ref": "P-02",
+     "label": "Month-end close tracker",
+     "date": "2026-09-28",
+     "dateLabel": "28 Sep",
+     "role": "code"
+    },
+    {
+     "group": "PROCESS AUTOMATION",
+     "ref": "P-04",
+     "label": "Executive briefing agent",
+     "date": "2026-10-19",
+     "dateLabel": "19 Oct",
+     "role": "ai"
+    },
+    {
+     "group": "PROCESS AUTOMATION",
+     "ref": "P-03",
+     "label": "Supplier review",
+     "date": "2026-10-28",
+     "dateLabel": "28 Oct",
+     "role": "code"
+    },
+    {
+     "group": "PROCESS AUTOMATION",
+     "ref": "P-01",
+     "label": "Order-to-cash cockpit",
+     "date": "2026-11-12",
+     "dateLabel": "12 Nov",
+     "role": "code"
+    },
+    {
+     "group": "PROCESS AUTOMATION",
+     "ref": "P-06",
+     "label": "Visit prep + slides",
+     "date": "2026-12-03",
+     "dateLabel": "3 Dec",
+     "role": "ai"
+    },
+    {
+     "group": "PROCESS AUTOMATION",
+     "ref": "P-08",
+     "label": "Sick-pay tracker",
+     "date": "2026-12-08",
+     "dateLabel": "8 Dec",
+     "role": "code"
+    },
+    {
+     "group": "PROCESS AUTOMATION",
+     "ref": "P-07",
+     "label": "Employee onboarding",
+     "date": "2026-12-10",
+     "dateLabel": "rolling out",
+     "role": "neutral"
+    },
+    {
+     "group": "AGENTS AND TOOLS",
+     "ref": "T-01",
+     "label": "Slack catch-up skill",
+     "date": "2026-07-27",
+     "dateLabel": "27 Jul",
+     "role": "ai"
+    },
+    {
+     "group": "AGENTS AND TOOLS",
+     "ref": "T-02",
+     "label": "Prospecting agent",
+     "date": "2026-08-26",
+     "dateLabel": "26 Aug",
+     "role": "ai"
+    },
+    {
+     "group": "AGENTS AND TOOLS",
+     "ref": "T-03",
+     "label": "Volume-gap agent",
+     "date": "2026-09-15",
+     "dateLabel": "15 Sep",
+     "role": "ai"
+    },
+    {
+     "group": "AGENTS AND TOOLS",
+     "ref": "T-06",
+     "label": "Field sales companion",
+     "date": "2026-11-05",
+     "dateLabel": "5 Nov",
+     "role": "tool"
+    },
+    {
+     "group": "AGENTS AND TOOLS",
+     "ref": "T-05",
+     "label": "Clinical evidence library",
+     "date": "2026-11-13",
+     "dateLabel": "13 Nov",
+     "role": "tool"
+    },
+    {
+     "group": "AGENTS AND TOOLS",
+     "ref": "T-04",
+     "label": "30-mile targeting agent",
+     "date": "2026-11-24",
+     "dateLabel": "24 Nov",
+     "role": "ai"
+    },
+    {
+     "group": "AGENTS AND TOOLS",
+     "ref": "T-07",
+     "label": "Roadmap prioritization",
+     "date": "2026-12-01",
+     "dateLabel": "1 Dec",
+     "role": "tool"
+    },
+    {
+     "group": "AGENTS AND TOOLS",
+     "ref": "T-08",
+     "label": "Closing assistant",
+     "date": "2026-12-10",
+     "dateLabel": "live",
+     "role": "ai"
+    },
+    {
+     "group": "ADOPTION AND GOVERNANCE",
+     "ref": "S-01",
+     "label": "Coaching and guardrails",
+     "date": "2026-08-06",
+     "dateLabel": "from 6 Aug",
+     "role": "check"
+    },
+    {
+     "group": "ADOPTION AND GOVERNANCE",
+     "ref": "S-02",
+     "label": "All-hands showcase",
+     "date": "2026-10-22",
+     "dateLabel": "22 Oct",
+     "role": "check"
+    },
+    {
+     "group": "ADOPTION AND GOVERNANCE",
+     "ref": "S-03",
+     "label": "Company-wide AI audit",
+     "date": "2026-11-24",
+     "dateLabel": "24 Nov",
+     "role": "check"
+    }
+   ],
+   "markers": [
+    {
+     "date": "2026-10-22",
+     "label": "All-hands AI showcase · 22 Oct",
+     "note": "7 new projects started in the following 6 weeks: P-01, P-03, T-04, T-06, T-05, P-06, T-07",
+     "role": "check",
+     "style": "dashed"
+    }
+   ]
+  },
+  {
+   "kind": "legend",
+   "items": [
+    {
+     "role": "code",
+     "label": "Code + Sheets"
+    },
+    {
+     "role": "ai",
+     "label": "AI agent / hybrid"
+    },
+    {
+     "role": "tool",
+     "label": "Interactive tool"
+    },
+    {
+     "role": "check",
+     "label": "Adoption / governance"
+    },
+    {
+     "role": "neutral",
+     "label": "In progress"
+    }
+   ]
+  }
+ ],
+ "notes": "Each row reads '<ref> <label>' in the drawing; the id is split into ref. P-07 ('rolling out') and T-08 ('live') have no printed date: 2026-12-10 is read from the dot position on the axis. P-07's dot is grey and dashed, meaning 'In progress' in the drawing's legend; mapped to role neutral (not data) because grey here is a status, not a data store. The drawing's axis runs from 1 Jul; start/end use the internship dates from the title. The marker is a dashed green line; role/style on it are extra fields."
+}

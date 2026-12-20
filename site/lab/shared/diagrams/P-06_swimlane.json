@@ -1,0 +1,246 @@
+{
+ "id": "P-06_swimlane",
+ "project": "P-06",
+ "level": "detail",
+ "type": "swimlane",
+ "title": "P-06 · Sales visit prep: AI researches, a human reviews, code checks the rules and builds the deck",
+ "subtitle": "Constraint: the AI agent can read company data but can't build good slides; the script builds slides but can't call the AI (no paid API). So the AI fills a structured hand-off, a human reviews it, and code checks the compliance rules before any slide is built.",
+ "sourceImage": "d-17_P-06_swimlane.png",
+ "notes": "Extensions beyond the schema, all ignorable: lane 'detail' holds the lane's second line; node 'n' is the numbered badge; node 'tag' is the small label pinned on the box (REP ONLY, HUMAN CHECKPOINT, COMPLIANCE GATE); node 'style':'dashed' marks the dashed (optional) box; edge 'both':true means arrowheads at both ends. 'Rep enters' is a dark filled box with no legend entry: shown as shape 'start', role 'neutral', in the sales rep lane. Detail lines of 'Blocks the deck if:' are bullets in the drawing, joined with spaces here.",
+ "blocks": [
+  {
+   "kind": "lanes",
+   "lanes": [
+    {
+     "id": "rep",
+     "label": "SALES REP",
+     "role": "human"
+    },
+    {
+     "id": "ai",
+     "label": "AI AGENT",
+     "detail": "Gemini Enterprise",
+     "role": "ai"
+    },
+    {
+     "id": "code",
+     "label": "CODE",
+     "detail": "Google Apps Script",
+     "role": "code"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "enter",
+     "lane": "rep",
+     "col": 1,
+     "n": "1",
+     "label": "Rep enters",
+     "detail": "doctor, hospital, meeting date",
+     "role": "neutral",
+     "shape": "start"
+    },
+    {
+     "id": "pick",
+     "lane": "rep",
+     "col": 2,
+     "label": "Pick the right doctor",
+     "detail": "only if several share a name",
+     "role": "human",
+     "shape": "box",
+     "style": "dashed"
+    },
+    {
+     "id": "search",
+     "lane": "ai",
+     "col": 2,
+     "n": "2",
+     "label": "Search CRM, calendar, PubMed",
+     "role": "ai",
+     "shape": "box"
+    },
+    {
+     "id": "brief",
+     "lane": "ai",
+     "col": 3,
+     "label": "Internal prep brief",
+     "detail": "profile · history · strategy",
+     "role": "ai",
+     "shape": "box",
+     "tag": "REP ONLY"
+    },
+    {
+     "id": "fill",
+     "lane": "ai",
+     "col": 3,
+     "n": "3",
+     "label": "Fill ONLY the 23 approved fields",
+     "detail": "structured JSON",
+     "role": "ai",
+     "shape": "box"
+    },
+    {
+     "id": "paste",
+     "lane": "rep",
+     "col": 4,
+     "n": "4",
+     "label": "Paste into a Doc",
+     "detail": "menu › 1. Import",
+     "role": "human",
+     "shape": "box"
+    },
+    {
+     "id": "table",
+     "lane": "code",
+     "col": 5,
+     "n": "5",
+     "label": "Build editable review table",
+     "detail": "26 rows",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "review",
+     "lane": "rep",
+     "col": 6,
+     "n": "6",
+     "label": "Review & edit every field",
+     "detail": "then menu › 2. Generate",
+     "role": "check",
+     "shape": "box",
+     "tag": "HUMAN CHECKPOINT"
+    },
+    {
+     "id": "gate",
+     "lane": "code",
+     "col": 7,
+     "n": "7",
+     "label": "Blocks the deck if:",
+     "detail": "• field missing or too long • a number in free text • 1 of 23 restricted terms • paper not on PubMed, doctor not an author, or older than 5 years",
+     "role": "check",
+     "shape": "box",
+     "tag": "COMPLIANCE GATE"
+    },
+    {
+     "id": "copy",
+     "lane": "code",
+     "col": 8,
+     "n": "8",
+     "label": "Copy locked master",
+     "detail": "fill placeholders wipe speaker notes",
+     "role": "code",
+     "shape": "box"
+    },
+    {
+     "id": "deck",
+     "lane": "code",
+     "col": 9,
+     "n": "9",
+     "label": "Client-ready deck",
+     "detail": "Slides + PowerPoint",
+     "role": "output",
+     "shape": "end"
+    }
+   ],
+   "edges": [
+    {
+     "from": "enter",
+     "to": "search",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "search",
+     "to": "pick",
+     "label": "",
+     "style": "dashed",
+     "both": true
+    },
+    {
+     "from": "search",
+     "to": "brief",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "search",
+     "to": "fill",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "fill",
+     "to": "paste",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "paste",
+     "to": "table",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "table",
+     "to": "review",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "review",
+     "to": "gate",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "gate",
+     "to": "review",
+     "label": "Blocked: every error listed",
+     "style": "fail"
+    },
+    {
+     "from": "gate",
+     "to": "copy",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "copy",
+     "to": "deck",
+     "label": "",
+     "style": "solid"
+    }
+   ]
+  },
+  {
+   "kind": "legend",
+   "items": [
+    {
+     "role": "human",
+     "label": "Human step"
+    },
+    {
+     "role": "ai",
+     "label": "AI step"
+    },
+    {
+     "role": "code",
+     "label": "Code step"
+    },
+    {
+     "role": "check",
+     "label": "Human checkpoint / safeguard"
+    },
+    {
+     "role": "output",
+     "label": "Final output"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Gemini Enterprise · Google Apps Script · PubMed API · no patient data",
+   "role": "neutral"
+  }
+ ]
+}

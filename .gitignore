@@ -9,3 +9,9 @@
 .wrangler/
 node_modules/
 .portfolio-sources.md
+
+# Mock images come from private sources: keep them local
+site/archive/round-1/assets/
+site/lab/assets/
+# Company code excerpts stay local
+site/**/shared/code.js

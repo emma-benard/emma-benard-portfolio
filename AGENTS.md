@@ -5,3 +5,10 @@
 - Never put Emma's personal files in this repository. Do not copy, stage, commit, or push personal files.
 - Keep original Drive files, internal evidence, and employer or client data private. Publish only material Emma has approved and has permission to share.
 - Review the staged diff and deployment files before pushing or publishing.
+
+## Site layout
+
+- `site/index.html`: the public home page (still the starter page).
+- `site/lab/`: the designs being refined. Read `site/lab/AGENTS.md` before any design work: it holds the rules agreed with Emma.
+- `site/archive/round-1/`: the first twelve directions and what was said about them. Reference only.
+- `site/**/assets/` is git-ignored: it holds images copied from private sources.

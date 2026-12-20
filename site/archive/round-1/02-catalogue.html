@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Emma Benard. Catalogue raisonné of nineteen projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F3EDDC; --edge: #D9D0B8; --white: #FCFAF3;
+    --ink: #1D1B17; --grey: #6A6457; --red: #B3231D; --desk: #30363B; --desk-ink: #D8D3C4;
+    --sw: min(1360px, calc(100vw - 96px)); --pw: calc(var(--sw) / 2); --u: calc(var(--pw) / 22);
+    --serif: "EB Garamond", Garamond, "Adobe Garamond Pro", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--desk); }
+  html.reading { overflow: hidden; }
+  body { margin: 0; padding: clamp(20px, 4vw, 56px) 0 96px; color: var(--ink); font: 400 18px/1.5 var(--serif);
+    font-variant-numeric: oldstyle-nums; font-kerning: normal; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  h1, h2, h3, p, dl, dd, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+  p, dd, li { text-wrap: pretty; overflow-wrap: break-word; }
+  a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--red); }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .sc { font-variant-caps: all-small-caps; letter-spacing: .07em; }
+
+  /* The book */
+  .spread { width: var(--sw); margin: 0 auto clamp(36px, 6vw, 84px); display: grid; grid-template-columns: 1fr 1fr;
+    scroll-margin-top: 24px; box-shadow: 0 26px 44px -26px rgba(8, 12, 16, .85); }
+  .page { position: relative; background: var(--paper); min-height: calc(var(--pw) * 1.464); min-width: 0;
+    padding: calc(3.4 * var(--u)) calc(2 * var(--u)) calc(4.8 * var(--u)) calc(4.4 * var(--u)); }
+  .recto { padding-left: calc(2 * var(--u)); padding-right: calc(4.4 * var(--u)); }
+  .verso { background-image: linear-gradient(to left, rgba(70, 58, 30, .2), rgba(70, 58, 30, .05) 3%, rgba(70, 58, 30, 0) 9%);
+    box-shadow: -2px 0 0 var(--paper), -3px 0 0 var(--edge), -5px 0 0 var(--paper), -6px 0 0 var(--edge); }
+  .recto { background-image: linear-gradient(to right, rgba(70, 58, 30, .2), rgba(70, 58, 30, .05) 3%, rgba(70, 58, 30, 0) 9%);
+    box-shadow: 2px 0 0 var(--paper), 3px 0 0 var(--edge), 5px 0 0 var(--paper), 6px 0 0 var(--edge); }
+  .block { min-width: 0; }
+  .rhead { position: absolute; top: calc(1.6 * var(--u)); left: calc(4.4 * var(--u)); right: calc(2 * var(--u)); font-size: 15px; line-height: 1; color: var(--grey); }
+  .recto .rhead { left: calc(2 * var(--u)); right: calc(4.4 * var(--u)); text-align: right; }
+  .folio { position: absolute; bottom: calc(2 * var(--u)); left: calc(4.4 * var(--u)); font-size: 16px; line-height: 1; }
+  .recto .folio { left: auto; right: calc(4.4 * var(--u)); }
+
+  /* Thumb index on the fore-edge of the window */
+  .tabs { position: fixed; right: 0; top: 50%; translate: 0 -50%; z-index: 5; display: flex; flex-direction: column; gap: 3px; }
+  .tabs a { writing-mode: vertical-rl; background: var(--paper); padding: 9px 5px 9px 7px; font-size: 14px; line-height: 1; text-decoration: none; border-radius: 3px 0 0 3px; transition: transform .16s ease-out, background-color .16s; transform: translateX(5px); }
+  .tabs a:hover, .tabs a:focus-visible { transform: none; background: var(--red); color: #FBF2E2; }
+
+  /* Cover, after the Gallimard "Blanche": ivory stock, black rule, double red rule, red title, and a bandeau */
+  .front { box-shadow: none; align-items: center; }
+  .cover { position: relative; height: calc(var(--pw) * 1.464); background: var(--paper); text-align: center; cursor: pointer;
+    box-shadow: 2px 0 0 var(--paper), 3px 0 0 var(--edge), 5px 0 0 var(--paper), 6px 0 0 var(--edge), 0 26px 44px -22px rgba(8, 12, 16, .9); transition: transform .3s ease-out; transform-origin: 0 50%; }
+  .cover:hover { transform: perspective(1800px) rotateY(-5deg); }
+  .cover .frame { position: absolute; inset: calc(1.2 * var(--u)); border: 1.5px solid var(--ink); padding: calc(3 * var(--u)) calc(1.6 * var(--u)) 0; }
+  .cover .frame::before, .cover .frame::after { content: ""; position: absolute; inset: 5px; border: 1px solid var(--red); pointer-events: none; }
+  .cover .frame::after { inset: 8px; }
+  .c-author { display: block; font-size: clamp(21px, calc(var(--u) * 1.15), 36px); letter-spacing: .14em; text-transform: uppercase; line-height: 1.2; }
+  .c-title { display: block; margin-top: calc(1.5 * var(--u)); color: var(--red); font-size: clamp(36px, calc(var(--u) * 2.3), 76px); line-height: 1.02; }
+  .c-sub { margin-top: calc(1.1 * var(--u)); font-style: italic; font-size: clamp(18px, calc(var(--u) * .86), 27px); }
+  .c-role { margin: calc(.5 * var(--u)) auto 0; max-width: 26ch; font-size: 16px; line-height: 1.35; color: var(--grey); }
+  .c-mark { position: absolute; left: 50%; bottom: 29%; translate: -50% 0; width: clamp(44px, calc(var(--u) * 2.2), 72px); }
+  .band { position: absolute; left: -7px; right: -7px; bottom: 8.5%; background: var(--red); color: #FBF2E2; padding: calc(.95 * var(--u)) calc(1.6 * var(--u));
+    font-style: italic; font-size: clamp(19px, calc(var(--u) * .9), 28px); line-height: 1.22; text-wrap: balance; box-shadow: 0 3px 0 -1px rgba(20, 10, 8, .28); }
+  .slip { justify-self: center; width: min(410px, 80%); background: var(--white); padding: 30px 32px 28px; rotate: -2.2deg;
+    box-shadow: 0 14px 22px -14px rgba(8, 12, 16, .8); font-size: 17px; line-height: 1.45; }
+  .slip h2 { font-size: 16px; color: var(--red); margin-bottom: 8px; }
+  .slip .what { font-size: 23px; line-height: 1.2; margin-bottom: 10px; }
+  .slip .who { font-style: italic; margin-bottom: 8px; }
+  .slip nav { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--ink); display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .btn { display: inline-block; margin-top: 16px; padding: 8px 16px 9px; background: var(--red); color: #FBF2E2; font-size: 18px; line-height: 1.2; transition: background-color .16s; }
+  .btn:hover { background: var(--ink); }
+
+  /* Front matter */
+  .h-chap { font-size: clamp(27px, calc(var(--u) * 1.25), 38px); line-height: 1.12; margin-bottom: calc(1.3 * var(--u)); }
+  .lead { font-style: italic; }
+  .block > p + p { text-indent: 1.4em; }
+  .toc li, .idx li { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; }
+  .toc li > :first-child, .idx li > :first-child { min-width: 0; }
+  .toc a { text-decoration: none; }
+  .toc li:hover a { color: var(--red); }
+  .toc .sub { color: var(--grey); font-style: italic; }
+  .dots { flex: 1 1 20px; min-width: 20px; border-bottom: 1px dotted var(--grey); translate: 0 -4px; }
+  .toc .n, .idx .n { flex: none; text-align: right; max-width: 55%; }
+  .sign { text-align: right; margin-top: 1.2em; font-style: italic; text-indent: 0 !important; }
+  .epi { margin: 0 0 calc(1.4 * var(--u)) 22%; font-style: italic; font-size: 19px; line-height: 1.35; text-align: right; }
+  .essay .qa { margin-top: 1em; text-indent: 0 !important; }
+  .essay .q { font-style: italic; color: var(--red); }
+  .ref { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 3px; font-variant-numeric: lining-nums; font-size: .92em; }
+  .ref:hover { color: var(--red); background: rgba(179, 35, 29, .08); }
+  .closing { margin-top: 1.4em; padding-top: 1em; border-top: 1px solid var(--ink); text-indent: 0 !important; }
+
+  /* Plates: every picture sits on white with a plate mark */
+  .kit-media img, .kit-media video { border: 1px solid var(--edge); background: #fff; }
+  .kit-media img { transition: border-color .16s; }
+  .kit-media img:hover, .kit-media img:focus-visible { border-color: var(--red); }
+  .kit-media figcaption { font-size: 15px; font-style: italic; margin-top: 6px; line-height: 1.3; }
+  .kit-media figcaption .sc { font-style: normal; color: var(--red); }
+  .wide { margin: 0 0 calc(1.2 * var(--u)) calc(-2.6 * var(--u)); }
+  .recto .wide { margin: 0 calc(-2.6 * var(--u)) calc(1.2 * var(--u)) 0; }
+  .hint { font-size: 15px; color: var(--grey); font-style: italic; margin-bottom: calc(.6 * var(--u)); text-indent: 0 !important; }
+
+  /* Catalogue sections */
+  .sect { margin-bottom: calc(1.8 * var(--u)); }
+  .sect .roman { display: block; color: var(--red); font-size: clamp(44px, calc(var(--u) * 2.4), 76px); line-height: .9; margin-bottom: .2em; }
+  .sect h2 { font-size: clamp(26px, calc(var(--u) * 1.2), 37px); line-height: 1.12; }
+  .sect p { font-style: italic; margin-top: .5em; }
+  .sect .range { font-style: normal; color: var(--grey); font-size: 16px; }
+  .chron { margin-top: calc(2 * var(--u)); padding-top: calc(.8 * var(--u)); border-top: 1px solid var(--ink); }
+  .chron p { text-indent: 0 !important; }
+  .entry { position: relative; display: grid; grid-template-columns: 1fr calc(3.2 * var(--u)); column-gap: calc(.5 * var(--u));
+    margin-right: calc(-3.7 * var(--u)); padding: 0 0 calc(1 * var(--u)); }
+  .verso .entry { grid-template-columns: calc(3.2 * var(--u)) 1fr; margin: 0 0 0 calc(-3.7 * var(--u)); }
+  .entry .body { grid-row: 1; grid-column: 1; min-width: 0; display: grid; grid-template-columns: calc(4.6 * var(--u)) 1fr; column-gap: calc(.6 * var(--u)); align-items: start; }
+  .entry .note { grid-row: 1; grid-column: 2; min-width: 0; }
+  .verso .entry .body { grid-column: 2; }
+  .verso .entry .note { grid-column: 1; text-align: right; }
+  .fig { display: block; aspect-ratio: 4 / 3; background: #fff; border: 1px solid var(--edge); overflow: hidden; margin-top: 4px; transition: border-color .16s, box-shadow .16s; }
+  .fig img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; cursor: pointer; }
+  .fig.blank { display: grid; place-items: center; background: var(--white); }
+  .fig.blank svg { width: 46%; }
+  .entry .tx { min-width: 0; }
+  .entry h3 { font-size: 21px; line-height: 1.2; font-weight: 500; }
+  .entry .no { font-weight: 700; margin-right: .5em; font-variant-numeric: lining-nums; }
+  .entry .open::after { content: ""; position: absolute; inset: -6px 0 4px; z-index: 1; }
+  .entry .medium { font-style: italic; font-size: 16px; line-height: 1.35; color: var(--grey); margin-top: 3px; }
+  .entry .line { font-size: 17px; line-height: 1.42; margin-top: 4px; }
+  .entry .see { font-size: 15px; color: var(--grey); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 0 14px; font-variant-numeric: lining-nums; }
+  .entry .go { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+  .entry:hover .open, .entry:hover .go, .entry:focus-within .go { color: var(--red); }
+  .entry:hover .fig, .entry:focus-within .fig { border-color: var(--red); box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--red); }
+  .note { font-size: 13px; line-height: 1.22; color: var(--grey); font-style: italic; padding-top: 5px; hyphens: auto; overflow-wrap: break-word; }
+  .note b { display: block; font: 500 17px/1.1 var(--serif); font-style: normal; color: var(--red); font-variant-numeric: lining-nums; margin-bottom: 3px; hyphens: none; }
+
+  /* Back matter */
+  .h-min { font-size: 16px; color: var(--red); margin: calc(1.1 * var(--u)) 0 4px; }
+  .idx li { padding: 2px 0; font-size: 17px; }
+  .idx .n { font-variant-numeric: lining-nums; }
+  .gloss p { text-indent: 0 !important; font-size: 16px; line-height: 1.36; margin-bottom: .42em; }
+  .gloss b { font-weight: 500; }
+  .about p, .credits p { text-indent: 0 !important; margin-bottom: .45em; }
+  .lines li, .credits li { padding-left: 1.2em; text-indent: -1.2em; line-height: 1.38; margin-bottom: 2px; }
+  .credits li { font-size: 15.5px; line-height: 1.3; margin-bottom: 4px; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 4px; font-size: 21px; }
+  .colophon { margin-top: calc(1.6 * var(--u)); text-align: center; font-style: italic; font-size: 15px; color: var(--grey); line-height: 1.4; }
+  .colophon svg { display: block; width: 34px; margin: 0 auto 10px; }
+
+  /* The notice: a double page laid over the desk */
+  #notice { position: fixed; inset: 0; z-index: 40; overflow-y: auto; overflow-x: hidden; background: var(--desk); padding: 0 0 96px; overscroll-behavior: contain;
+    --sw: min(1480px, calc(100vw - 48px)); --pw: calc(var(--sw) / 2); --u: calc(var(--pw) / 22); }
+  #notice[hidden] { display: none; }
+  .bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 22px; padding: 12px max(24px, calc((100vw - var(--sw)) / 2)); background: var(--desk); color: var(--desk-ink); font-size: 17px; }
+  .bar .count { margin: 0 auto; color: #A9A698; }
+  .bar button { padding: 4px 2px; border-bottom: 1px solid currentColor; line-height: 1.2; }
+  .bar button:hover { color: #fff; }
+  .bar :focus-visible, .pager :focus-visible { outline-color: var(--paper); }
+  #notice .spread { margin: 10px auto 0; }
+  #notice .verso { transform-origin: 100% 50%; }
+  #notice .recto { transform-origin: 0 50%; padding-right: calc(3 * var(--u)); }
+  #notice .recto .rhead, #notice .recto .folio { right: calc(3 * var(--u)); }
+  @keyframes leaf { from { transform: scaleX(.002); } to { transform: none; } }
+  @keyframes settle { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slide-r { from { transform: translateX(36px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes slide-l { from { transform: translateX(-36px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .t-open .page, .t-next .verso, .t-prev .recto { animation: leaf .34s cubic-bezier(.2, .72, .2, 1) both; }
+  .t-next .recto, .t-prev .verso { animation: settle .2s ease-out both; }
+
+  .tag { font-size: 19px; margin-bottom: calc(.8 * var(--u)); }
+  .tag b { font-weight: 700; font-variant-numeric: lining-nums; margin-right: .5em; }
+  .gal { display: grid; grid-template-columns: 1fr 1fr; gap: calc(.9 * var(--u)); align-items: start; margin: 0 0 calc(1.3 * var(--u)) calc(-2.6 * var(--u)); }
+  .gal > :first-child { grid-column: 1 / -1; }
+  .gal figure { min-width: 0; }
+  .states { display: grid; grid-template-columns: 1fr 1fr; gap: calc(1 * var(--u)); padding-top: calc(.8 * var(--u)); border-top: 1px solid var(--ink); }
+  .states p { text-indent: 0 !important; min-width: 0; }
+  .states .k { display: block; font-size: 15px; color: var(--grey); }
+  .states .v { display: block; font-size: 19px; line-height: 1.3; }
+  .states .was .v { font-style: italic; }
+  .states svg { display: none; }
+  .states.typo { display: block; border: 1px solid var(--ink); padding: calc(1.8 * var(--u)) calc(1.6 * var(--u)); outline: 1px solid var(--red); outline-offset: -6px; }
+  .states.typo .v { font-size: clamp(23px, calc(var(--u) * 1.1), 34px); line-height: 1.16; margin-top: 4px; text-wrap: balance; }
+  .states.typo svg { display: block; width: 14px; height: calc(2.2 * var(--u)); margin: calc(.8 * var(--u)) 0; color: var(--red); }
+  .stat { margin-top: calc(1.1 * var(--u)); display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; text-indent: 0 !important; }
+  .stat b { font: 500 clamp(32px, calc(var(--u) * 1.7), 54px)/1.05 var(--serif); color: var(--red); font-variant-numeric: lining-nums; }
+  .stat span { flex: 1 1 12ch; font-style: italic; line-height: 1.3; max-width: 30ch; }
+  .art { margin-top: calc(1.6 * var(--u)); display: grid; grid-template-columns: minmax(0, 38%) 1fr; gap: calc(.8 * var(--u)); align-items: end; }
+  .art.solo { grid-template-columns: minmax(0, 62%) 1fr; }
+  .art img { display: block; width: 100%; height: auto; border: 1px solid var(--edge); }
+  .art figcaption { font-size: 15px; line-height: 1.3; }
+  .art figcaption .c { display: block; color: var(--grey); font-size: 13.5px; margin-top: 3px; }
+
+  .n-head { margin-bottom: calc(1.1 * var(--u)); }
+  .n-head .ids { display: flex; justify-content: space-between; gap: 12px; font-size: 17px; font-variant-numeric: lining-nums; }
+  .n-head .ids b { font-weight: 700; }
+  .n-head .ids span:last-child { color: var(--grey); }
+  .n-head h2 { font-size: clamp(27px, calc(var(--u) * 1.22), 40px); line-height: 1.1; margin: 4px 0 10px; }
+  .n-head .medium { font-style: italic; line-height: 1.35; }
+  .n-head dl { margin-top: 8px; font-size: 17px; line-height: 1.4; }
+  .n-head dl div { display: flex; gap: .6em; }
+  .n-head dt { flex: none; min-width: 4.6em; color: var(--grey); }
+  .epigraph { margin: 0 0 calc(1.1 * var(--u)) 18%; text-align: right; font-style: italic; font-size: 20px; line-height: 1.3; }
+  .epigraph footer { font-style: normal; font-size: 15px; color: var(--grey); margin-top: 3px; }
+  .text { columns: 2; column-gap: calc(1.1 * var(--u)); font-size: 16.5px; line-height: 1.44; hyphens: auto; }
+  .text p { margin-bottom: .7em; text-indent: 0 !important; }
+  .text .rh { color: var(--red); margin-right: .15em; }
+  .foot { margin-top: calc(1 * var(--u)); padding-top: 9px; font-size: 14.5px; line-height: 1.38; position: relative; text-indent: 0 !important; }
+  .foot::before { content: ""; position: absolute; top: 0; left: 0; width: 5.5em; border-top: 1px solid var(--ink); }
+  .codes { margin-top: calc(1.3 * var(--u)); }
+  .codes h3 { font-size: 16px; color: var(--red); margin-bottom: 4px; }
+  .kit-code { border-top: 1px solid var(--edge); min-width: 0; }
+  .kit-code:last-child { border-bottom: 1px solid var(--edge); }
+  .kit-code summary { padding: 8px 0; font-size: 17px; line-height: 1.3; }
+  .kit-code summary:hover { color: var(--red); }
+  .kit-code[open] summary { font-style: italic; }
+  .kit-code pre { margin: 0 0 12px !important; max-width: 100%; }
+  .pager { width: var(--sw); margin: 22px auto 0; display: flex; justify-content: space-between; gap: 24px; color: var(--desk-ink); font-size: 17px; line-height: 1.3; }
+  .pager button { max-width: 46%; padding: 6px 0; }
+  .pager button:last-child { text-align: right; }
+  .pager .sc { display: block; color: #A9A698; }
+  .pager button:hover i { color: #fff; text-decoration: underline; }
+
+  @media (max-width: 1219px) {
+    .text { columns: 1; font-size: 17px; }
+    .entry .body { grid-template-columns: calc(4 * var(--u)) 1fr; }
+  }
+
+  /* Single pages: the phone and narrow windows */
+  @media (max-width: 979px) {
+    :root, #notice { --sw: min(calc(100vw - 20px), 620px); --pw: var(--sw); --u: calc(var(--pw) / 22); }
+    body { font-size: 17.5px; padding-top: 12px; }
+    .tabs { display: none; }
+    .spread { grid-template-columns: 1fr; row-gap: 10px; box-shadow: none; }
+    .page { min-height: calc(var(--pw) * 1.3); padding: calc(3.7 * var(--u)) calc(1.7 * var(--u)) calc(5 * var(--u)) calc(2.7 * var(--u)); box-shadow: 0 16px 26px -20px rgba(8, 12, 16, .9); }
+    .recto, #notice .recto { padding-left: calc(1.7 * var(--u)); padding-right: calc(2.7 * var(--u)); box-shadow: 0 16px 26px -20px rgba(8, 12, 16, .9); }
+    .rhead { left: calc(2.7 * var(--u)); right: calc(1.7 * var(--u)); top: calc(1.7 * var(--u)); font-size: 14px; }
+    .recto .rhead, #notice .recto .rhead { left: calc(1.7 * var(--u)); right: calc(2.7 * var(--u)); }
+    .folio { left: calc(2.7 * var(--u)); bottom: calc(2.1 * var(--u)); }
+    .recto .folio, #notice .recto .folio { right: calc(2.7 * var(--u)); }
+    .front { row-gap: 26px; }
+    .cover { order: -1; }
+    .cover:hover { transform: none; }
+    .slip { width: calc(100% - 30px); rotate: -1deg; margin-bottom: 14px; padding: 24px 22px; }
+    .entry, .verso .entry { display: block; margin: 0; padding-bottom: 26px; }
+    .entry .body { display: block; }
+    .fig { aspect-ratio: 16 / 9; margin: 0 0 9px; }
+    .entry .note, .verso .entry .note { text-align: left; font-size: 15.5px; line-height: 1.3; margin-top: 5px; padding: 0; hyphens: manual; }
+    .note b { display: inline; margin-right: .4em; }
+    .entry .open::after { inset: -6px -6px 12px; }
+    .wide, .recto .wide, .gal { margin-left: calc(-1.5 * var(--u)); margin-right: calc(-.7 * var(--u)); }
+    .recto .wide { margin-left: calc(-.7 * var(--u)); margin-right: calc(-1.5 * var(--u)); }
+    .gal { gap: 12px; }
+    .states { grid-template-columns: 1fr; }
+    .art, .art.solo { grid-template-columns: minmax(0, 46%) 1fr; }
+    .epi, .epigraph { margin-left: 8%; }
+    .bar { gap: 14px; padding: 10px 14px; font-size: 16px; }
+    .bar .long { display: none; }
+    .pager { flex-direction: column; gap: 14px; }
+    .pager button, .pager button:last-child { max-width: none; text-align: left; }
+    .t-open .page, .t-next .page { animation: slide-r .3s ease-out both; }
+    .t-prev .page { animation: slide-l .3s ease-out both; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .t-open .page, .t-next .page, .t-prev .page { animation: none !important; }
+    .cover, .tabs a { transition: none; } .cover:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<main id="book"></main>
+<nav class="tabs" id="tabs" aria-label="Sections of the catalogue"></nav>
+
+<div id="notice" role="dialog" aria-modal="true" aria-label="Catalogue notice" hidden>
+  <div class="bar">
+    <button type="button" id="n-close">Close<span class="long"> the notice</span></button>
+    <span class="count" id="n-count" aria-live="polite"></span>
+    <button type="button" id="n-prev">Previous<span class="long"> leaf</span></button>
+    <button type="button" id="n-next">Next<span class="long"> leaf</span></button>
+  </div>
+  <div id="n-spread"></div>
+  <div class="pager" id="n-pager"></div>
+</div>
+
+<script src="shared/data.js"></script>
+<script src="shared/kit.js"></script>
+<script src="shared/mocks.js"></script>
+<script>
+(function () {
+  var D = KIT.data, el = KIT.el, P = D.projects, me = D.person;
+  var book = document.getElementById("book");
+
+  /* Typographer's quotes on the way out of the data */
+  function t(s) { return String(s).replace(/(^|[\s(\[])"/g, "$1\u201C").replace(/"/g, "\u201D").replace(/'/g, "\u2019"); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function words(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  function roman(n) { return ["", "I", "II", "III", "IV", "V", "VI"][n] || String(n); }
+
+  /* Numbering that is true: catalogue numbers in data order, plates in order of appearance, folios counted from the first leaf */
+  var cat = {}, plateNo = {}, plateCount = 0, overview = D.overview || [];
+  P.forEach(function (p, i) {
+    cat[p.id] = i + 1;
+    (p.media || []).forEach(function (m) { plateNo[m.src] = ++plateCount; });
+  });
+  var F_CONTENTS = 2, F_ESSAY = 4, F_OVER = 6, F_SECT = overview.length ? 8 : 6, F_BACK = F_SECT + 2 * D.pillars.length, F_AUTHOR = F_BACK + 2, F_NOTICES = F_AUTHOR + 2;
+  function sectFolio(n) { return F_SECT + 2 * D.pillars.map(function (x) { return x.n; }).indexOf(n); }
+  function folio(p) { return F_NOTICES + 2 * (cat[p.id] - 1); }
+  function range(n) { var l = KIT.inPillar(n); return "cat. " + cat[l[0].id] + " to " + cat[l[l.length - 1].id]; }
+
+  function ref(p, label, aria) {
+    return el("button.ref", { type: "button", title: t(p.short), "aria-label": aria || ("Open " + p.id + ", " + p.short), onclick: function () { KIT.go(p.id); } }, label);
+  }
+  function linked(s) {
+    var out = [], re = /\b([PTS]-\d\d)\b/g, i = 0, m; s = t(s);
+    while ((m = re.exec(s))) {
+      if (m.index > i) out.push(s.slice(i, m.index));
+      out.push(KIT.get(m[1]) ? ref(KIT.get(m[1]), m[1]) : m[1]);
+      i = re.lastIndex;
+    }
+    if (i < s.length) out.push(s.slice(i));
+    return out;
+  }
+  function page(side, n, head, kids) {
+    return el("section.page." + side, null, [el("div.rhead.sc", { "aria-hidden": "true" }, head), el("div.block", null, kids), el("div.folio", { "aria-label": "Page " + n }, String(n))]);
+  }
+  function spread(id, a, b) { return el("div.spread", { id: id }, [a, b]); }
+  function turnTo(id) { var n = document.getElementById(id); if (n) n.scrollIntoView({ behavior: KIT.reducedMotion || KIT.thumb ? "auto" : "smooth", block: "start" }); }
+  function jump(id, kids, cls) { return el("a" + (cls || ""), { href: "#" + id, onclick: function (e) { e.preventDefault(); turnTo(id); } }, kids); }
+  function contact() {
+    return [el("a", { href: me.contact.email }, "Email"), el("a", { href: me.contact.linkedin }, "LinkedIn"), el("a", { href: me.contact.cv }, "CV")];
+  }
+  var initials = me.name.split(" ").map(function (w) { return w.charAt(0); }).join("");
+  function mark() {
+    return '<svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="30" rx="27" ry="21" fill="none" stroke="#1D1B17" stroke-width="1"/>' +
+      '<text x="30" y="37.5" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-style="italic" font-size="24" fill="#1D1B17">' + initials.toLowerCase() + "</text></svg>";
+  }
+  /* A plate: the kit's figure, with a plate number set before its caption */
+  function plate(m, label) {
+    var f = KIT.mediaEl(m), c = f.querySelector("figcaption");
+    if (!c) { c = el("figcaption"); f.appendChild(c); }
+    c.textContent = "";
+    c.appendChild(el("span.sc", null, label + ". "));
+    c.appendChild(document.createTextNode(t(m.caption || "") + (m.type === "video" ? " (film)." : ".")));
+    return f;
+  }
+  /* The small figure beside an entry: the project's own screen when it has one, otherwise its paired artwork */
+  function vignette(p) {
+    var media = p.media || [], pick = media.filter(function (m) { return m.type === "shot"; })[0] || media.filter(function (m) { return m.type !== "video"; })[0];
+    var src = pick ? pick.src : (p.art && p.art.src), fig = el("span.fig", { "aria-hidden": "true" });
+    function blank() { fig.textContent = ""; fig.classList.add("blank"); fig.innerHTML = mark(); }
+    if (!src) { blank(); return fig; }
+    var im = el("img", { src: src, alt: "", loading: "lazy", "data-nozoom": "", title: pick ? null : t(p.art.title + ", " + p.art.by) });
+    im.addEventListener("error", blank);
+    fig.appendChild(im);
+    return fig;
+  }
+
+  /* Cover, with its loose slip */
+  var cover = el("header.cover", { onclick: function () { turnTo("f" + F_CONTENTS); } }, [
+    el("div.frame", null, [
+      el("h1", null, [el("span.c-author", null, me.name), el("span.c-title", null, "Catalogue raisonn\u00E9")]),
+      el("p.c-sub", null, me.headline),
+      el("p.c-role", null, me.role),
+      el("div.c-mark", { html: mark() })
+    ]),
+    el("p.band", null, "\u201C" + t(me.thesis) + "\u201D")
+  ]);
+  book.appendChild(el("div.spread.front", { id: "cover" }, [
+    el("aside.slip", { "aria-label": "About this catalogue" }, [
+      el("h2.sc", null, "Pri\u00E8re d\u2019ins\u00E9rer"),
+      el("p.what", null, P.length + " projects, in " + D.pillars.length + " groups. Open any of them."),
+      el("p.who", null, me.role + ", " + me.where + "."),
+      el("p", null, t(me.sub)),
+      el("button.btn", { type: "button", onclick: function () { turnTo("f" + F_CONTENTS); } }, "Open the catalogue"),
+      el("nav", { "aria-label": "Contact" }, contact())
+    ]),
+    cover
+  ]));
+
+  /* Contents and foreword */
+  var toc = [["f" + F_CONTENTS, "Foreword", null, F_CONTENTS + 1], ["f" + F_ESSAY, "Does this problem need AI?", "an essay in " + D.decision.length + " questions", F_ESSAY]];
+  if (overview.length) toc.push(["f" + F_OVER, "How it fits together", "plates " + roman(1) + " to " + roman(overview.length), F_OVER]);
+  D.pillars.forEach(function (pl) { toc.push(["f" + sectFolio(pl.n), pl.roman + ". " + pl.title, range(pl.n), sectFolio(pl.n)]); });
+  toc.push(["f" + F_BACK, "Glossary", null, F_BACK], ["f" + F_BACK, "Index and list of plates", null, F_BACK + 1], ["f" + F_AUTHOR, "The author", null, F_AUTHOR], ["f" + F_AUTHOR, "Picture credits, colophon", null, F_AUTHOR + 1]);
+  var tocList = el("ol.toc", null, toc.map(function (r) {
+    return el("li", null, [jump(r[0], [r[1], r[2] ? el("span.sub", null, ", " + r[2]) : ""]), el("span.dots"), el("span.n", null, String(r[3]))]);
+  }));
+  tocList.appendChild(el("li", null, [
+    el("span", null, ["Notices and plates", el("span.sub", null, ", one double page for each entry")]), el("span.dots"), el("span.n", null, String(F_NOTICES))
+  ]));
+  book.appendChild(spread("f" + F_CONTENTS,
+    page("verso", F_CONTENTS, me.name, [el("h2.h-chap", null, "Contents"), tocList]),
+    page("recto", F_CONTENTS + 1, "Foreword", [el("h2.h-chap", null, "Foreword")].concat(D.intro.map(function (s) { return el("p", null, t(s)); }), [el("p.sign", null, initials.split("").join(". ") + ".")]))
+  ));
+
+  /* The essay: her decision questions */
+  function qa(d) { return el("p.qa", null, [el("span.q", null, t(d.q) + " ")].concat(linked(d.a))); }
+  book.appendChild(spread("f" + F_ESSAY,
+    page("verso.essay", F_ESSAY, me.name, [
+      el("p.epi", null, t(me.thesis)),
+      el("h2.h-chap", null, "Does this problem need AI?"),
+      el("p.lead", null, t(D.decisionNote))
+    ].concat(D.decision.slice(0, 2).map(qa))),
+    page("recto.essay", F_ESSAY + 1, "Does this problem need AI?", D.decision.slice(2).map(qa).concat([el("p.closing", null, t(D.decisionClosing))]))
+  ));
+
+  /* Overview plates */
+  if (overview.length) {
+    var ov = overview.map(function (m, i) { var f = plate(m, "Pl. " + roman(i + 1)); f.classList.add("wide"); return f; });
+    book.appendChild(spread("f" + F_OVER,
+      page("verso", F_OVER, me.name, [el("h2.h-chap", null, "How it fits together"), el("p.hint", null, "Click a plate to enlarge it."), ov[0]]),
+      page("recto", F_OVER + 1, "How it fits together", ov.slice(1))
+    ));
+  }
+
+  /* Three catalogue sections of numbered entries */
+  function entry(p) {
+    return el("article.entry", null, [
+      el("div.body", null, [
+        vignette(p),
+        el("div.tx", null, [
+          el("h3", null, [el("span.no", null, String(cat[p.id])), el("button.open", { type: "button", "aria-label": "cat. " + cat[p.id] + ", " + p.title + ": open the notice", onclick: function () { KIT.go(p.id); } }, t(p.title))]),
+          el("p.medium", null, t(p.stack.join(", ")) + ". " + cap(p.dateLabel) + ". Made for " + words(p.users) + "."),
+          el("p.line", null, t(p.oneLine)),
+          el("p.see", { "aria-hidden": "true" }, [el("span.go", null, "Open the notice, p. " + folio(p)), el("span", null, "inv. " + p.id)])
+        ])
+      ]),
+      el("p.note", null, [el("b", null, p.stat), t(p.statLabel)])
+    ]);
+  }
+  D.pillars.forEach(function (pl) {
+    var list = KIT.inPillar(pl.n), left = list.length >= 6 ? 3 : 0, f = sectFolio(pl.n);
+    var versoKids = [el("header.sect", null, [el("span.roman", { "aria-hidden": "true" }, pl.roman), el("h2", null, pl.title), el("p", null, [t(pl.tagline) + " ", el("span.range", null, cap(range(pl.n)) + ".")])])].concat(list.slice(0, left).map(entry));
+    var ms = D.milestone, mp = ms && list.filter(function (p) { return p.date === ms.date; })[0];
+    if (mp) versoKids.push(el("div.chron", null, [el("h3.h-min.sc", null, "A date"), el("p", null, [cap(mp.dateLabel) + ". " + t(ms.label) + " (", ref(mp, "cat. " + cat[mp.id]), "). " + t(ms.note)])]));
+    book.appendChild(spread("f" + f, page("verso", f, me.name, versoKids), page("recto", f + 1, pl.short, list.slice(left).map(entry))));
+  });
+
+  /* Back matter: glossary, index of who each project was for, list of plates, the author, credits, colophon */
+  var by = {}, order = D.usedBy.slice();
+  P.forEach(function (p) { p.users.forEach(function (u) { (by[u] = by[u] || []).push(p); if (order.indexOf(u) < 0) order.push(u); }); });
+  var idx = el("ul.idx", null, order.filter(function (u) { return by[u]; }).map(function (u) {
+    var nums = [];
+    by[u].forEach(function (p, i) { if (i) nums.push(", "); nums.push(ref(p, String(cat[p.id]), "cat. " + cat[p.id] + ", " + p.short)); });
+    return el("li", null, [el("span", null, u), el("span.dots"), el("span.n", null, ["cat. "].concat(nums))]);
+  }));
+  var pls = el("ul.idx", null, P.filter(function (p) { return (p.media || []).length; }).map(function (p) {
+    var a = plateNo[p.media[0].src], b = plateNo[p.media[p.media.length - 1].src];
+    return el("li", null, [el("span", null, [ref(p, "cat. " + cat[p.id]), " " + t(p.short)]), el("span.dots"), el("span.n", null, "Pl. " + a + (b > a ? " to " + b : ""))]);
+  }));
+  book.appendChild(spread("f" + F_BACK,
+    page("verso.gloss", F_BACK, me.name, [el("h2.h-chap", null, "Glossary")].concat((D.glossary || []).map(function (g) {
+      return el("p", null, [el("b", null, t(g.term) + ". "), t(g.def) + " "].concat(linked(g.where)));
+    }))),
+    page("recto", F_BACK + 1, "Index", [el("h2.h-chap", null, "Index"), el("h3.h-min.sc", null, "Who each project was made for"), idx, el("h3.h-min.sc", null, "List of plates"), pls])
+  ));
+  function lines(a) { return el("ul.lines", null, a.map(function (s) { var b = s.split(" \u00B7 "); return el("li", null, [b[0], b[1] ? el("i", null, ", " + b.slice(1).join(", ")) : ""]); })); }
+  var credits = {}, arts = P.filter(function (p) { return p.art; });
+  arts.forEach(function (p) { credits[p.art.credit] = 1; });
+  book.appendChild(spread("f" + F_AUTHOR,
+    page("verso.about", F_AUTHOR, me.name, [el("h2.h-chap", null, "The author")].concat(
+      me.interests.map(function (x) { return el("p", null, [el("span.sc", null, x.k + ". "), t(x.v)]); }),
+      [el("h3.h-min.sc", null, "Education"), lines(me.education), el("h3.h-min.sc", null, "Before this"), lines(me.before),
+       el("h3.h-min.sc", null, "Languages"), el("p", null, words(me.languages) + "."),
+       el("h3.h-min.sc", null, "In preparation"), el("p", null, t(D.comingNext) + "."),
+       el("h3.h-min.sc", null, "Write to the author"), el("nav.links", { "aria-label": "Contact" }, contact())]
+    )),
+    page("recto.credits", F_AUTHOR + 1, "Credits", [
+      el("h2.h-chap", null, "Picture credits"),
+      el("p", null, "Each notice faces a work of art chosen for it. All are reproduced from " + Object.keys(credits).join("; ") + "."),
+      el("ul", null, arts.map(function (p) { return el("li", null, [ref(p, "cat. " + cat[p.id]), " ", el("i", null, t(p.art.title)), ", " + t(p.art.by) + ", " + p.art.date + "."]); })),
+      el("div.colophon", { html: mark() + "Set in EB Garamond. " + P.length + " entries and " + plateCount + " plates, in " + (folio(P[P.length - 1]) + 1) + " pages." })
+    ])
+  ));
+
+  /* Thumb index */
+  var tabs = document.getElementById("tabs");
+  [["cover", "Cover"], ["f" + F_CONTENTS, "Contents"], ["f" + F_ESSAY, "Essay"]].concat(overview.length ? [["f" + F_OVER, "Overview"]] : [],
+    D.pillars.map(function (pl) { return ["f" + sectFolio(pl.n), pl.roman + ". " + pl.verb]; }), [["f" + F_BACK, "Index"], ["f" + F_AUTHOR, "Author"]])
+    .forEach(function (r) { tabs.appendChild(jump(r[0], r[1], ".sc")); });
+
+  /* The notice: plates on the left page, text on the right */
+  var notice = document.getElementById("notice"), holder = document.getElementById("n-spread"), pager = document.getElementById("n-pager");
+  var shown = null;
+  var ARROW = '<svg viewBox="0 0 14 60" preserveAspectRatio="none" aria-hidden="true"><path d="M7 0V58M1.5 51L7 59L12.5 51" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>';
+  function states(p, typo) {
+    return el("div.states" + (typo ? ".typo" : ""), null, [
+      el("p.was", null, [el("span.k.sc", null, "Before"), el("span.v", null, t(p.before))]),
+      el("div", { html: ARROW }),
+      el("p.now", null, [el("span.k.sc", null, "After"), el("span.v", null, t(p.after))])
+    ]);
+  }
+  function artFig(p, solo) {
+    var a = p.art, fig = el("figure.art" + (solo ? ".solo" : ""));
+    var im = el("img", { src: a.src, alt: t(a.title + ", " + a.by), loading: "lazy" });
+    im.addEventListener("error", function () { fig.remove(); });
+    fig.appendChild(im);
+    fig.appendChild(el("figcaption", null, [el("span.sc", null, "Facing. "), el("i", null, t(a.title)), ", " + t(a.by) + ", " + a.date + ".", el("span.c", null, t(a.credit))]));
+    return fig;
+  }
+  function build(p) {
+    var pl = KIT.pillar(p.pillar), n = cat[p.id], media = p.media || [], code = p.code || [], kind = D.kinds[p.kind];
+    var left = [el("p.tag", null, [el("b", null, String(n)), el("i", null, t(p.short))])];
+    if (media.length) {
+      if (media.some(function (m) { return m.type !== "video"; })) left.push(el("p.hint", null, media.length > 1 ? "Click any of the " + media.length + " plates to enlarge it." : "Click the plate to enlarge it."));
+      left.push(el("div.gal", null, media.map(function (m) { return plate(m, "Pl. " + plateNo[m.src]); })));
+    }
+    left.push(states(p, !media.length));
+    left.push(el("p.stat", null, [el("b", null, p.stat), el("span", null, t(p.statLabel))]));
+    if (p.art && p.art.src) left.push(artFig(p, !media.length));
+
+    var meta = [["Date", cap(p.dateLabel)], ["Made for", words(p.users)]];
+    if (kind) meta.push(["Kind", kind.label + ", " + kind.note]);
+    var right = [el("header.n-head", null, [
+      el("p.ids", null, [el("span", null, [el("b", null, "cat. " + n)]), el("span", null, "inv. " + p.id)]),
+      el("h2", { id: "n-title" }, t(p.title)),
+      el("p.medium", null, t(p.stack.join(", ")) + "."),
+      el("dl", null, meta.map(function (r) { return el("div", null, [el("dt.sc", null, r[0]), el("dd", null, r[1])]); }))
+    ])];
+    if (p.quote) right.push(el("blockquote.epigraph", null, [el("p", null, "\u201C" + t(p.quote.text) + "\u201D"), el("footer", null, t(cap(p.quote.by)))]));
+    right.push(el("div.text", null, KIT.sections(p).map(function (s) { return el("p", null, [el("span.rh.sc", null, s.label + "."), " " + t(s.text)]); })));
+    if (p.concepts && p.concepts.length) right.push(el("p.foot", null, [el("span.sc", null, "Concepts. "), t(cap(p.concepts.join("; "))) + "."]));
+    if (code.length) right.push(el("section.codes", null, [el("h3.sc", null, "Code and prompts")].concat(code.map(function (c) { return KIT.codeEl(c); }))));
+
+    return el("div.spread", null, [
+      page("verso", folio(p), pl.roman + ". " + pl.short, left),
+      page("recto", folio(p) + 1, "cat. " + n + " of " + P.length, right)
+    ]);
+  }
+  function open(p) {
+    var was = shown, nb = KIT.neighbours(p.id), dir = !was ? "open" : (KIT.neighbours(was.id).next === p ? "next" : "prev");
+    shown = p;
+    var sp = build(p);
+    if (!KIT.thumb && !KIT.reducedMotion) sp.classList.add("t-" + dir);
+    holder.textContent = ""; holder.appendChild(sp);
+    document.getElementById("n-count").textContent = "cat. " + nb.index + " of " + nb.total;
+    pager.textContent = "";
+    [["Previous leaf", nb.prev], ["Next leaf", nb.next]].forEach(function (r) {
+      pager.appendChild(el("button", { type: "button", onclick: function () { KIT.go(r[1].id, true); } }, [el("span.sc", null, r[0]), el("i", null, "cat. " + cat[r[1].id] + ", " + t(r[1].short))]));
+    });
+    notice.setAttribute("aria-labelledby", "n-title");
+    notice.hidden = false;
+    document.documentElement.classList.add("reading");
+    notice.scrollTop = 0;
+    if (!was) document.getElementById("n-close").focus({ preventScroll: true });
+  }
+  function close() {
+    shown = null; notice.hidden = true; holder.textContent = "";
+    document.documentElement.classList.remove("reading");
+  }
+  document.getElementById("n-close").onclick = function () { KIT.back(); };
+  document.getElementById("n-prev").onclick = function () { KIT.go(KIT.neighbours(KIT.current().id).prev.id, true); };
+  document.getElementById("n-next").onclick = function () { KIT.go(KIT.neighbours(KIT.current().id).next.id, true); };
+  KIT.route({ open: open, close: close });
+})();
+</script>
+<script src="shared/switcher.js"></script>
+</body>
+</html>
