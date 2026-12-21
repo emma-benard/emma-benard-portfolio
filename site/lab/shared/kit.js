@@ -3,6 +3,16 @@
   var D = window.PORTFOLIO;
   var byId = {};
   D.projects.forEach(function (p) { byId[p.id] = p; p.code = (window.PORTFOLIO_CODE || {})[p.id] || p.code || []; });
+  /* On the public site only the pictures listed here exist: the rest stay on Emma's machine until she may share them.
+     Locally (localhost) every picture is shown. Add a file name here when its picture is committed. */
+  var PUBLISHED = ["s-P-01_cockpit_fake_data.png", "s-P-01_custom_menu.png", "s-P-01_dashboard_view.png", "s-P-01_executions_log.png",
+    "s-P-01_trigger_every_2_hours.png", "s-P-02_close_sheet.png", "s-P-05_gemini_extraction_fake_meeting.png",
+    "s-P-05_kanban_view_fake_data.png", "s-P-05_slack_recap_menu.png", "s-T-07_board_fictitious_topics.png"];
+  if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+    D.projects.forEach(function (p) {
+      p.media = (p.media || []).filter(function (m) { return PUBLISHED.indexOf(String(m.src).replace(/^.*\//, "")) >= 0; });
+    });
+  }
   var LABELS = [
     ["problem", "Problem"], ["challenge", "The challenge"], ["approach", "How I handled it"], ["trigger", "Trigger"],
     ["how", "How it works"], ["safeguards", "Safeguards"], ["result", "Result"]
