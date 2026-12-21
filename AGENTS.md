@@ -11,4 +11,5 @@
 - `site/index.html`: the public home page (still the starter page).
 - `site/lab/`: the designs being refined. Read `site/lab/AGENTS.md` before any design work: it holds the rules agreed with Emma.
 - `site/archive/round-1/`: the first twelve directions and what was said about them. Reference only.
+- Keep the archive for Emma: never delete, prune or rewrite anything under `site/archive/`, including its local `assets/` folders. When a design is retired, move it into the archive with its assets instead of removing it.
 - `site/**/assets/` is git-ignored: it holds images copied from private sources.
