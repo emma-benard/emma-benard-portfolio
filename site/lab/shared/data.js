@@ -205,11 +205,16 @@ window.PORTFOLIO = {
     }
    ],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1930.738/1930.738_web.jpg",
-    "title": "Relief of Men Bringing Birds and Cattle",
-    "by": "Egypt, Saqqara, Old Kingdom",
-    "date": "about 2311 to 2281 BC",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/eg/web-large/DP249003.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/eg/original/DP249003.jpg",
+    "title": "Estate Figure",
+    "by": "Egypt, Thebes, tomb of Meketre, Middle Kingdom",
+    "date": "ca. 1981–1975 B.C.",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/544210",
+    "ratio": 0.75,
+    "focus": "50% 25%",
+    "why": "Carrying a loaded basket on her head and a bird in one hand, she delivers an estate's produce to its owner, Meketre."
    },
    "code": []
   },
@@ -267,11 +272,16 @@ window.PORTFOLIO = {
     }
    ],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1920.2004/1920.2004_web.jpg",
-    "title": "Seated Scribe of Medthu",
-    "by": "Egypt, New Kingdom",
-    "date": "about 1479 to 1425 BC",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/eg/web-large/DP351557.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/eg/original/DP351557.jpg",
+    "title": "Model of a Granary with Scribes",
+    "by": "Egypt, Thebes, tomb of Meketre, Middle Kingdom",
+    "date": "ca. 1981–1975 B.C.",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/545281",
+    "ratio": 1.16,
+    "focus": "50% 45%",
+    "why": "Scribes sit with writing boards recording the grain that workers carry up into the storerooms of Meketre's granary."
    },
    "code": []
   },
@@ -316,11 +326,16 @@ window.PORTFOLIO = {
     }
    ],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1930.737/1930.737_web.jpg",
-    "title": "Relief of Three Offering Bearers",
-    "by": "Egypt, Saqqara, Old Kingdom",
-    "date": "about 2311 to 2281 BC",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/eg/web-large/58.44.2b.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/eg/original/58.44.2b.jpg",
+    "title": "Relief Depicting Personified Estates from the Tomb of Akhtihotep",
+    "by": "Egypt, mastaba of Akhtihotep, Old Kingdom",
+    "date": "ca. 2575–2551 BCE",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/561157",
+    "ratio": 0.75,
+    "focus": "50% 62%",
+    "why": "These figures personify Akhtihotep's estates, each a named source of produce for his tomb, listed like suppliers in a register."
    },
    "code": []
   },
@@ -358,11 +373,16 @@ window.PORTFOLIO = {
    "oneLine": "An agent that only reports what is new since the last minutes, and says \"Nothing to report\" otherwise.",
    "media": [],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1920.1995/1920.1995_web.jpg",
-    "title": "Relief of Hatshepsut or Tuthmosis III",
-    "by": "Egypt, New Kingdom",
-    "date": "1479 to 1425 BC",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/eg/web-large/DP238391.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/eg/original/DP238391.jpg",
+    "title": "Haremhab as a Scribe of the King",
+    "by": "Egypt, said to be from Memphis, New Kingdom",
+    "date": "ca. 1328–1314 BCE",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/544692",
+    "ratio": 0.67,
+    "focus": "50% 35%",
+    "why": "Haremhab, a general and royal scribe before he became king, sits with a papyrus open on his lap, ready to report."
    },
    "code": []
   },
@@ -441,11 +461,16 @@ window.PORTFOLIO = {
     }
    ],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1921.1017/1921.1017_web.jpg",
-    "title": "Stele of Shemai",
-    "by": "Egypt, Aswan, Middle Kingdom",
-    "date": "about 1960 to 1916 BC",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/eg/web-large/DP234740.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/eg/original/DP234740.jpg",
+    "title": "Inlay depicting Thoth as the ibis with a Maat feather",
+    "by": "Egypt, said to be from Hermopolis, Late Period",
+    "date": "360–343 BCE",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/544093",
+    "ratio": 0.75,
+    "focus": "55% 45%",
+    "why": "Thoth, god of writing and record keeper of the gods, appears as an ibis with the feather of Maat, truth and order."
    },
    "code": []
   },
@@ -543,10 +568,15 @@ window.PORTFOLIO = {
    ],
    "art": {
     "src": "https://openaccess-cdn.clevelandart.org/1963.100/1963.100_web.jpg",
+    "large": "https://openaccess-cdn.clevelandart.org/1963.100/1963.100_print.jpg",
     "title": "Tomb Relief of the Chief Physician Amenhotep and Family",
     "by": "Egypt, Asyut, New Kingdom",
-    "date": "about 1279 to 1257 BC",
-    "credit": "The Cleveland Museum of Art, open access"
+    "date": "c. 1279–1257 BCE",
+    "credit": "The Cleveland Museum of Art, open access",
+    "page": "https://clevelandart.org/art/1963.100",
+    "ratio": 1.25,
+    "focus": "62% 40%",
+    "why": "Egyptian doctors were held in high esteem; this relief shows the chief physician Amenhotep leading his family in prayer."
    },
    "code": []
   },
@@ -636,11 +666,16 @@ window.PORTFOLIO = {
     }
    ],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1930.736/1930.736_web.jpg",
-    "title": "Relief of Agricultural Scenes",
-    "by": "Egypt, Saqqara, Old Kingdom",
-    "date": "about 2311 to 2281 BC",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/eg/web-large/DT11763.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/eg/original/DT11763.jpg",
+    "title": "Writing board of an apprentice scribe",
+    "by": "Egypt, First Intermediate Period",
+    "date": "ca. 2030 B.C.",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/545112",
+    "ratio": 0.79,
+    "focus": "50% 40%",
+    "why": "An apprentice scribe practised hieroglyphs on this whitewashed board; a fresh coat of whitewash readied it for the next lesson."
    },
    "code": []
   },
@@ -695,11 +730,16 @@ window.PORTFOLIO = {
     }
    ],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1976.4/1976.4_web.jpg",
-    "title": "Talatat: Portrait of Nefertiti",
-    "by": "Egypt, Karnak, New Kingdom",
-    "date": "about 1353 to 1347 BC",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/eg/web-large/26.7.1032_EGDP011735.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/eg/original/26.7.1032_EGDP011735.jpg",
+    "title": "Wedjat Eye Amulet",
+    "by": "Egypt, Third Intermediate Period",
+    "date": "ca. 1080–664 BCE",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/561047",
+    "ratio": 1.5,
+    "focus": "50% 50%",
+    "why": "The wedjat is the eye of Horus, injured and then healed, worn as an amulet for health and protection."
    },
    "code": []
   },
@@ -737,10 +777,15 @@ window.PORTFOLIO = {
    "media": [],
    "art": {
     "src": "https://openaccess-cdn.clevelandart.org/1950.250/1950.250_web.jpg",
+    "large": "https://openaccess-cdn.clevelandart.org/1950.250/1950.250_print.jpg",
     "title": "Portrait of a Man, Possibly Girolamo Rosati",
     "by": "Lorenzo Lotto",
-    "date": "1533 to 1534",
-    "credit": "The Cleveland Museum of Art, open access"
+    "date": "1533–34",
+    "credit": "The Cleveland Museum of Art, open access",
+    "page": "https://clevelandart.org/art/1950.250",
+    "ratio": 0.92,
+    "focus": "40% 30%",
+    "why": "Even the museum marks what it does not know here: the paper under his hand may be a letter or a design."
    },
    "code": []
   },
@@ -778,11 +823,16 @@ window.PORTFOLIO = {
    "oneLine": "Finds doctors the CRM has never seen, and never emails someone contacted in the last 14 days.",
    "media": [],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1942.536/1942.536_web.jpg",
-    "title": "The Adoration of the Magi",
-    "by": "Giovanni di Paolo",
-    "date": "1440 to 1445",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-17778-001.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/ep/original/DP-17778-001.jpg",
+    "title": "Portrait of a Man, Said to be Christopher Columbus (born about 1446, died 1506)",
+    "by": "Sebastiano del Piombo (Sebastiano Luciani)",
+    "date": "1519",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/437645",
+    "ratio": 0.83,
+    "focus": "50% 25%",
+    "why": "The inscription names the sitter as Columbus, the first to sail into the world of the Antipodes; the identification remains uncertain."
    },
    "code": []
   },
@@ -819,11 +869,16 @@ window.PORTFOLIO = {
    "oneLine": "Joins what a hospital buys with what it could use, and sizes the gap.",
    "media": [],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1957.150/1957.150_web.jpg",
-    "title": "Adoration of the Magi",
-    "by": "Titian",
-    "date": "1500s",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1369.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/ep/original/DT1369.jpg",
+    "title": "Francesco Sassetti (1421–1490) and His Son Teodoro",
+    "by": "Domenico Ghirlandaio (Domenico Bigordi)",
+    "date": "ca. 1488",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/436489",
+    "ratio": 0.76,
+    "focus": "50% 35%",
+    "why": "Francesco Sassetti managed the Medici bank's business across Europe; here he poses with his young son Teodoro."
    },
    "code": []
   },
@@ -880,11 +935,16 @@ window.PORTFOLIO = {
     }
    ],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1966.3/1966.3_web.jpg",
-    "title": "St. Catherine of Siena and the Beggar",
-    "by": "Giovanni di Paolo",
-    "date": "1460s",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-29215-001.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/ep/original/DP-29215-001.jpg",
+    "title": "The Journey of the Magi",
+    "by": "Sassetta (Stefano di Giovanni)",
+    "date": "ca. 1433–35",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/437611",
+    "ratio": 1.31,
+    "focus": "62% 55%",
+    "why": "The Magi and their retinue ride up a hillside road while the guiding star shows them where to stop."
    },
    "code": []
   },
@@ -939,11 +999,16 @@ window.PORTFOLIO = {
     }
    ],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1916.803/1916.803_web.jpg",
-    "title": "Portrait of a Young Man",
-    "by": "Dosso Dossi",
-    "date": "about 1530",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/es/web-large/DT2954.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/es/original/DT2954.jpg",
+    "title": "Studiolo from the Ducal Palace in Gubbio",
+    "by": "Francesco di Giorgio Martini",
+    "date": "ca. 1478–82",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/198556",
+    "ratio": 1.25,
+    "focus": "45% 45%",
+    "why": "Inlaid wood imitates half-open cupboards of books and instruments, a whole library fitted into one small room."
    },
    "code": []
   },
@@ -997,11 +1062,16 @@ window.PORTFOLIO = {
     }
    ],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1970.160/1970.160_web.jpg",
-    "title": "Virgin and Child with the Young Saint John the Baptist",
-    "by": "Sandro Botticelli",
-    "date": "about 1490",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/ep/web-large/DT210659.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/ep/original/DT210659.jpg",
+    "title": "Tobias and the Angel",
+    "by": "Davide Ghirlandaio (David Bigordi)",
+    "date": "ca. 1479",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/436488",
+    "ratio": 2.55,
+    "focus": "66% 60%",
+    "why": "The archangel Raphael travels with Tobias as his companion; the fish Tobias catches here later cures his father's blindness."
    },
    "code": []
   },
@@ -1045,11 +1115,16 @@ window.PORTFOLIO = {
     }
    ],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1944.79/1944.79_web.jpg",
-    "title": "Coronation of the Virgin",
-    "by": "Fra Angelico",
-    "date": "1420s",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/ep/web-large/DT226950.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/ep/original/DT226950.jpg",
+    "title": "The Chess Players",
+    "by": "Liberale da Verona",
+    "date": "ca. 1475",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/436884",
+    "ratio": 1.19,
+    "focus": "50% 50%",
+    "why": "Two players weigh their moves on an open chessboard while a crowd of onlookers watches every piece."
    },
    "code": []
   },
@@ -1109,11 +1184,16 @@ window.PORTFOLIO = {
     }
    ],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1940.539/1940.539_web.jpg",
-    "title": "Portrait of a Man",
-    "by": "Bartolomeo Veneto",
-    "date": "1510s",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/rl/web-large/DP267397.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/rl/original/DP267397.jpg",
+    "title": "The Annunciation",
+    "by": "Botticelli (Alessandro di Mariano Filipepi)",
+    "date": "ca. 1490",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/459016",
+    "ratio": 1.52,
+    "focus": "60% 55%",
+    "why": "The angel Gabriel delivers a single message to the one person it concerns, in a small panel about 31 cm wide."
    },
    "code": []
   },
@@ -1158,11 +1238,16 @@ window.PORTFOLIO = {
    "oneLine": "Fifty-minute sessions by role, and three rules about what never goes into an AI.",
    "media": [],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1950.89/1950.89_web.jpg",
-    "title": "Reading",
-    "by": "Berthe Morisot",
-    "date": "1873",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-20101-001.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/ep/original/DP-20101-001.jpg",
+    "title": "The Dance Class",
+    "by": "Edgar Degas",
+    "date": "1874",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/438817",
+    "ratio": 0.93,
+    "focus": "55% 50%",
+    "why": "Ballet master Jules Perrot, cane in hand, runs a class as dancers practise, wait their turn and watch each other."
    },
    "code": []
   },
@@ -1200,10 +1285,15 @@ window.PORTFOLIO = {
    "media": [],
    "art": {
     "src": "https://openaccess-cdn.clevelandart.org/1958.25/1958.25_web.jpg",
+    "large": "https://openaccess-cdn.clevelandart.org/1958.25/1958.25_print.jpg",
     "title": "Paul Lafond and Alphonse Cherfils Examining a Painting",
     "by": "Edgar Degas",
-    "date": "about 1878 to 1880",
-    "credit": "The Cleveland Museum of Art, open access"
+    "date": "c. 1878–80",
+    "credit": "The Cleveland Museum of Art, open access",
+    "page": "https://clevelandart.org/art/1958.25",
+    "ratio": 1.29,
+    "focus": "45% 40%",
+    "why": "These two friends championed Degas; through them his work reached exhibitions and, for the first time, a museum's collection."
    },
    "code": []
   },
@@ -1243,11 +1333,16 @@ window.PORTFOLIO = {
    "oneLine": "A survey checked against usage logs, an inventory of 43 tools, and next year's priorities.",
    "media": [],
    "art": {
-    "src": "https://openaccess-cdn.clevelandart.org/1947.196/1947.196_web.jpg",
-    "title": "Low Tide at Pourville, near Dieppe",
-    "by": "Claude Monet",
-    "date": "1882",
-    "credit": "The Cleveland Museum of Art, open access"
+    "src": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-21959-001.jpg",
+    "large": "https://images.metmuseum.org/CRDImages/ep/original/DP-21959-001.jpg",
+    "title": "The Boulevard Montmartre on a Winter Morning",
+    "by": "Camille Pissarro",
+    "date": "1897",
+    "credit": "The Metropolitan Museum of Art, New York, open access",
+    "page": "https://www.metmuseum.org/art/collection/search/437310",
+    "ratio": 1.24,
+    "focus": "50% 55%",
+    "why": "Pissarro painted the whole boulevard from a hotel window above it, taking in every carriage, tree and passer-by at once."
    },
    "code": []
   }
@@ -1432,7 +1527,44 @@ window.PORTFOLIO = {
    "type": "diagram"
   }
  ],
- "rooms": {}
+ "rooms": {
+  "1": {
+   "src": "https://images.metmuseum.org/CRDImages/eg/web-large/DT11633.jpg",
+   "large": "https://images.metmuseum.org/CRDImages/eg/original/DT11633.jpg",
+   "title": "Book of the Dead for the Chantress of Amun, Nauny",
+   "by": "Egypt, Thebes, Deir el-Bahri, Third Intermediate Period",
+   "date": "ca. 1050 BCE",
+   "credit": "The Metropolitan Museum of Art, New York, open access",
+   "page": "https://www.metmuseum.org/art/collection/search/548344",
+   "ratio": 1.35,
+   "focus": "55% 55%",
+   "why": "A Book of the Dead set out fixed steps for the afterlife; here Anubis checks the scale as Nauny's heart is weighed."
+  },
+  "2": {
+   "src": "https://openaccess-cdn.clevelandart.org/1968.19/1968.19_web.jpg",
+   "large": "https://openaccess-cdn.clevelandart.org/1968.19/1968.19_print.jpg",
+   "title": "Head of a Young Man",
+   "by": "Filippino Lippi",
+   "date": "second half 1400s",
+   "credit": "The Cleveland Museum of Art, open access",
+   "page": "https://clevelandart.org/art/1968.19",
+   "ratio": 0.78,
+   "focus": "35% 50%",
+   "why": "A drawn study by Filippino Lippi, trained in Botticelli's workshop, where assistants drafted figures and the master decided the final panel."
+  },
+  "3": {
+   "src": "https://openaccess-cdn.clevelandart.org/1960.81/1960.81_web.jpg",
+   "large": "https://openaccess-cdn.clevelandart.org/1960.81/1960.81_print.jpg",
+   "title": "Water Lilies (Agapanthus)",
+   "by": "Claude Monet",
+   "date": "c. 1915–26",
+   "credit": "The Cleveland Museum of Art, open access",
+   "page": "https://clevelandart.org/art/1960.81",
+   "ratio": 2.15,
+   "focus": "50% 50%",
+   "why": "Impressionism won acceptance by showing its work in independent exhibitions; decades later Monet painted his own pond on this vast scale."
+  }
+ }
 };
 /* Code and prompt excerpts are kept in a local, git-ignored file. */
 if (typeof document !== 'undefined') document.write('<script src="shared/code.js"><\/script>');

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagrams: review</title>
+<style>
+  body{margin:0;background:var(--page);color:var(--text);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+  /* Sample themes: they only set the diagram custom properties (plus the page around them). */
+  body.t-light{--page:#f3f4f6;--card:#fff;--text:#16181d;--sub:#4b515b}
+  body.t-paper{--page:#e9e2d3;--card:#fbf7ef;--text:#25221c;--sub:#544d42;
+    --dg-paper:#fbf7ef;--dg-ink:#25221c;--dg-muted:#4d473d;--dg-line:#d9cfbc;--dg-radius:3px;
+    --dg-font:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --dg-human:#b26a12;--dg-ai:#6b4ba6;--dg-code:#2d5a9c;--dg-tool:#1f726d;--dg-data:#72695b;--dg-check:#3e7a45;--dg-fail:#b13b2b}
+  body.t-dark{--page:#0f1114;--card:#171a1f;--text:#eef0f3;--sub:#b8bec8;
+    --dg-paper:#171a1f;--dg-ink:#eef0f3;--dg-muted:#bac0ca;--dg-line:#3a404a;--dg-radius:8px;
+    --dg-human:#e2a04b;--dg-ai:#a58cf2;--dg-code:#72a0f2;--dg-tool:#4fc0c4;--dg-data:#9aa4b2;--dg-check:#5dc386;--dg-fail:#f27467}
+  .top{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid color-mix(in srgb,var(--text) 15%,transparent)}
+  .top .in{max-width:1360px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+  h1{margin:0;font-size:18px;font-weight:650}
+  .themes{display:flex;gap:6px}
+  .themes button{font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--text) 30%,transparent);background:transparent;color:var(--text);cursor:pointer}
+  .themes button[aria-pressed=true]{background:var(--text);color:var(--page)}
+  .count{color:var(--sub);font-size:14px}
+  main{max-width:1360px;margin:0 auto;padding:16px 24px 80px}
+  h2{margin:40px 0 14px;font-size:20px;font-weight:650}
+  h2 small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+  .card{background:var(--card);border-radius:10px;padding:28px 30px 20px;margin:0 0 22px}
+  .meta{margin:0 0 14px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+  .meta a{color:inherit}
+  details.orig{margin-top:22px;border-top:1px solid color-mix(in srgb,var(--text) 14%,transparent);padding-top:10px;font-size:14px;color:var(--sub)}
+  details.orig summary{cursor:pointer}
+  details.orig img{display:block;max-width:100%;height:auto;margin-top:10px;border-radius:4px;background:#fff}
+  body.narrow main,body.narrow .top .in{padding-left:14px;padding-right:14px}body.narrow .card{padding:18px 14px 14px}
+  @media (max-width:600px){main,.top .in{padding-left:14px;padding-right:14px}.card{padding:18px 14px 14px}}
+</style>
+</head>
+<body class="t-light">
+<header class="top"><div class="in">
+  <h1>Diagrams, drawn from data</h1>
+  <div class="themes" role="group" aria-label="Sample theme">
+    <button type="button" data-t="light">Light</button>
+    <button type="button" data-t="paper">Paper</button>
+    <button type="button" data-t="dark">Dark</button>
+  </div>
+  <span class="count" id="count"></span>
+</div></header>
+<main id="main"></main>
+
+<script src="shared/data.js"></script>
+<script src="shared/diagrams.js"></script>
+<script src="shared/diagram.js"></script>
+<script src="shared/kit.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), all = window.DIAGRAMS || {}, main = document.getElementById("main");
+  var P = (window.PORTFOLIO && window.PORTFOLIO.projects) || [];
+  function setTheme(t) {
+    document.body.className = "t-" + t;
+    [].forEach.call(document.querySelectorAll(".themes button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t); });
+  }
+  [].forEach.call(document.querySelectorAll(".themes button"), function (b) {
+    b.addEventListener("click", function () { setTheme(b.getAttribute("data-t")); });
+  });
+  setTheme(q.get("theme") || "light");
+  /* ?w=390 narrows the page to that width, to check small screens where a browser window cannot be made that narrow. */
+  if (q.get("w")) { var W = parseInt(q.get("w"), 10); document.documentElement.style.cssText = "width:" + W + "px;overflow-x:hidden"; document.body.classList.add("narrow"); }
+
+  var list = Object.keys(all).map(function (k) { return all[k]; });
+  var only = q.get("only");
+  if (only) list = list.filter(function (d) { return d.id === only; });
+  var rank = { simple: 0, detail: 1, overview: 2 }, order = {};
+  P.forEach(function (p, i) { order[p.id] = i; });
+  var groups = {}, keys = [];
+  list.forEach(function (d) { var k = d.project || "overview"; if (!groups[k]) { groups[k] = []; keys.push(k); } groups[k].push(d); });
+  keys.sort(function (a, b) { return (a === "overview" ? -1 : order[a] != null ? order[a] : 99) - (b === "overview" ? -1 : order[b] != null ? order[b] : 99); });
+  document.getElementById("count").textContent = list.length + " diagrams";
+
+  keys.forEach(function (k) {
+    var p = P.filter(function (x) { return x.id === k; })[0];
+    var h = document.createElement("h2");
+    h.textContent = k === "overview" ? "Whole portfolio" : k;
+    if (p) { var s = document.createElement("small"); s.textContent = p.title; h.appendChild(s); }
+    if (!only) main.appendChild(h);
+    groups[k].sort(function (a, b) { return (rank[a.level] - rank[b.level]) || (a.sourceImage < b.sourceImage ? -1 : 1); }).forEach(function (d) {
+      var card = document.createElement("article");
+      card.className = "card"; card.id = d.id;
+      var meta = document.createElement("p");
+      meta.className = "meta";
+      meta.innerHTML = "";
+      var a = document.createElement("a");
+      a.href = "?only=" + encodeURIComponent(d.id); a.textContent = d.id;
+      meta.appendChild(a);
+      meta.appendChild(document.createTextNode(" · " + d.level + " · " + d.type));
+      card.appendChild(meta);
+      card.appendChild(KIT.diagramEl(d));
+      var det = document.createElement("details");
+      det.className = "orig";
+      det.innerHTML = "<summary>Original</summary>";
+      var img = document.createElement("img");
+      img.src = "assets/" + d.sourceImage; img.alt = "Original drawing: " + d.title; img.loading = "lazy";
+      det.appendChild(img);
+      card.appendChild(det);
+      main.appendChild(card);
+    });
+  });
+  if (location.hash && !only) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 300); }
+})();
+</script>
+</body>
+</html>
