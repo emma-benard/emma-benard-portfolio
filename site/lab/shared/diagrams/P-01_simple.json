@@ -1,0 +1,97 @@
+{
+ "id": "P-01_simple",
+ "project": "P-01",
+ "level": "simple",
+ "type": "before-after",
+ "title": "P-01 · Order-to-cash: what changed",
+ "subtitle": "Process redesigned with the sales admin and the teams around her, then automated in Google Sheets.",
+ "sourceImage": "d-03_P-01_simple.png",
+ "blocks": [
+  {
+   "kind": "compare",
+   "paired": true,
+   "before": {
+    "title": "BEFORE",
+    "items": [
+     {
+      "text": "8 manual steps, 5 roles, 6+ tools",
+      "role": "fail"
+     },
+     {
+      "text": "No single view of where an order stands",
+      "role": "fail"
+     },
+     {
+      "text": "Proof of delivery saved by hand",
+      "role": "fail"
+     },
+     {
+      "text": "Payments matched by hand",
+      "role": "fail"
+     },
+     {
+      "text": "Every email written by hand",
+      "role": "fail"
+     }
+    ]
+   },
+   "after": {
+    "title": "AFTER",
+    "items": [
+     {
+      "text": "4 human actions; a script does the rest every 2 hours",
+      "role": "check"
+     },
+     {
+      "text": "One sheet, one status per order",
+      "role": "check"
+     },
+     {
+      "text": "One audit folder per order, built automatically",
+      "role": "check"
+     },
+     {
+      "text": "Payments matched automatically, reminders drafted",
+      "role": "check"
+     },
+     {
+      "text": "Emails prepared as drafts; a person sends them",
+      "role": "check"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "tiles",
+   "title": "RESULT, first month live (from 12 Nov 2026)",
+   "tiles": [
+    {
+     "value": "Several dozen orders",
+     "label": "about ten countries",
+     "role": "output"
+    },
+    {
+     "value": "An audit folder",
+     "label": "for almost every order",
+     "role": "output"
+    },
+    {
+     "value": "Invoices filed",
+     "label": "with ready-to-send drafts",
+     "role": "output"
+    },
+    {
+     "value": "Over half of payments",
+     "label": "matched automatically",
+     "role": "output"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Google Apps Script · Drive OCR · Gmail drafts · no AI when it runs",
+   "role": "neutral"
+  }
+ ],
+ "notes": "The five before-to-after arrows are held by 'paired': true (row i of before points to row i of after). The tiles title also changes in the public version, so 'publicTitle' is added beside it. Public tile wording is from the public PDF's P-01_simple page. The footer note is in the SVG/PNG but not the drawio."
+}

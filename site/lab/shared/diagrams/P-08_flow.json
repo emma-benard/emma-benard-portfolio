@@ -1,0 +1,204 @@
+{
+ "id": "P-08_flow",
+ "project": "P-08",
+ "level": "detail",
+ "type": "before-after",
+ "title": "P-08 · Sick-pay allowance tracker: from monthly payroll exports to one yearly table",
+ "subtitle": "IJSS = daily sick-pay allowances paid by French social security; they appear as lines in each monthly payroll export.",
+ "sourceImage": "d-21_P-08_flow.png",
+ "notes": "Drawn as two framed panels: BEFORE (red frame, 4 numbered amber steps joined by arrows) as a steps block whose 'note' holds the panel's second line, and AFTER (green frame) as a graph. Extensions beyond the schema, all ignorable: steps block 'role':'fail' is the BEFORE frame colour; group 'parent' nests the repeated loop inside AFTER; node 'col'/'row' give each box's place on a coarse grid of the AFTER panel. As drawn, only the error box has an arrow to the Log tab; the skipped box has none.",
+ "blocks": [
+  {
+   "kind": "steps",
+   "title": "BEFORE",
+   "role": "fail",
+   "steps": [
+    {
+     "n": "1",
+     "label": "Open a monthly export",
+     "detail": "one Excel file per month from the payroll software",
+     "role": "human"
+    },
+    {
+     "n": "2",
+     "label": "Find the sick-pay lines",
+     "detail": "net IJSS, employee side, for each employee",
+     "role": "human"
+    },
+    {
+     "n": "3",
+     "label": "Copy into a new document",
+     "detail": "by hand, month after month",
+     "role": "human"
+    },
+    {
+     "n": "4",
+     "label": "Send it to Finance",
+     "detail": "to a colleague in the Finance team",
+     "role": "human"
+    }
+   ],
+   "note": "Administrative and Financial Manager, by hand"
+  },
+  {
+   "kind": "graph",
+   "groups": [
+    {
+     "id": "after",
+     "label": "AFTER",
+     "note": "the script, no AI · the data stays in the company's Google Drive",
+     "role": "check",
+     "col": 1,
+     "row": 1
+    },
+    {
+     "id": "loop",
+     "parent": "after",
+     "label": "REPEATED FOR EACH MONTHLY EXPORT IN THE YEAR'S FOLDER",
+     "note": "",
+     "role": "code",
+     "col": 2,
+     "row": 1
+    }
+   ],
+   "nodes": [
+    {
+     "id": "click",
+     "group": "after",
+     "col": 1,
+     "row": 1,
+     "label": "One click",
+     "detail": "menu \"Update IJSS\", any time of the year",
+     "role": "human"
+    },
+    {
+     "id": "settings",
+     "group": "after",
+     "col": 1,
+     "row": 2,
+     "label": "Settings tab",
+     "detail": "which years, and the Drive folder of exports for each",
+     "role": "data"
+    },
+    {
+     "id": "open",
+     "group": "loop",
+     "col": 2,
+     "row": 1,
+     "label": "1 · Open the export",
+     "detail": "the Excel file is turned into a temporary Google Sheet",
+     "role": "code"
+    },
+    {
+     "id": "check",
+     "group": "loop",
+     "col": 3,
+     "row": 1,
+     "label": "2 · Check it covers one month",
+     "detail": "the month is read from the file's title",
+     "role": "code"
+    },
+    {
+     "id": "add",
+     "group": "loop",
+     "col": 4,
+     "row": 1,
+     "label": "3 · Add up the sick-pay lines",
+     "detail": "for each employee; columns are found by name, not position",
+     "role": "code"
+    },
+    {
+     "id": "skipped",
+     "group": "loop",
+     "col": 3,
+     "row": 2,
+     "label": "Skipped, noted in the log",
+     "detail": "the file covers several months (it would be counted twice)",
+     "role": "fail"
+    },
+    {
+     "id": "error",
+     "group": "loop",
+     "col": 4,
+     "row": 2,
+     "label": "Error, noted in the log",
+     "detail": "the layout is not recognised",
+     "role": "fail"
+    },
+    {
+     "id": "year",
+     "group": "after",
+     "col": 5,
+     "row": 1,
+     "label": "Year table, rebuilt",
+     "detail": "one row per employee, one column per month, with totals",
+     "role": "output"
+    },
+    {
+     "id": "log",
+     "group": "after",
+     "col": 5,
+     "row": 2,
+     "label": "Log tab",
+     "detail": "one line per file: imported, skipped or error",
+     "role": "output"
+    }
+   ],
+   "edges": [
+    {
+     "from": "settings",
+     "to": "click",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "click",
+     "to": "open",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "open",
+     "to": "check",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "check",
+     "to": "add",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "check",
+     "to": "skipped",
+     "label": "",
+     "style": "fail"
+    },
+    {
+     "from": "add",
+     "to": "error",
+     "label": "",
+     "style": "fail"
+    },
+    {
+     "from": "add",
+     "to": "year",
+     "label": "all files done",
+     "style": "solid"
+    },
+    {
+     "from": "error",
+     "to": "log",
+     "label": "",
+     "style": "solid"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Google Apps Script · Drive API · Google Sheets · temporary copies deleted after each file",
+   "role": "neutral"
+  }
+ ]
+}

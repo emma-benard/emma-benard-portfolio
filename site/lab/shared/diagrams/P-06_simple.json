@@ -1,0 +1,97 @@
+{
+ "id": "P-06_simple",
+ "project": "P-06",
+ "level": "simple",
+ "type": "before-after",
+ "title": "P-06 · Sales visit prep: what changed",
+ "subtitle": "An AI agent drafts, the rep reviews, and code checks the compliance rules before any slide exists.",
+ "sourceImage": "d-06_P-06_simple.png",
+ "blocks": [
+  {
+   "kind": "compare",
+   "paired": true,
+   "before": {
+    "title": "BEFORE",
+    "items": [
+     {
+      "text": "1 to 2 hours of prep per visit",
+      "role": "fail"
+     },
+     {
+      "text": "Searching the CRM, calendar and PubMed by hand",
+      "role": "fail"
+     },
+     {
+      "text": "Slides edited by hand",
+      "role": "fail"
+     },
+     {
+      "text": "Claims and citations checked by eye",
+      "role": "fail"
+     },
+     {
+      "text": "Formatting errors on custom slides",
+      "role": "fail"
+     }
+    ]
+   },
+   "after": {
+    "title": "AFTER",
+    "items": [
+     {
+      "text": "About 15 minutes (sales lead)",
+      "role": "check"
+     },
+     {
+      "text": "The AI agent gathers it into one brief",
+      "role": "check"
+     },
+     {
+      "text": "The deck is built from an approved master",
+      "role": "check"
+     },
+     {
+      "text": "Code blocks the deck if a rule is broken",
+      "role": "check"
+     },
+     {
+      "text": "Only approved fields change; layout is locked",
+      "role": "check"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "steps",
+   "title": "HOW: 4 steps, a person in the middle",
+   "steps": [
+    {
+     "n": "1",
+     "label": "Rep enters the doctor",
+     "role": "human"
+    },
+    {
+     "n": "2",
+     "label": "AI drafts the content",
+     "role": "ai"
+    },
+    {
+     "n": "3",
+     "label": "Rep reviews every field",
+     "role": "human"
+    },
+    {
+     "n": "4",
+     "label": "Code checks, builds deck",
+     "role": "code"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Gemini Enterprise · Google Apps Script · PubMed check · no patient data",
+   "role": "neutral"
+  }
+ ],
+ "notes": "Footer line is in the SVG and PNG but not in the .drawio; taken from the SVG."
+}

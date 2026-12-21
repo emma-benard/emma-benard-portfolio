@@ -1,0 +1,126 @@
+{
+ "id": "Overview_simple",
+ "project": null,
+ "level": "overview",
+ "type": "columns",
+ "title": "19 projects in 5 months · Chief of Staff internship (July to December 2026)",
+ "subtitle": "Often the fix was a better process and plain code; AI where text had to be read or drafted; and help for people to adopt it.",
+ "sourceImage": "d-01_Overview_simple.png",
+ "blocks": [
+  {
+   "kind": "columns",
+   "columns": [
+    {
+     "label": "PROCESS AUTOMATION",
+     "note": "code, no AI when it runs",
+     "role": "code",
+     "items": [
+      {
+       "ref": "P-01",
+       "label": "Order-to-cash"
+      },
+      {
+       "ref": "P-02",
+       "label": "Month-end close"
+      },
+      {
+       "ref": "P-03",
+       "label": "Supplier review"
+      },
+      {
+       "ref": "P-07",
+       "label": "Employee onboarding"
+      },
+      {
+       "ref": "P-08",
+       "label": "Sick-pay tracker"
+      }
+     ]
+    },
+    {
+     "label": "AI + A PERSON CHECKING",
+     "note": "AI drafts, a person approves",
+     "role": "ai",
+     "items": [
+      {
+       "ref": "P-04",
+       "label": "Executive briefings"
+      },
+      {
+       "ref": "P-05",
+       "label": "Executive action tracker"
+      },
+      {
+       "ref": "P-06",
+       "label": "Visit prep + slides"
+      },
+      {
+       "ref": "T-01",
+       "label": "Slack catch-up"
+      },
+      {
+       "ref": "T-02",
+       "label": "Prospecting"
+      },
+      {
+       "ref": "T-03",
+       "label": "Volume gap"
+      },
+      {
+       "ref": "T-04",
+       "label": "30-mile targeting"
+      },
+      {
+       "ref": "T-08",
+       "label": "Closing assistant"
+      }
+     ]
+    },
+    {
+     "label": "TOOLS FOR TEAMS",
+     "note": "single-file web apps",
+     "role": "tool",
+     "items": [
+      {
+       "ref": "T-05",
+       "label": "Clinical evidence library"
+      },
+      {
+       "ref": "T-06",
+       "label": "Field sales companion"
+      },
+      {
+       "ref": "T-07",
+       "label": "Roadmap prioritization"
+      }
+     ]
+    },
+    {
+     "label": "HELPING PEOPLE ADOPT AI",
+     "note": "around the builds",
+     "role": "check",
+     "items": [
+      {
+       "ref": "S-01",
+       "label": "1-on-1 coaching"
+      },
+      {
+       "ref": "S-02",
+       "label": "All-hands showcase"
+      },
+      {
+       "ref": "S-03",
+       "label": "Company-wide AI audit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Google Apps Script · Gemini Enterprise · Slack AI · HTML / JS",
+   "role": "neutral"
+  }
+ ],
+ "notes": "Each box reads '<ref> <label>' in the drawing (e.g. 'P-01 Order-to-cash'); the id is split into ref. The footer note is in the SVG/PNG but not the drawio."
+}

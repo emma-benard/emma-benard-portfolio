@@ -1,0 +1,330 @@
+{
+ "id": "T-04_agent_flow",
+ "project": "T-04",
+ "level": "detail",
+ "type": "swimlane",
+ "title": "T-04 · 30-mile drop-in agent: fast radar first, verified brief second",
+ "subtitle": "Two turns, built for speed (designed to answer in under 15 s each): a light parallel search first, heavy look-ups only for the 1-3 targets the rep picks. Backups are fetched up front, so a target that fails the local check is swapped automatically. An optional third turn maps the doctor's peer network for a warm introduction.",
+ "sourceImage": "d-22_T-04_agent_flow.png",
+ "notes": "Extensions beyond the schema, all ignorable: lane 'detail' holds the lane's second line; 'phases' on the lanes block are the two headings above the lanes, split by a vertical dashed line between columns 4 and 5; node 'n' is the numbered badge; node 'tag' is the small label pinned on the box (REP DECIDES, VERBATIM ONLY); node 'style':'dashed' marks the dashed (optional) box; edge 'both':true means arrowheads at both ends (the grey dashed tool calls). 'Gives the visit' is a dark filled box with no legend entry: shown as shape 'start', role 'neutral', in the sales rep lane. The two note blocks after the lanes are the small captions printed just under the 'Really local and eligible?' diamond, explaining it.",
+ "blocks": [
+  {
+   "kind": "lanes",
+   "phases": [
+    {
+     "label": "TURN 1 · fast radar, light calls only",
+     "fromCol": 1,
+     "toCol": 4
+    },
+    {
+     "label": "TURN 2 · verified brief for the picked targets",
+     "fromCol": 5,
+     "toCol": 10
+    }
+   ],
+   "lanes": [
+    {
+     "id": "rep",
+     "label": "SALES REP",
+     "detail": "territory manager",
+     "role": "human"
+    },
+    {
+     "id": "ai",
+     "label": "AI AGENT",
+     "detail": "Gemini Enterprise",
+     "role": "ai"
+    },
+    {
+     "id": "tools",
+     "label": "DATA TOOLS",
+     "detail": "MCP · CRM · geocoding",
+     "role": "data"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "visit",
+     "lane": "rep",
+     "col": 1,
+     "label": "Gives the visit",
+     "detail": "hospital, address or city",
+     "role": "neutral",
+     "shape": "start"
+    },
+    {
+     "id": "geocode",
+     "lane": "ai",
+     "col": 2,
+     "n": "1",
+     "label": "Geocode the visit",
+     "detail": "main campus if several matches",
+     "role": "ai",
+     "shape": "box"
+    },
+    {
+     "id": "geotool",
+     "lane": "tools",
+     "col": 2,
+     "label": "Geocoding tool",
+     "role": "data",
+     "shape": "box"
+    },
+    {
+     "id": "searches",
+     "lane": "ai",
+     "col": 3,
+     "n": "2",
+     "label": "5 track searches in parallel",
+     "detail": "30-mile radius",
+     "role": "ai",
+     "shape": "box"
+    },
+    {
+     "id": "market",
+     "lane": "tools",
+     "col": 3,
+     "label": "Market data (MCP)",
+     "detail": "5 pre-built searches 5 backups each (8 for small centers)",
+     "role": "data",
+     "shape": "box"
+    },
+    {
+     "id": "tables",
+     "lane": "ai",
+     "col": 4,
+     "n": "3",
+     "label": "5 tables",
+     "detail": "top 3 per track + probe and setting",
+     "role": "ai",
+     "shape": "box"
+    },
+    {
+     "id": "picks",
+     "lane": "rep",
+     "col": 5,
+     "n": "4",
+     "label": "Picks 1-3 targets",
+     "role": "check",
+     "shape": "box",
+     "tag": "REP DECIDES"
+    },
+    {
+     "id": "drill",
+     "lane": "ai",
+     "col": 6,
+     "n": "5",
+     "label": "Drill-down in parallel",
+     "detail": "picked targets only",
+     "role": "ai",
+     "shape": "box"
+    },
+    {
+     "id": "details",
+     "lane": "tools",
+     "col": 6,
+     "label": "Details · schedule insurance mix (MCP)",
+     "detail": "+ status in the CRM",
+     "role": "data",
+     "shape": "box"
+    },
+    {
+     "id": "local",
+     "lane": "ai",
+     "col": 7,
+     "label": "Really local and eligible?",
+     "role": "check",
+     "shape": "decision"
+    },
+    {
+     "id": "alert",
+     "lane": "rep",
+     "col": 7,
+     "label": "No: alert to the rep",
+     "detail": "\"do not drop in\" next backup used",
+     "role": "fail",
+     "shape": "box"
+    },
+    {
+     "id": "card",
+     "lane": "ai",
+     "col": 8,
+     "n": "6",
+     "label": "Drop-in card",
+     "detail": "address · best day insurance mix · CRM",
+     "role": "ai",
+     "shape": "box"
+    },
+    {
+     "id": "talking",
+     "lane": "ai",
+     "col": 9,
+     "label": "1 approved talking point",
+     "detail": "customer vs prospect every fact sourced",
+     "role": "check",
+     "shape": "box",
+     "tag": "VERBATIM ONLY"
+    },
+    {
+     "id": "brief",
+     "lane": "rep",
+     "col": 10,
+     "n": "7",
+     "label": "Pre-visit brief",
+     "detail": "ready to drop in",
+     "role": "output",
+     "shape": "end"
+    },
+    {
+     "id": "turn3",
+     "lane": "ai",
+     "col": 10,
+     "label": "Optional turn 3",
+     "detail": "peer network for a warm intro",
+     "role": "ai",
+     "shape": "box",
+     "style": "dashed"
+    }
+   ],
+   "edges": [
+    {
+     "from": "visit",
+     "to": "geocode",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "geocode",
+     "to": "geotool",
+     "label": "",
+     "style": "dashed",
+     "both": true
+    },
+    {
+     "from": "geocode",
+     "to": "searches",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "searches",
+     "to": "market",
+     "label": "",
+     "style": "dashed",
+     "both": true
+    },
+    {
+     "from": "searches",
+     "to": "tables",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "tables",
+     "to": "picks",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "picks",
+     "to": "drill",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "drill",
+     "to": "details",
+     "label": "",
+     "style": "dashed",
+     "both": true
+    },
+    {
+     "from": "drill",
+     "to": "local",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "local",
+     "to": "alert",
+     "label": "no",
+     "style": "fail"
+    },
+    {
+     "from": "alert",
+     "to": "drill",
+     "label": "retry",
+     "style": "fail"
+    },
+    {
+     "from": "local",
+     "to": "card",
+     "label": "yes",
+     "style": "solid"
+    },
+    {
+     "from": "card",
+     "to": "talking",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "talking",
+     "to": "brief",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "brief",
+     "to": "turn3",
+     "label": "",
+     "style": "dashed"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "doctor: most procedures done in this area",
+   "role": "neutral"
+  },
+  {
+   "kind": "note",
+   "text": "site: matches the target profile agreed with sales",
+   "role": "neutral"
+  },
+  {
+   "kind": "legend",
+   "items": [
+    {
+     "role": "human",
+     "label": "Rep"
+    },
+    {
+     "role": "ai",
+     "label": "AI step"
+    },
+    {
+     "role": "data",
+     "label": "Data tool"
+    },
+    {
+     "role": "check",
+     "label": "Checkpoint / guardrail"
+    },
+    {
+     "role": "fail",
+     "label": "Exception"
+    },
+    {
+     "role": "output",
+     "label": "Output"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Gemini Enterprise agent · MCP market-data tools · Salesforce · geocoding · parallel tool calls",
+   "role": "neutral"
+  }
+ ]
+}

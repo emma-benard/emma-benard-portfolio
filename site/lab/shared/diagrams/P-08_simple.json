@@ -1,0 +1,88 @@
+{
+ "id": "P-08_simple",
+ "project": "P-08",
+ "level": "simple",
+ "type": "before-after",
+ "title": "P-08 · Sick-pay tracker: what changed",
+ "subtitle": "For the Administrative and Financial Manager. A script, no AI: the data is personal and the totals must be exact.",
+ "sourceImage": "d-08_P-08_simple.png",
+ "blocks": [
+  {
+   "kind": "compare",
+   "paired": true,
+   "before": {
+    "title": "BEFORE",
+    "items": [
+     {
+      "text": "About 20 minutes of opening exports each time",
+      "role": "fail"
+     },
+     {
+      "text": "Find the sick-pay lines for each employee",
+      "role": "fail"
+     },
+     {
+      "text": "Copy them into a new document",
+      "role": "fail"
+     },
+     {
+      "text": "No record of what was copied",
+      "role": "fail"
+     }
+    ]
+   },
+   "after": {
+    "title": "AFTER",
+    "items": [
+     {
+      "text": "One click, any time of the year",
+      "role": "check"
+     },
+     {
+      "text": "The script finds and adds them up",
+      "role": "check"
+     },
+     {
+      "text": "One yearly table, rebuilt each time",
+      "role": "check"
+     },
+     {
+      "text": "A log line for every file: read, skipped or error",
+      "role": "check"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "steps",
+   "title": "HOW: one click, then for each monthly file",
+   "steps": [
+    {
+     "n": "1",
+     "label": "Open the export",
+     "role": "code"
+    },
+    {
+     "n": "2",
+     "label": "Check it covers one month",
+     "role": "code"
+    },
+    {
+     "n": "3",
+     "label": "Add up per employee",
+     "role": "code"
+    },
+    {
+     "label": "Yearly table",
+     "role": "output"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Google Apps Script · Google Drive · Google Sheets · data stays in the company's Drive",
+   "role": "neutral"
+  }
+ ],
+ "notes": "The last step 'Yearly table' is the unnumbered output box. Footer line is in the SVG and PNG but not in the .drawio; taken from the SVG."
+}

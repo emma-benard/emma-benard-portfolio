@@ -1,0 +1,364 @@
+{
+ "id": "Overview_system",
+ "project": null,
+ "level": "overview",
+ "type": "architecture",
+ "title": "19 projects in 5 months · Chief of Staff internship (July - December 2026)",
+ "subtitle": "Plain code where the steps are known in advance, AI where the input is free text or the question changes, and adoption work around everything.",
+ "sourceImage": "d-11_Overview_system.png",
+ "blocks": [
+  {
+   "kind": "graph",
+   "groups": [
+    {
+     "id": "sources",
+     "label": "DATA SOURCES",
+     "note": "",
+     "role": "data",
+     "col": 1,
+     "row": 1
+    },
+    {
+     "id": "code",
+     "label": "CODE + SHEETS",
+     "note": "no AI when they run",
+     "role": "code",
+     "col": 2,
+     "row": 1
+    },
+    {
+     "id": "hybrid",
+     "label": "HYBRID: AI + CODE + HUMAN",
+     "note": "AI drafts · a person approves · code checks and builds",
+     "role": "ai",
+     "col": 3,
+     "row": 1
+    },
+    {
+     "id": "agents",
+     "label": "ON-DEMAND AI AGENTS",
+     "note": "Gemini Enterprise · Slack AI",
+     "role": "ai",
+     "col": 2,
+     "row": 2
+    },
+    {
+     "id": "tools",
+     "label": "INTERACTIVE TOOLS",
+     "note": "single-file HTML / JS · work offline",
+     "role": "tool",
+     "col": 3,
+     "row": 2
+    },
+    {
+     "id": "users",
+     "label": "USED BY",
+     "note": "",
+     "role": "output",
+     "col": 4,
+     "row": 1
+    },
+    {
+     "id": "adoption",
+     "label": "ADOPTION",
+     "note": "around the builds",
+     "role": "check",
+     "col": 2,
+     "row": 3
+    }
+   ],
+   "nodes": [
+    {
+     "id": "src_gmail",
+     "group": "sources",
+     "label": "Gmail · Calendar",
+     "detail": "",
+     "role": "data"
+    },
+    {
+     "id": "src_drive",
+     "group": "sources",
+     "label": "Drive · Docs · Sheets",
+     "detail": "",
+     "role": "data"
+    },
+    {
+     "id": "src_slack",
+     "group": "sources",
+     "label": "Slack",
+     "detail": "",
+     "role": "data"
+    },
+    {
+     "id": "src_crm",
+     "group": "sources",
+     "label": "CRM (Salesforce)",
+     "detail": "",
+     "role": "data"
+    },
+    {
+     "id": "src_market",
+     "group": "sources",
+     "label": "Market data",
+     "detail": "",
+     "role": "data"
+    },
+    {
+     "id": "src_erp",
+     "group": "sources",
+     "label": "ERP + payroll exports",
+     "detail": "",
+     "role": "data"
+    },
+    {
+     "id": "src_pubmed",
+     "group": "sources",
+     "label": "PubMed",
+     "detail": "",
+     "role": "data"
+    },
+    {
+     "id": "P-01",
+     "group": "code",
+     "label": "P-01 Order-to-cash cockpit",
+     "detail": "Apps Script · Drive OCR · Gmail",
+     "role": "code"
+    },
+    {
+     "id": "P-02",
+     "group": "code",
+     "label": "P-02 Month-end close tracker",
+     "detail": "Sheets formulas · zero code",
+     "role": "code"
+    },
+    {
+     "id": "P-03",
+     "group": "code",
+     "label": "P-03 Supplier review",
+     "detail": "Sheets data model · risk link",
+     "role": "code"
+    },
+    {
+     "id": "P-08",
+     "group": "code",
+     "label": "P-08 Sick-pay tracker",
+     "detail": "Apps Script · Excel exports · one click",
+     "role": "code"
+    },
+    {
+     "id": "P-07",
+     "group": "code",
+     "label": "P-07 Employee onboarding",
+     "detail": "Apps Script · Gmail drafts · Calendar",
+     "role": "code"
+    },
+    {
+     "id": "P-05",
+     "group": "hybrid",
+     "label": "P-05 Executive action tracker",
+     "detail": "Gemini in Sheets · Apps Script · Slack",
+     "role": "ai"
+    },
+    {
+     "id": "P-06",
+     "group": "hybrid",
+     "label": "P-06 Visit prep + slides",
+     "detail": "Gemini agent · Apps Script · PubMed",
+     "role": "ai"
+    },
+    {
+     "id": "hybrid_rule",
+     "group": "hybrid",
+     "label": "A person approves before anything is written, and again before anything leaves (Slack post, slides for a doctor).",
+     "detail": "",
+     "role": "neutral",
+     "shape": "text"
+    },
+    {
+     "id": "P-04",
+     "group": "agents",
+     "label": "P-04 Executive briefing agent",
+     "detail": "Drive · Gmail · Slack · Calendar",
+     "role": "ai"
+    },
+    {
+     "id": "T-01",
+     "group": "agents",
+     "label": "T-01 Slack project catch-up",
+     "detail": "Slack AI skill · sourced bullets",
+     "role": "ai"
+    },
+    {
+     "id": "T-02",
+     "group": "agents",
+     "label": "T-02 Prospecting agent",
+     "detail": "CRM × market data · 7 safeguards",
+     "role": "ai"
+    },
+    {
+     "id": "T-03",
+     "group": "agents",
+     "label": "T-03 Volume-gap agent",
+     "detail": "CRM usage vs procedure volume",
+     "role": "ai"
+    },
+    {
+     "id": "T-04",
+     "group": "agents",
+     "label": "T-04 30-mile targeting agent",
+     "detail": "2-turn agent · MCP tools · auto-swap",
+     "role": "ai"
+    },
+    {
+     "id": "T-08",
+     "group": "agents",
+     "label": "T-08 Closing assistant",
+     "detail": "daily top 5 · Gmail → Slack relay",
+     "role": "ai"
+    },
+    {
+     "id": "T-05",
+     "group": "tools",
+     "label": "T-05 Clinical evidence library",
+     "detail": "59 studies · PDF export · offline",
+     "role": "tool"
+    },
+    {
+     "id": "T-06",
+     "group": "tools",
+     "label": "T-06 Field sales companion",
+     "detail": "ROI calculator · objection cards",
+     "role": "tool"
+    },
+    {
+     "id": "T-07",
+     "group": "tools",
+     "label": "T-07 Roadmap prioritization",
+     "detail": "weighted scoring · CSV / PDF",
+     "role": "tool"
+    },
+    {
+     "id": "user_exec",
+     "group": "users",
+     "label": "Executive committee",
+     "detail": "",
+     "role": "output"
+    },
+    {
+     "id": "user_us",
+     "group": "users",
+     "label": "US sales",
+     "detail": "",
+     "role": "output"
+    },
+    {
+     "id": "user_intl",
+     "group": "users",
+     "label": "International sales",
+     "detail": "",
+     "role": "output"
+    },
+    {
+     "id": "user_admin",
+     "group": "users",
+     "label": "Sales admin + logistics",
+     "detail": "",
+     "role": "output"
+    },
+    {
+     "id": "user_finance",
+     "group": "users",
+     "label": "Finance",
+     "detail": "",
+     "role": "output"
+    },
+    {
+     "id": "user_purchasing",
+     "group": "users",
+     "label": "Purchasing",
+     "detail": "",
+     "role": "output"
+    },
+    {
+     "id": "user_medical",
+     "group": "users",
+     "label": "Medical + marketing",
+     "detail": "",
+     "role": "output"
+    },
+    {
+     "id": "user_product",
+     "group": "users",
+     "label": "Product + R&D",
+     "detail": "",
+     "role": "output"
+    },
+    {
+     "id": "S-01",
+     "group": "adoption",
+     "label": "S-01 EQUIP",
+     "detail": "1-on-1 coaching · 15 people · rules",
+     "role": "check"
+    },
+    {
+     "id": "S-02",
+     "group": "adoption",
+     "label": "S-02 SHOW",
+     "detail": "all-hands showcase · peer demos",
+     "role": "check"
+    },
+    {
+     "id": "S-03",
+     "group": "adoption",
+     "label": "S-03 STEER",
+     "detail": "audit: 60 people · 43 tools",
+     "role": "check"
+    }
+   ],
+   "edges": [
+    {
+     "from": "sources",
+     "to": "code",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "sources",
+     "to": "agents",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "hybrid",
+     "to": "users",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "tools",
+     "to": "users",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "S-01",
+     "to": "S-02",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "S-02",
+     "to": "S-03",
+     "label": "",
+     "style": "solid"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Google Apps Script · Gemini Enterprise · Slack AI · HTML / JS",
+   "role": "neutral"
+  }
+ ],
+ "notes": "Grid is approximate: DATA SOURCES and USED BY span rows 1-2; ADOPTION spans cols 2-3. Nodes are listed in reading order within each group (two-column grids inside CODE + SHEETS, ON-DEMAND AI AGENTS and INTERACTIVE TOOLS, read row by row). 'hybrid_rule' is two lines of plain purple text inside the HYBRID group, not a box (shape 'text' is an extra value). All six arrows are kept as drawn: four group-to-group, two between S-01/S-02/S-03. The footer note is in the SVG/PNG but not the drawio."
+}

@@ -1,0 +1,102 @@
+{
+ "id": "P-07_flow",
+ "project": "P-07",
+ "level": "simple",
+ "type": "before-after",
+ "title": "P-07 · Employee onboarding: what changed",
+ "subtitle": "Process redesigned with HR, the COO and Quality, then automated in Google Sheets.",
+ "sourceImage": "d-07_P-07_flow.png",
+ "blocks": [
+  {
+   "kind": "compare",
+   "paired": true,
+   "before": {
+    "title": "BEFORE",
+    "items": [
+     {
+      "text": "Same email to all 19 trainers",
+      "role": "fail"
+     },
+     {
+      "text": "\"Train them within 2 months\"",
+      "role": "fail"
+     },
+     {
+      "text": "HR chases each trainer",
+      "role": "fail"
+     },
+     {
+      "text": "Paper attendance sheets",
+      "role": "fail"
+     },
+     {
+      "text": "No plan for the new hire",
+      "role": "fail"
+     }
+    ]
+   },
+   "after": {
+    "title": "AFTER",
+    "items": [
+     {
+      "text": "Email only to the 8 to 9 trainers concerned",
+      "role": "check"
+     },
+     {
+      "text": "An exact date for each session",
+      "role": "check"
+     },
+     {
+      "text": "Every Monday, HR gets the list of what is late",
+      "role": "check"
+     },
+     {
+      "text": "Electronic signature, approved by Quality",
+      "role": "check"
+     },
+     {
+      "text": "A personal roadmap + monthly check-ins",
+      "role": "check"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "steps",
+   "title": "HOW: HR clicks one button at 4 moments. Every email is a draft that HR checks before sending.",
+   "steps": [
+    {
+     "n": "1",
+     "label": "Before arrival",
+     "role": "human"
+    },
+    {
+     "n": "2",
+     "label": "After the manager meeting",
+     "role": "human"
+    },
+    {
+     "n": "3",
+     "label": "Reminder, if needed",
+     "role": "human"
+    },
+    {
+     "n": "4",
+     "label": "Day one",
+     "role": "human"
+    },
+    {
+     "label": "Every Monday",
+     "detail": "automatic summary to HR",
+     "role": "code"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Google Apps Script · Google Sheets · Gmail · Google Calendar · no AI when it runs",
+   "role": "neutral"
+  }
+ ],
+ "notes": "Arrows join steps 1 to 4 only; the fifth box 'Every Monday' is unnumbered and stands apart with no arrow into it (a recurring automatic job, not a fifth moment). Footer line is in the SVG and PNG but not in the .drawio; taken from the SVG."
+}

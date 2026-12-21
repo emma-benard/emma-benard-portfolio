@@ -1,0 +1,109 @@
+{
+ "id": "P-03_before_after",
+ "project": "P-03",
+ "level": "simple",
+ "type": "before-after",
+ "title": "P-03 · Before / after: supplier review linked to the formal risk register",
+ "subtitle": "Purchasing copied the last tab by hand before each review, for 4 years (38 tabs). Now one living table, with a key that ties each action to its risk score.",
+ "sourceImage": "d-04_P-03_before_after.png",
+ "blocks": [
+  {
+   "kind": "graph",
+   "groups": [
+    {
+     "id": "before",
+     "label": "BEFORE",
+     "note": "",
+     "role": "fail",
+     "col": 1,
+     "row": 1
+    },
+    {
+     "id": "after",
+     "label": "AFTER",
+     "note": "",
+     "role": "check",
+     "col": 2,
+     "row": 1
+    }
+   ],
+   "nodes": [
+    {
+     "id": "tabs",
+     "group": "before",
+     "label": "38 monthly tabs",
+     "detail": "May 2022 → Sep 2026, each copied by hand",
+     "role": "fail"
+    },
+    {
+     "id": "columns",
+     "group": "before",
+     "label": "11 columns per tab",
+     "detail": "free-text status, no categories",
+     "role": "fail"
+    },
+    {
+     "id": "nolink",
+     "group": "before",
+     "label": "No link to the risk register",
+     "detail": "daily actions and formal risk scores lived apart",
+     "role": "fail"
+    },
+    {
+     "id": "noview",
+     "group": "before",
+     "label": "No single view of open supplier issues",
+     "detail": "",
+     "role": "fail"
+    },
+    {
+     "id": "master",
+     "group": "after",
+     "label": "Master table",
+     "detail": "22 supplier workstreams\n14 issue categories (dropdowns)\nstatus + priority as dropdowns",
+     "role": "output",
+     "shape": "store"
+    },
+    {
+     "id": "archive",
+     "group": "after",
+     "label": "Old tabs kept",
+     "detail": "as a read-only archive",
+     "role": "data",
+     "shape": "store"
+    },
+    {
+     "id": "register",
+     "group": "after",
+     "label": "Existing supplier risk register · 18 risks",
+     "detail": "raw risk = probability × gravity × difficulty to reduce\n(each scored 1 / 3 / 5 / 7 / 10)\n× weighting for protections in place (0.5 to 2)\n→ low / medium / high on a 1,000 scale",
+     "role": "data",
+     "shape": "store"
+    },
+    {
+     "id": "result",
+     "group": "after",
+     "label": "Result",
+     "detail": "purchasing actions now point straight to formal risk scores",
+     "role": "check"
+    }
+   ],
+   "edges": [
+    {
+     "from": "before",
+     "to": "after",
+     "label": "consolidate",
+     "style": "solid"
+    },
+    {
+     "from": "master",
+     "to": "register",
+     "label": "Risk_ID",
+     "detail": "9 workstreams linked",
+     "style": "solid"
+    }
+   ]
+  }
+ ],
+ "notes": "A compare block cannot hold the stores and the Risk_ID link, so this is a graph with BEFORE and AFTER as groups. AFTER is a 2x2 layout: left column master table over old tabs; right column risk register over result. Cylinders use shape 'store' (borrowed from lanes). '9 workstreams linked' is a caption printed under the Risk_ID arrow; kept as an extra 'detail' on that edge. Multi-line details keep the drawing's line breaks as \\n. 'Risk_ID' is set in a monospace font in the drawing."
+}

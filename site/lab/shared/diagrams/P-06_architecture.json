@@ -1,0 +1,285 @@
+{
+ "id": "P-06_architecture",
+ "project": "P-06",
+ "level": "detail",
+ "type": "architecture",
+ "title": "P-06 · Architecture: visit prep agent + slide generator",
+ "subtitle": "Two systems that cannot call each other (no paid AI API), joined by a JSON hand-off the rep reviews. The script sends only paper IDs outside the workspace.",
+ "sourceImage": "d-18_P-06_architecture.png",
+ "notes": "Extensions beyond the schema, all ignorable: group 'parent' nests the agent, doc and drive groups inside GOOGLE WORKSPACE; group 'style':'dashed' marks dashed frames; node 'col'/'row' give each box's place on a coarse grid of the whole drawing (separate from the group grid); node 'shape':'store' marks the two cylinders; node 'tag' is the small label pinned on the box (REP ONLY, CHECKPOINT); edge 'both':true means arrowheads at both ends. GOOGLE WORKSPACE frame is grey dashed: role 'data'.",
+ "blocks": [
+  {
+   "kind": "graph",
+   "groups": [
+    {
+     "id": "workspace",
+     "label": "GOOGLE WORKSPACE (company domain)",
+     "note": "no patient data · the AI only fills approved fields",
+     "role": "data",
+     "col": 1,
+     "row": 1,
+     "style": "dashed"
+    },
+    {
+     "id": "agent",
+     "parent": "workspace",
+     "label": "GEMINI ENTERPRISE AGENT",
+     "note": "",
+     "role": "ai",
+     "col": 1,
+     "row": 1
+    },
+    {
+     "id": "doc",
+     "parent": "workspace",
+     "label": "GOOGLE DOC + BOUND APPS SCRIPT",
+     "note": "menu: 1. Import · 2. Generate",
+     "role": "code",
+     "col": 2,
+     "row": 1
+    },
+    {
+     "id": "drive",
+     "parent": "workspace",
+     "label": "GOOGLE DRIVE",
+     "note": "",
+     "role": "data",
+     "col": 3,
+     "row": 1
+    },
+    {
+     "id": "public",
+     "label": "PUBLIC API",
+     "note": "outside the workspace",
+     "role": "data",
+     "col": 4,
+     "row": 1,
+     "style": "dashed"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "rep",
+     "group": "workspace",
+     "col": 1,
+     "row": 1,
+     "label": "Sales rep",
+     "detail": "doctor · hospital · date",
+     "role": "human"
+    },
+    {
+     "id": "prompt",
+     "group": "agent",
+     "col": 1,
+     "row": 2,
+     "label": "Agent prompt",
+     "detail": "connectors: CRM · Calendar · web / PubMed same-name check: the rep picks the right doctor writes ONLY the 23 approved fields no patient data, no product claims",
+     "role": "ai"
+    },
+    {
+     "id": "brief",
+     "group": "agent",
+     "col": 1,
+     "row": 4,
+     "label": "Prep brief",
+     "detail": "profile · history strategy",
+     "role": "ai",
+     "tag": "REP ONLY"
+    },
+    {
+     "id": "json",
+     "group": "agent",
+     "col": 2,
+     "row": 4,
+     "label": "JSON block",
+     "detail": "23 fields + 3 publication IDs",
+     "role": "ai"
+    },
+    {
+     "id": "import",
+     "group": "doc",
+     "col": 3,
+     "row": 2,
+     "label": "1 · Import",
+     "detail": "HTML modal; strips code fences and 'const DATA ='; JSON.parse",
+     "role": "code"
+    },
+    {
+     "id": "review",
+     "group": "doc",
+     "col": 4,
+     "row": 2,
+     "label": "Review table",
+     "detail": "26 rows, 2 columns the rep edits any value",
+     "role": "check",
+     "tag": "CHECKPOINT"
+    },
+    {
+     "id": "validate",
+     "group": "doc",
+     "col": 3,
+     "row": 3,
+     "label": "2 · Generate → validation",
+     "detail": "23 keys · length caps · no braces · no digits except years 23 restricted terms (accent-insensitive) · publication triplets",
+     "role": "check"
+    },
+    {
+     "id": "pubmed",
+     "group": "doc",
+     "col": 3,
+     "row": 4,
+     "label": "PubMed check",
+     "detail": "UrlFetchApp → NCBI author · ≤ 5 years · title 400 ms between calls",
+     "role": "code"
+    },
+    {
+     "id": "build",
+     "group": "doc",
+     "col": 4,
+     "row": 4,
+     "label": "Build deck (SlidesApp)",
+     "detail": "makeCopy(master) replaceAllText · clear notes export .pptx (OAuth token)",
+     "role": "code"
+    },
+    {
+     "id": "master",
+     "group": "drive",
+     "col": 5,
+     "row": 2,
+     "label": "Master slide deck",
+     "detail": "clinical + pricing slides fixed only {{placeholders}} change",
+     "role": "data",
+     "shape": "store"
+    },
+    {
+     "id": "output",
+     "group": "drive",
+     "col": 5,
+     "row": 4,
+     "label": "Output folder",
+     "detail": "Google Slides + .pptx",
+     "role": "output",
+     "shape": "store"
+    },
+    {
+     "id": "ncbi",
+     "group": "public",
+     "col": 6,
+     "row": 4,
+     "label": "NCBI PubMed E-utilities",
+     "detail": "paper lookup: DOI → PubMed ID then authors · year · title only paper IDs are sent",
+     "role": "data"
+    }
+   ],
+   "edges": [
+    {
+     "from": "rep",
+     "to": "prompt",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "prompt",
+     "to": "brief",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "prompt",
+     "to": "json",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "json",
+     "to": "import",
+     "label": "rep pastes",
+     "style": "solid"
+    },
+    {
+     "from": "import",
+     "to": "review",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "review",
+     "to": "validate",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "validate",
+     "to": "review",
+     "label": "blocked",
+     "style": "fail"
+    },
+    {
+     "from": "validate",
+     "to": "pubmed",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "validate",
+     "to": "build",
+     "label": "all pass",
+     "style": "solid"
+    },
+    {
+     "from": "pubmed",
+     "to": "ncbi",
+     "label": "HTTPS GET · UrlFetchApp",
+     "style": "solid",
+     "both": true
+    },
+    {
+     "from": "master",
+     "to": "build",
+     "label": "makeCopy",
+     "style": "solid"
+    },
+    {
+     "from": "build",
+     "to": "output",
+     "label": "",
+     "style": "solid"
+    }
+   ]
+  },
+  {
+   "kind": "legend",
+   "items": [
+    {
+     "role": "human",
+     "label": "Human"
+    },
+    {
+     "role": "ai",
+     "label": "AI"
+    },
+    {
+     "role": "code",
+     "label": "Code"
+    },
+    {
+     "role": "data",
+     "label": "Service / data store"
+    },
+    {
+     "role": "check",
+     "label": "Checkpoint / safeguard"
+    },
+    {
+     "role": "output",
+     "label": "Output"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Gemini Enterprise · Apps Script (V8) · SlidesApp · NCBI E-utilities",
+   "role": "neutral"
+  }
+ ]
+}

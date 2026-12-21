@@ -1,0 +1,230 @@
+{
+ "id": "P-07_detail",
+ "project": "P-07",
+ "level": "detail",
+ "type": "before-after",
+ "title": "P-07 · Employee onboarding: from a manual checklist to a redesigned process, four buttons and a Monday digest",
+ "subtitle": "Process redesigned first with HR, the COO and Quality; then automated inside Google Workspace. Nothing reaches a manager, trainer or new hire without HR's review.",
+ "sourceImage": "d-20_P-07_detail.png",
+ "notes": "Drawn as two framed panels: BEFORE (red frame, 6 numbered amber steps joined by arrows) as a steps block whose 'note' holds the panel's second line, and AFTER (green frame) as a graph. Extensions beyond the schema, all ignorable: steps block 'role':'fail' is the BEFORE frame colour; group 'parent' nests the button group inside AFTER; node 'col'/'row' give each box's place on a coarse grid of the AFTER panel. The green line of text at the bottom of the AFTER panel is the note block after the graph.",
+ "blocks": [
+  {
+   "kind": "steps",
+   "title": "BEFORE",
+   "role": "fail",
+   "steps": [
+    {
+     "n": "1",
+     "label": "Track in a spreadsheet",
+     "detail": "not linked to any calendar",
+     "role": "human"
+    },
+    {
+     "n": "2",
+     "label": "Email manager + trainers",
+     "detail": "all 19 trainers, same email, \"within 2 months\"",
+     "role": "human"
+    },
+    {
+     "n": "3",
+     "label": "Trainers book blind",
+     "detail": "no view of the new hire's week · first days overloaded",
+     "role": "human"
+    },
+    {
+     "n": "4",
+     "label": "Chase one by one",
+     "detail": "to find out which sessions took place",
+     "role": "human"
+    },
+    {
+     "n": "5",
+     "label": "Paper / PDF forms",
+     "detail": "attendance for mandatory trainings, for Quality",
+     "role": "human"
+    },
+    {
+     "n": "6",
+     "label": "Deadlines by hand",
+     "detail": "probation dates and late steps",
+     "role": "human"
+    }
+   ],
+   "note": "HR manager, by hand, for every new hire (6 steps)"
+  },
+  {
+   "kind": "graph",
+   "groups": [
+    {
+     "id": "after",
+     "label": "AFTER",
+     "note": "Apps Script, no AI when it runs · test mode on by default · warns before redoing a step",
+     "role": "check",
+     "col": 1,
+     "row": 1
+    },
+    {
+     "id": "buttons",
+     "parent": "after",
+     "label": "HR CLICKS ONE BUTTON AT EACH MILESTONE",
+     "note": "",
+     "role": "code",
+     "col": 2,
+     "row": 1
+    }
+   ],
+   "nodes": [
+    {
+     "id": "settings",
+     "group": "after",
+     "col": 1,
+     "row": 1,
+     "label": "Settings in the sheet",
+     "detail": "81 steps · rules by contract public holidays trainer ↔ step links email templates",
+     "role": "data"
+    },
+    {
+     "id": "b1a",
+     "group": "buttons",
+     "col": 2,
+     "row": 1,
+     "label": "1A · Before arrival",
+     "detail": "manager email · lunch + probation alert in calendar",
+     "role": "code"
+    },
+    {
+     "id": "b1b",
+     "group": "buttons",
+     "col": 3,
+     "row": 1,
+     "label": "1B · After manager meeting",
+     "detail": "one email to the trainers concerned, dated deadlines",
+     "role": "code"
+    },
+    {
+     "id": "b1c",
+     "group": "buttons",
+     "col": 4,
+     "row": 1,
+     "label": "1C · If needed",
+     "detail": "reminder listing only sessions still to do",
+     "role": "code"
+    },
+    {
+     "id": "b1d",
+     "group": "buttons",
+     "col": 5,
+     "row": 1,
+     "label": "1D · Day one",
+     "detail": "roadmap the new hire owns · month 1/2/3 check-ins",
+     "role": "code"
+    },
+    {
+     "id": "notrainer",
+     "group": "after",
+     "col": 2,
+     "row": 3,
+     "label": "No trainer linked to a chosen step?",
+     "detail": "full trainer list + the missing step is named",
+     "role": "fail"
+    },
+    {
+     "id": "monday",
+     "group": "after",
+     "col": 4,
+     "row": 3,
+     "label": "Every Monday, 8:30 (automatic)",
+     "detail": "arrivals, probation alerts, late or pending steps",
+     "role": "code"
+    },
+    {
+     "id": "drafts",
+     "group": "after",
+     "col": 6,
+     "row": 1,
+     "label": "Gmail drafts",
+     "detail": "HR reviews each one, then sends",
+     "role": "human"
+    },
+    {
+     "id": "invites",
+     "group": "after",
+     "col": 6,
+     "row": 2,
+     "label": "Calendar invitations",
+     "detail": "moved off weekends and holidays",
+     "role": "output"
+    },
+    {
+     "id": "digest",
+     "group": "after",
+     "col": 6,
+     "row": 3,
+     "label": "Monday digest to HR",
+     "detail": "the only email sent automatically",
+     "role": "output"
+    }
+   ],
+   "edges": [
+    {
+     "from": "settings",
+     "to": "buttons",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "b1a",
+     "to": "b1b",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "b1b",
+     "to": "b1c",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "b1c",
+     "to": "b1d",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "b1b",
+     "to": "notrainer",
+     "label": "",
+     "style": "fail"
+    },
+    {
+     "from": "buttons",
+     "to": "drafts",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "buttons",
+     "to": "invites",
+     "label": "",
+     "style": "solid"
+    },
+    {
+     "from": "monday",
+     "to": "digest",
+     "label": "",
+     "style": "solid"
+    }
+   ]
+  },
+  {
+   "kind": "note",
+   "text": "Redesign agreed first: shared Onboarding calendar where trainers book · new hire owns their schedule · e-signature for mandatory trainings, approved by Quality.",
+   "role": "check"
+  },
+  {
+   "kind": "note",
+   "text": "Google Apps Script · Google Sheets · Gmail drafts · Google Calendar · weekly trigger",
+   "role": "neutral"
+  }
+ ]
+}
