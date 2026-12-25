@@ -7,7 +7,7 @@
 <title>Emma Benard · Le Musée: 19 projects in three rooms</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Libre+Caslon+Display&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   /* Palette
      Gallery white and near-black ink for everything; one painted wall per room, behind the works only:
@@ -78,20 +78,33 @@
   .plan a.dark:hover .wk, .plan a.dark.here .wk { stroke: #fff; }
 
   /* Entrée */
-  .entree { padding: 112px 0 40px; }
-  .e-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px 72px; align-items: end; }
-  .name { font-size: clamp(52px, 6.8vw, 100px); line-height: .95; letter-spacing: -.015em; }
-  .role { margin-top: 20px; font-size: 18px; color: var(--ink2); }
-  .headline { margin-top: 30px; font: 400 clamp(28px, 2.8vw, 40px)/1.1 var(--serif); }
-  .sub { margin-top: 12px; font-size: 18px; max-width: 48ch; }
-  .intro p { font-size: 16.5px; line-height: 1.62; max-width: 60ch; }
-  .intro p + p { margin-top: 1em; }
-  .visit { margin-top: 48px; border-top: 1px solid var(--ink); padding-top: 18px; }
-  .visit-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; }
-  .visit-head h2 { font-size: 26px; }
-  .visit-head p { font-size: 16px; color: var(--ink2); }
-  .bigplan { margin-top: 26px; }
-  .bigplan svg { display: block; width: 100%; height: auto; max-height: 210px; }
+  .bar { border: 0; }
+  .bar .in { padding: 0; width: min(100% - 2 * var(--m), var(--max)); margin: auto; }
+  .home, .about-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font: 500 17px var(--sans); text-decoration: none; }
+  .floor-mark { width: 54px; height: 18px; border: 1.5px solid #7a2029; background: linear-gradient(90deg, transparent 32%, #7a2029 32% 35%, transparent 35% 65%, #7a2029 65% 68%, transparent 68%); }
+  .mini { margin-right: auto; }
+  .bar:has(.mini.hide) .views, .bar:has(.mini:not(.hide)) .about-link { display: none; }
+  .entree { padding: clamp(100px, 9vw, 144px) 0 40px; }
+  .e-top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 26px 7%; }
+  .name { font-size: clamp(54px, 7.8vw, 112px); line-height: .96; letter-spacing: -.025em; }
+  .role { margin-top: 20px; font-size: clamp(19px, 1.7vw, 24px); max-width: 38ch; line-height: 1.36; }
+  .headline { font: 600 clamp(21px, 2vw, 28px)/1.2 var(--sans); letter-spacing: -.025em; }
+  .intro p { font-size: 17px; line-height: 1.46; margin-top: 12px; }
+  .more, .visit-links button { border: none; background: none; font: inherit; cursor: pointer; color: #791d29; padding: 0; min-height: 44px; }
+  .visit { margin-top: clamp(30px, 4vw, 70px); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+  .visit-head { display: flex; gap: 12px 26px; align-items: center; flex-wrap: wrap; }
+  .visit-head h2 { font: 500 clamp(30px, 3vw, 43px)/1.1 var(--sans); letter-spacing: -.035em; }
+  .annotation { font: 500 clamp(21px, 1.8vw, 27px)/1.1 Caveat, cursive; color: #791d29; transform: rotate(-2deg); }
+  .visit-links { display: flex; gap: 30px; align-items: center; font-size: 16px; }
+  .visit-links a, .visit-links button { text-decoration: none; color: inherit; }
+  .bigplan { grid-column: 1/-1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+  .room-link { display: block; text-decoration: none; }
+  .room-link img { display: block; width: 100%; aspect-ratio: 1.32; object-fit: cover; }
+  .room-label { display: flex; gap: 9px; align-items: center; font-size: 14px; font-weight: 500; margin: 14px 0 6px; }
+  .room-label::before { content: ""; width: 11px; height: 11px; background: var(--swatch); }
+  .room-name { text-wrap: balance; font: 500 clamp(20px, 2vw, 29px)/1.16 var(--sans); letter-spacing: -.025em; }
+  .room-short { display: none; }
+  .room-link:hover .room-name, .visit-links :hover, .about-link:hover, .more:hover { text-decoration: underline; text-underline-offset: 4px; }
   .planlist { display: none; }
 
   /* The method corridor */
@@ -240,7 +253,7 @@
   .creds ol { list-style: none; margin: 0; padding: 0; }
   .creds li { font-size: 14.5px; line-height: 1.45; padding: 10px 0; border-top: 1px solid var(--rule); }
   .creds li i { color: var(--ink); }
-  .creds li .link { font-size: 13.5px; font-weight: 600; }
+  .creds li .link { white-space: normal; overflow-wrap: anywhere; font-size: 13.5px; font-weight: 600; }
   .contact { display: flex; gap: 14px; flex-wrap: wrap; }
   .contact .btn { font-size: 17px; min-height: 52px; padding: 0 26px; }
   .exit { margin-top: 120px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; border-top: 1px solid var(--ink); padding-top: 28px; }
@@ -358,8 +371,24 @@
     .menu.open { display: block; }
     .menu .views { display: flex; margin-top: 14px; }
     .menu .views button { flex: 1; min-height: 44px; }
-    .entree { padding-top: 104px; }
-    .bigplan { display: none; }
+
+    .bar .about-link { display: none; }
+    .entree { padding-top: 88px; }
+    .role { margin-top: 12px; font-size: 18px; }
+    .intro p { font-size: 16px; }
+    .visit { grid-template-columns: 1fr; gap: 18px; margin-top: 22px; }
+    .visit-head { display: grid; grid-template-columns: auto 1fr; gap: 14px; }
+    .annotation { font-size: 19px; max-width: 17ch; }
+    .bigplan { grid-template-columns: 1fr; gap: 15px; }
+    .room-link { display: grid; grid-template-columns: 32% 1fr; align-items: center; gap: 16px; }
+    .room-link img { aspect-ratio: 1.12; }
+    .room-label { margin: 0 0 5px; font-size: 13px; }
+    .room-label::before { border-radius: 50%; width: 9px; height: 9px; }
+    .room-long, .room-count { display: none; }
+    .room-short { display: inline; }
+    .visit-links { grid-row: 3; justify-content: space-between; }
+    .visit-links a { display: flex; min-height: 44px; align-items: center; }
+
     .planlist { display: block; list-style: none; margin: 20px 0 0; padding: 0; }
     .visit-head h2 { font-size: 24px; }
     .qs { grid-template-columns: 1fr; gap: 40px; }
@@ -405,13 +434,14 @@
 
 <header class="bar">
   <div class="in">
-    <a class="home" href="#" data-to="entree">Emma Benard</a>
+    <a class="home" href="#" data-to="entree"><span class="floor-mark" aria-hidden="true"></span>Le Musée</a>
     <nav class="mini hide" id="mini" aria-label="Floor plan"></nav>
+    <a class="about-link" href="#about" data-to="about">About</a>
     <div class="views" role="group" aria-label="View">
       <button type="button" data-view="wall" aria-pressed="true">Wall</button>
       <button type="button" data-view="list" aria-pressed="false">List</button>
     </div>
-    <button type="button" class="btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Rooms</button>
+    <button type="button" class="btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
 <div class="menu" id="menu"></div>
@@ -430,7 +460,7 @@
 <script src="shared/diagrams.js"></script>
 <script src="shared/diagram.js"></script>
 <script src="shared/kit.js"></script>
-<script src="shared/mocks.js"></script>
+
 <script>
 (function () {
   "use strict";
@@ -499,7 +529,7 @@
   STOPS.forEach(function (s) {
     if (s.n) { var pl = K.pillar(s.n); s.label = "Room " + pl.roman; s.sub = pl.short; s.count = K.inPillar(s.n).length; s.color = ROOM[s.n].c; s.dark = ROOM[s.n].dark; }
     else s.color = "#e6e5e0";
-    s.title = s.n ? "Room " + K.pillar(s.n).roman + ": " + K.pillar(s.n).title : s.key === "method" ? "The method: six questions, five months, who uses what" : s.key === "sortie" ? "Sortie: about Emma, glossary, credits, contact" : "Entrée";
+    s.title = s.n ? "Room " + K.pillar(s.n).roman + ": " + K.pillar(s.n).title : s.key === "method" ? "The method: six questions, five months, who uses what" : s.key === "sortie" ? "Sortie: about Emma, glossary and credits" : "Entrée";
   });
   var NS = "http://www.w3.org/2000/svg";
   function sv(tag, a, kids) { var n = document.createElementNS(NS, tag); for (var k in a) n.setAttribute(k, a[k]); (kids || []).forEach(function (c) { n.appendChild(c); }); return n; }
@@ -541,22 +571,62 @@
 
   /* ---------- Entrée ---------- */
   var ent = document.getElementById("entree");
+  var readMore = el("button.more", { type: "button", "aria-expanded": "false", "aria-controls": "full-intro" }, "Read more +");
+  var fullIntro = el("div", { id: "full-intro", hidden: "" }, [
+    el("p", null, D.intro[1]),
+    el("p", null, D.person.sub)
+  ]);
+  var opening = el("p", null, D.intro[0]);
+  var compact = matchMedia("(max-width: 699px)");
+  function displayIntro() {
+    var sentences = K.sentences(D.intro[0]);
+    opening.textContent = fullIntro.hidden ? sentences.slice(0, compact.matches ? 1 : 2).join(" ") : D.intro[0];
+    readMore.textContent = fullIntro.hidden ? "Read more +" : "Read less −";
+    readMore.setAttribute("aria-expanded", String(!fullIntro.hidden));
+  }
+  readMore.addEventListener("click", function () {
+    fullIntro.hidden = !fullIntro.hidden;
+    displayIntro();
+  });
+  compact.addEventListener("change", displayIntro);
+  displayIntro();
   ent.appendChild(el("div.e-top", null, [
     el("div", null, [
       el("h1.name", null, D.person.name),
-      el("p.role", null, D.person.role + ", at " + D.person.where),
-      el("p.headline", null, D.person.headline),
-      el("p.sub", null, D.person.sub)
+      el("p.role", null, D.person.role + ", at " + D.person.where)
     ]),
-    el("div.intro", null, D.intro.map(function (t) { return el("p", null, t); }))
+    el("div.intro", null, [el("h2.headline", null, D.person.headline), opening, fullIntro, readMore])
   ]));
-  ent.appendChild(el("div.visit", null, [
+  var covers = [
+    { title: "Johannes Vermeer, The Geographer", color: "#b47d1e", file: "Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg" },
+    { title: "Jean-François Millet, Des glaneuses", color: "#821737", file: "Jean-François_Millet_-_Des_glaneuses.jpg" },
+    { title: "Gustave Caillebotte, Canotiers ramant sur l’Yerres", color: "#466689", file: "G._Caillebotte_-_Canotiers_ramant_sur_l'Yerres.jpg" }
+  ];
+  var roomLinks = D.pillars.map(function (pillar, index) {
+    var cover = covers[index];
+    var targetId = "room-" + pillar.n;
+    return el("a.room-link", { href: "#" + targetId, "data-to": targetId }, [
+      el("img", { src: "room-" + pillar.n + ".webp", alt: cover.title }),
+      el("div", null, [
+        el("span.room-label", { style: "--swatch:" + cover.color }, [
+          "ROOM " + pillar.roman, el("span.room-count", null, "/　" + K.inPillar(pillar.n).length + " projects")
+        ]),
+        el("span.room-name", null, [
+          el("span.room-long", null, pillar.title), el("span.room-short", null, pillar.short), "\u00a0↗"
+        ])
+      ])
+    ]);
+  });
+  ent.appendChild(el("div.visit", {id: "visit"}, [
     el("div.visit-head", null, [
       el("h2", null, "Plan of the visit"),
-      el("p", null, "The method first, then " + D.projects.length + " works in three rooms, one per group. Every work opens. Select a room to go there.")
+      el("span.annotation", null, "Inspired by my year at the École du Louvre")
     ]),
-    el("div.bigplan", null, planSVG(true)),
-    planList()
+    el("div.visit-links", null, [
+      el("a", { href: "#method", "data-to": "method" }, "The method ↗"),
+      el("button", { type: "button", onclick: function () { setView("list"); } }, "All " + D.projects.length + " projects ↗")
+    ]),
+    el("nav.bigplan", { "aria-label": "Rooms" }, roomLinks)
   ]));
 
   /* ---------- The method ---------- */
@@ -847,17 +917,14 @@
   ]));
   var cr = el("div.creds");
   D.pillars.forEach(function (pl) {
-    var items = [], rw = roomWork(pl.n);
+    var cover = covers[pl.n - 1];
+    var items = [el("li", null, ["Plan of the visit: ", el("a.link", {href: "https://commons.wikimedia.org/wiki/File:" + cover.file}, cover.title)])];
+    var rw = roomWork(pl.n);
     if (rw) items.push(el("li", null, creditLine(rw).concat([" Room " + pl.roman + "."])));
     K.inPillar(pl.n).forEach(function (p) { var a = art(p); if (a) items.push(el("li", null, [el("button.link", { type: "button", title: p.short, onclick: function () { K.go(p.id); } }, p.id), " "].concat(creditLine(a)))); });
     cr.appendChild(el("div", null, [el("h3", null, "Room " + pl.roman), el("ol", null, items)]));
   });
   so.appendChild(el("div.s-sec", { id: "credits" }, [el("h2", null, "Picture credits"), cr]));
-  var ct = pr.contact || {};
-  so.appendChild(el("div.s-sec", { id: "contact" }, [
-    el("h2", null, "Contact"),
-    el("div.contact", null, [["Email", ct.email], ["LinkedIn", ct.linkedin], ["CV", ct.cv]].filter(function (c) { return c[1]; }).map(function (c) { return el("a.btn", { href: c[1] }, c[0]); }))
-  ]));
   so.appendChild(el("div.exit", null, [el("p.big", null, "Sortie"), el("a.link", { href: "#", "data-to": "entree" }, "Back to the entrance")]));
 
   /* ---------- Navigation: plan, menu, views ---------- */
@@ -865,6 +932,7 @@
   mini.appendChild(planSVG(false)); mini.appendChild(whereEl);
   var menu = document.getElementById("menu"), menuBtn = document.getElementById("menu-btn");
   menu.appendChild(planList());
+  menu.appendChild(el("a.about-link", { href: "#about", "data-to": "about" }, "About"));
   var views2 = document.querySelector(".views").cloneNode(true); menu.appendChild(views2);
   menuBtn.addEventListener("click", function () { var o = !menu.classList.contains("open"); menu.classList.toggle("open", o); menuBtn.setAttribute("aria-expanded", String(o)); });
   function closeMenu() { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
@@ -881,22 +949,27 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("[data-to]");
     if (!a) return;
-    e.preventDefault(); goTo(a.getAttribute("data-to"));
+    e.preventDefault();
+    if (a.matches(".room-link") && document.body.classList.contains("listview")) {
+      setView("wall", false, a.getAttribute("data-to"));
+      return;
+    }
+    goTo(a.getAttribute("data-to"));
   });
   document.addEventListener("keydown", function (e) {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("svg a[data-to]")) { e.preventDefault(); goTo(e.target.getAttribute("data-to")); }
     if (e.key === "Escape" && menu.classList.contains("open")) closeMenu();
   });
 
-  function setView(v, keep) {
+  function setView(v, keep, destination) {
     document.body.classList.toggle("listview", v === "list");
     [].forEach.call(document.querySelectorAll("[data-view]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === v)); });
     if (!keep) {
       var u = new URL(location.href); if (v === "list") u.searchParams.set("view", "list"); else u.searchParams.delete("view");
       history.replaceState(history.state, "", u.pathname + u.search + u.hash);
       closeMenu();
-      var t = document.getElementById(v === "list" ? "list" : "room-1");
-      if (scrollY > t.offsetTop) t.scrollIntoView({ block: "start" });
+      var t = document.getElementById(destination || (v === "list" ? "list" : "room-1"));
+      t.scrollIntoView({ block: "start" });
     }
     observe();
   }
@@ -1041,6 +1114,6 @@
   if (at) { var stop = at.closest("#main > *") || at; [].some.call(document.getElementById("main").children, function (c) { if (c === stop) return true; c.style.display = "none"; }); if (at !== stop) [].some.call(stop.children, function (c) { if (c === at) return true; c.style.display = "none"; }); }
 })();
 </script>
-<script src="shared/switcher.js"></script>
+
 </body>
 </html>
