@@ -3,16 +3,24 @@
   var D = window.PORTFOLIO;
   var byId = {};
   D.projects.forEach(function (p) { byId[p.id] = p; p.code = (window.PORTFOLIO_CODE || {})[p.id] || p.code || []; });
-  /* On the public site only the pictures listed here exist: the rest stay on Emma's machine until she may share them.
-     Locally (localhost) every picture is shown. Add a file name here when its picture is committed. */
+  // Only previously published files are available outside the local preview.
   var PUBLISHED = ["s-P-01_cockpit_fake_data.png", "s-P-01_custom_menu.png", "s-P-01_dashboard_view.png", "s-P-01_executions_log.png",
     "s-P-01_trigger_every_2_hours.png", "s-P-02_close_sheet.png", "s-P-05_gemini_extraction_fake_meeting.png",
     "s-P-05_kanban_view_fake_data.png", "s-P-05_slack_recap_menu.png", "s-T-07_board_fictitious_topics.png"];
-  if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
-    D.projects.forEach(function (p) {
-      p.media = (p.media || []).filter(function (m) { return PUBLISHED.indexOf(String(m.src).replace(/^.*\//, "")) >= 0; });
-    });
-  }
+  // Only the local file preview can load the separate media folder.
+  const preview = location.protocol === "file:" && location.pathname.endsWith("/Portfolio-Emma-V2/site/index.html");
+  D.projects.forEach(function (p) {
+    if (preview) {
+      (p.media || []).forEach(function (m) {
+        if (m.type === "shot" || m.type === "video") {
+          m.src = "../../Portfolio-Emma-Medias/" + m.src;
+          if (m.poster) m.poster = "../../Portfolio-Emma-Medias/" + m.poster;
+        }
+      });
+    } else {
+      p.media = (p.media || []).filter(m => PUBLISHED.includes(m.src.split("/").pop()));
+    }
+  });
   var LABELS = [
     ["problem", "Problem"], ["challenge", "The challenge"], ["approach", "How I handled it"], ["trigger", "Trigger"],
     ["how", "How it works"], ["safeguards", "Safeguards"], ["result", "Result"]
@@ -93,10 +101,27 @@
     if (m.caption) fig.appendChild(K.el("figcaption", null, m.caption));
     return fig;
   };
-  K.codeEl = function (c) {
-    return K.el("details.kit-code", null, [K.el("summary", null, c.label + " (" + c.file + ", " + c.text.split("\n").length + " lines)"), K.el("pre", null, K.el("code", null, c.text))]);
+  K.codeEl = function(c) {
+    const el = K.el;
+    const code = el("code");
+    // All excerpts are inert text, including HTML-like strings in prompts.
+    if (c.prompt) code.textContent = c.text;
+    else {
+      const pattern = /(?<comment>\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(?<str>"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|(?<word>\b(?:function|return|const|let|var|if|else|throw|new|for|of|true|false|null|try|catch|finally|continue|break|while)\b)/g;
+      let start=0;
+      for(const token of c.text.matchAll(pattern)){
+        const style=token.groups.comment?"comment":token.groups.str?"str":"word";
+        code.append(c.text.slice(start,token.index),el("span."+style,null,token[0]));
+        start=token.index+token[0].length;
+      }
+      code.append(c.text.slice(start));
+    }
+    return el("details.kit-code",null,[
+      el("summary",null,el("span",null,[el("small",null,c.prompt?"Prompt":"JavaScript"), c.label])),
+      el("p.sample-note",null,c.description),
+      el("pre",{tabindex:"0","aria-label":c.label},code)
+    ]);
   };
-
   var zoom, zImg, zCap, zStage, zList = [], zAt = 0, zFrom = null;
   function zBuild() {
     zoom = K.el("div", { id: "kit-zoom", role: "dialog", "aria-modal": "true", "aria-label": "Enlarged image" }, [

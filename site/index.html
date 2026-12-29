@@ -66,7 +66,7 @@
   .views button { border: 0; background: none; min-height: 36px; padding: 0 14px; cursor: pointer; font-size: 14px; font-weight: 500; }
   .views button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
   .menu-btn { display: none; }
-  .menu { display: none; }
+  .menu { display: none; } /* Mobile navigation */
 
   /* Floor plan (SVG) */
   .plan .sp { fill: transparent; transition: fill .2s; }
@@ -94,7 +94,7 @@
   .role { margin-top: 20px; font-size: clamp(19px, 1.7vw, 24px); max-width: 38ch; line-height: 1.36; }
   .headline { font: 600 clamp(21px, 2vw, 28px)/1.2 var(--sans); letter-spacing: -.025em; }
   .intro p { font-size: 17px; line-height: 1.46; margin-top: 12px; }
-  .more, .visit-links button { border: none; background: none; font: inherit; cursor: pointer; color: #791d29; padding: 0; min-height: 44px; }
+  button.more, .visit-links button { border: none; background: none; font: inherit; cursor: pointer; color: #791d29; padding: 0; min-height: 44px; }
   .visit { margin-top: clamp(30px, 4vw, 70px); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
   .visit-head { display: flex; gap: 12px 26px; align-items: center; flex-wrap: wrap; }
   .visit-head h2 { font: 500 clamp(30px, 3vw, 43px)/1.1 var(--sans); letter-spacing: -.035em; }
@@ -108,7 +108,7 @@
   .room-label::before { content: ""; width: 11px; height: 11px; background: var(--swatch); }
   .room-name { text-wrap: balance; font: 500 clamp(20px, 2vw, 29px)/1.16 var(--sans); letter-spacing: -.025em; }
   .room-short { display: none; }
-  .room-link:hover .room-name, .visit-links :hover, .about-link:hover, .more:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .room-link:hover .room-name, .visit-links :hover, .about-link:hover, button.more:hover { text-decoration: underline; text-underline-offset: 4px; }
   .planlist { display: none; }
 
   /* The method corridor */
@@ -260,7 +260,7 @@
   .creds li .link { white-space: normal; overflow-wrap: anywhere; font-size: 13.5px; font-weight: 600; }
   .contact { display: flex; gap: 14px; flex-wrap: wrap; }
   .contact .btn { font-size: 17px; min-height: 52px; padding: 0 26px; }
-  .exit { margin-top: 120px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; border-top: 1px solid var(--ink); padding-top: 28px; }
+  .exit { margin-top: 0; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; border-top: 1px solid var(--ink); padding-top: 28px; }
   .exit .big { font: 400 clamp(56px, 9vw, 132px)/.9 var(--serif); letter-spacing: -.02em; }
 
   /* The notice: one project */
@@ -304,11 +304,6 @@
   .dgfig .kit-media img { border: 1px solid var(--rule); }
   .dgfig .kit-media figcaption, .tech .kit-media figcaption { font-size: 14px; color: var(--ink2); margin-top: 8px; }
   .tech { border-bottom: 1px solid var(--rule); }
-  .tech summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; font-weight: 500; }
-  .tech summary::-webkit-details-marker { display: none; }
-  .tech summary::after { content: "Show"; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
-  .tech[open] summary::after { content: "Hide"; }
-  .tech > div { padding: 6px 0 28px; }
   blockquote { margin: 28px 0 0; font: 400 clamp(24px, 2.4vw, 30px)/1.3 var(--serif); max-width: 30ch; }
   blockquote footer { margin-top: 12px; font: 400 14.5px/1.4 var(--sans); color: var(--ink2); }
   .n-more { margin-top: 96px; border-top: 1px solid var(--ink); padding-top: 22px; }
@@ -328,8 +323,8 @@
   .kit-code:last-child { border-bottom: 1px solid var(--rule); }
   .kit-code summary { list-style: none; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 16px; font-weight: 500; }
   .kit-code summary::-webkit-details-marker { display: none; }
-  .kit-code summary::after { content: "Show"; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; flex: none; }
-  .kit-code[open] summary::after { content: "Hide"; }
+  .kit-code summary::after { content: "+"; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; flex: none; }
+  .kit-code[open] summary::after { content: "−"; }
   .kit-code pre { margin: 0 0 24px !important; }
   .n-foot { margin-top: 110px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center; border-top: 1px solid var(--ink); padding: 24px 0 140px; }
   .n-foot button.step { background: none; border: 0; padding: 8px 0; cursor: pointer; text-align: left; display: grid; gap: 4px; }
@@ -433,6 +428,7 @@
   html.thumb *, html.thumb *::before { transition: none !important; animation: none !important; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 </style>
+<link rel="stylesheet" href="v2.css">
 </head>
 <body>
 
@@ -440,7 +436,7 @@
   <div class="in">
     <a class="home" href="#" data-to="entree"><span class="floor-mark" aria-hidden="true"></span>Le Musée</a>
     <nav class="mini hide" id="mini" aria-label="Floor plan"></nav>
-    <a class="about-link" href="#about" data-to="about">About</a>
+    <nav class="primary" aria-label="Portfolio"></nav>
     <div class="views" role="group" aria-label="View">
       <button type="button" data-view="wall" aria-pressed="true">Wall</button>
       <button type="button" data-view="list" aria-pressed="false">List</button>
@@ -461,6 +457,7 @@
 <div class="notice" id="notice" role="dialog" aria-modal="true" aria-labelledby="n-title"></div>
 
 <script src="shared/data.js"></script>
+<script src="editorial.js"></script>
 <script src="shared/diagrams.js"></script>
 <script src="shared/diagram.js"></script>
 <script src="shared/kit.js"></script>
@@ -524,7 +521,6 @@
   /* ---------- Floor plan ---------- */
   var STOPS = [
     { key: "entree", label: "Entrée", w: 120, y: 44, h: 112 },
-    { key: "method", label: "The method", sub: "Six questions", w: 200, y: 64, h: 72 },
     { key: "room-1", n: 1, w: 260, y: 0, h: 200 },
     { key: "room-2", n: 2, w: 270, y: 0, h: 200 },
     { key: "room-3", n: 3, w: 200, y: 0, h: 200 },
@@ -540,7 +536,7 @@
   function wrapWords(t, max) { var ws = String(t).split(" "), lines = [""]; ws.forEach(function (w) { var l = lines[lines.length - 1]; if (l && (l + " " + w).length > max) lines.push(w); else lines[lines.length - 1] = l ? l + " " + w : w; }); return lines; }
   function planSVG(big) {
     var W = STOPS.reduce(function (a, s) { return a + s.w; }, 0), x = 0, door = 20;
-    var svg = sv("svg", { viewBox: "-2 -2 " + (W + 4) + " 204", class: "plan", role: "img", "aria-label": "Floor plan: Entrée, the method, three rooms and Sortie" });
+    var svg = sv("svg", { viewBox: "-2 -2 " + (W + 4) + " 204", class: "plan", role: "img", "aria-label": "Floor plan: Entrée, three rooms and Sortie" });
     STOPS.forEach(function (s, i) {
       var g = sv("a", { href: "#" + s.key, "data-to": s.key, class: s.dark ? "dark" : "", tabindex: big ? "0" : "-1", "aria-label": s.title });
       g.style.setProperty("--hov", s.color);
@@ -577,14 +573,13 @@
   var ent = document.getElementById("entree");
   var readMore = el("button.more", { type: "button", "aria-expanded": "false", "aria-controls": "full-intro" }, "Read more +");
   var fullIntro = el("div", { id: "full-intro", hidden: "" }, [
-    el("p", null, D.intro[1]),
+    el("p", null, D.person.role + " at " + D.person.where + "."), el("p", null, D.intro[1]),
     el("p", null, D.person.sub)
   ]);
   var opening = el("p", null, D.intro[0]);
   var compact = matchMedia("(max-width: 699px)");
   function displayIntro() {
-    var sentences = K.sentences(D.intro[0]);
-    opening.textContent = fullIntro.hidden ? sentences.slice(0, compact.matches ? 1 : 2).join(" ") : D.intro[0];
+    opening.textContent = fullIntro.hidden ? "I worked across teams to simplify day-to-day operations, build AI tools and help colleagues decide when to use them." : D.intro[0];
     readMore.textContent = fullIntro.hidden ? "Read more +" : "Read less −";
     readMore.setAttribute("aria-expanded", String(!fullIntro.hidden));
   }
@@ -597,10 +592,17 @@
   ent.appendChild(el("div.e-top", null, [
     el("div", null, [
       el("h1.name", null, D.person.name),
-      el("p.role", null, D.person.role + ", at " + D.person.where)
+      el("p.role", null, "Chief of Staff intern \u00b7 Medtech, Paris")
     ]),
     el("div.intro", null, [el("h2.headline", null, D.person.headline), opening, fullIntro, readMore])
   ]));
+  var picks = [
+    ["P-01","Order to payment","8 manual steps \u2192 4 human actions"],
+    ["T-07","Product roadmap","29 topics reviewed, 13 approved"],
+    ["S-03","Company AI audit","43 tools mapped, 12 needs ranked"]
+  ];
+  var titles = ["Workflow automation","AI agents & tools","AI adoption & strategy"];
+  D.pillars.forEach(function (pl, i) { pl.title = titles[i]; });
   var covers = [
     { title: "Johannes Vermeer, The Geographer", color: "#b47d1e", file: "Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg" },
     { title: "Jean-François Millet, Des glaneuses", color: "#821737", file: "Jean-François_Millet_-_Des_glaneuses.jpg" },
@@ -609,17 +611,22 @@
   var roomLinks = D.pillars.map(function (pillar, index) {
     var cover = covers[index];
     var targetId = "room-" + pillar.n;
-    return el("a.room-link", { href: "#" + targetId, "data-to": targetId }, [
+    var pick = picks[index];
+    var roomLink = el("a.room-link", { href: "#" + targetId, "data-to": targetId }, [
       el("img", { src: "room-" + pillar.n + ".webp", alt: cover.title }),
       el("div", null, [
         el("span.room-label", { style: "--swatch:" + cover.color }, [
           "ROOM " + pillar.roman, el("span.room-count", null, "/　" + K.inPillar(pillar.n).length + " projects")
         ]),
         el("span.room-name", null, [
-          el("span.room-long", null, pillar.title), el("span.room-short", null, pillar.short), "\u00a0↗"
+          titles[index], "\u00a0↗"
         ])
       ])
     ]);
+    var shortcut = el("a.pick", {href:"#/" + pick[0], onclick:function(e){ if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {e.preventDefault(); K.go(pick[0]);} }}, [
+      el("span", null, [el("b", null, pick[1]), el("small", null, pick[2])]), el("span", {"aria-hidden":"true"}, "\u2192")
+    ]);
+    return el("div.room-card", null, [roomLink, shortcut]);
   });
   ent.appendChild(el("div.visit", {id: "visit"}, [
     el("div.visit-head", null, [
@@ -634,10 +641,16 @@
   ]));
 
   /* ---------- The method ---------- */
-  var met = document.getElementById("method");
+  var met = document.getElementById("method"); met.hidden = true;
   met.appendChild(el("div.m-head", null, [
-    el("div", null, [el("p.kicker", null, "Before the rooms"), el("h2", null, "The questions I asked before building")]),
+    el("div", null, [el("p.kicker", null, "My method"), el("h2", null, "The questions I asked before building")]),
     el("p", null, D.decisionNote)
+  ]));
+  const overview=K.overviewDiagram("Overview_simple");
+  if(overview)met.append(el("details.reference.overview",null,[
+    el("summary",null,"Explore all 19 projects by approach"),
+    el("p.note",null,"Select a project to see what I built and why."),
+    K.diagramEl(overview,{title:false})
   ]));
   met.appendChild(el("ol.qs", null, D.decision.map(function (d) { return el("li.q", null, [el("h3", null, d.q), el("p", null, linked(d.a))]); })));
   met.appendChild(el("p.closing", null, D.decisionClosing));
@@ -660,11 +673,11 @@
   /* A framed panel shows a cropped preview; opening it gives the diagram the full width. */
   function expandable(panel, dg, key) {
     var pv = el("div.pv", null, el("div.dgbox", null, dg));
-    var b = el("button.btn.ptog", { type: "button", "aria-expanded": "false" }, ["Open the panel", el("span.ar", { "aria-hidden": "true" }, "↓")]);
+    var b = el("button.btn.ptog", { type: "button", "aria-expanded": "false" }, [(key === "tl" ? "View full timeline" : "View system diagram"), el("span.ar", { "aria-hidden": "true" }, "↓")]);
     function set(o) {
       panel.classList.toggle("open", o);
       b.setAttribute("aria-expanded", String(o));
-      b.firstChild.nodeValue = o ? "Close the panel" : "Open the panel";
+      b.firstChild.nodeValue = o ? "Collapse diagram" : (key === "tl" ? "View full timeline" : "View system diagram");
       b.lastChild.textContent = o ? "↑" : "↓";
       panels.classList.toggle("has-open", !!panels.querySelector(".panel.open"));
       if (!o && panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: "start" });
@@ -681,6 +694,7 @@
   var roomsEl = document.getElementById("rooms"), works = {};
   function frameEl(inner, tag) { return el(tag || "div.frame", null, el("span.mat", null, inner)); }
 
+  var jumpDiagram = null;
   function work(p) {
     var a = art(p), cover = K.cover(p), li = el("li.work", { "data-id": p.id });
     var pic = el("span.pic"), mode = { pinned: null, active: false };
@@ -707,34 +721,39 @@
     if (!artImg && toolImg) toolOnly();
     if (!artImg && !toolImg) typo();
 
-    var bArt, bTool;
+    var toggle;
     function paint() {
       if (pic.classList.contains("tool-only")) return;
       var tool = mode.pinned ? mode.pinned === "tool" : mode.active;
       li.classList.toggle("is-tool", !!(tool && toolImg));
-      if (bArt) { bArt.setAttribute("aria-pressed", String(!tool)); bTool.setAttribute("aria-pressed", String(!!tool)); }
+      if (toggle) toggle.textContent = tool ? "Back to artwork" : "View the tool ↗";
     }
     if (artImg && toolImg) {
-      bArt = el("button", { type: "button", "aria-pressed": "true", onclick: function () { mode.pinned = "art"; paint(); } }, "Painting");
-      bTool = el("button", { type: "button", "aria-pressed": "false", onclick: function () { mode.pinned = "tool"; paint(); } }, "The tool");
-      capEl.appendChild(bArt); capEl.appendChild(el("i", { "aria-hidden": "true" }, "/")); capEl.appendChild(bTool);
+      toggle = el("button", {type:"button",onclick:function(){
+        mode.pinned = li.classList.contains("is-tool") ? "art" : "tool";
+        paint();
+      }}, "View the tool ↗");
+      capEl.append(toggle);
       if (canHover) {
-        li.addEventListener("mouseenter", function () { mode.active = true; mode.pinned = null; paint(); });
-        li.addEventListener("mouseleave", function () { mode.active = li.contains(document.activeElement) && li.matches(":focus-within") && !bArt.matches(":focus") && !bTool.matches(":focus"); mode.pinned = null; paint(); });
+        pic.addEventListener("mouseenter", function(){mode.active=true;mode.pinned=null;paint();});
+        li.addEventListener("mouseleave", function(){mode.active=false;mode.pinned=null;paint();});
       }
-      li.addEventListener("focusin", function (e) { if (e.target === bArt || e.target === bTool) return; mode.active = true; paint(); });
-      li.addEventListener("focusout", function () { setTimeout(function () { if (!li.contains(document.activeElement)) { mode.active = false; mode.pinned = null; paint(); } }, 0); });
-    } else if (artImg) capEl.appendChild(el("span", null, "Painting"));
+    } else if (K.diagramsFor(p).length) {
+      capEl.append(el("button",{type:"button",onclick:function(){
+        jumpDiagram = p.id;
+        K.go(p.id);
+      }}, "View diagram ↓"));
+    }
 
     var open = function () { K.go(p.id); };
-    var fr = el("button.frame", { type: "button", "aria-label": "View the work: " + p.short + " (" + p.id + ")", onclick: open }, el("span.mat", null, pic));
+    var fr = el("button.frame", { type: "button", "aria-label": "View project: " + p.short + " (" + p.id + ")", onclick: open }, el("span.mat", null, pic));
     li.appendChild(el("div.wallpart", null, [fr, capEl]));
     li.appendChild(el("div.cartel", null, [
       el("p.c-meta", null, p.id + " · " + kindLabel(p)),
       el("h3.c-title", null, p.short),
       el("p.c-for", null, "Made for " + p.users.join(", ")),
       metric(p, "c-metric"),
-      el("button.btn", { type: "button", onclick: open, "aria-label": "View the work: " + p.short }, ["View the work", el("span.ar", { "aria-hidden": "true" }, "→")])
+      el("button.btn", { type: "button", onclick: open, "aria-label": "View project: " + p.short }, ["View project", el("span.ar", { "aria-hidden": "true" }, "→")])
     ]));
     li._mode = mode; li._paint = paint;
     works[p.id] = li;
@@ -746,7 +765,7 @@
     var sec = el("section.room", { id: "room-" + pl.n, "data-n": pl.n, "data-stop": "room-" + pl.n, "aria-labelledby": "rt-" + pl.n });
     var head = el("div", null, [
       el("div.r-head", null, [el("p.kicker", null, "Room " + WORDS[pl.n]), el("h2.r-title", { id: "rt-" + pl.n }, pl.title)]),
-      el("div.r-side", null, [el("p.r-tag", null, pl.tagline), el("p.r-count", null, list.length + " works")])
+      el("div.r-side", null, [el("p.r-tag", null, ["I worked with teams to remove repeated steps from tasks like processing orders and closing the books.", "These tools help colleagues research a prospect, prepare for a meeting or compare options.", "I coached colleagues, shared working examples and mapped how teams were using AI."][pl.n - 1]), el("p.r-count", null, list.length + " works")])
     ]);
     var wall = el("div.r-wall.wrap" + (rw ? "" : ".solo"), null, [head]);
     if (rw) {
@@ -754,7 +773,7 @@
       if (rw.ratio) pic.style.setProperty("--r", clampR(+rw.ratio || 1)); else img.addEventListener("load", function () { pic.style.setProperty("--r", clampR(img.naturalWidth / img.naturalHeight).toFixed(3)); });
       var fig = el("figure.r-work", null, [frameEl(pic), el("figcaption", null, [rw.why ? el("p.why", null, rw.why) : "", el("p.credit", null, creditLine(rw))])]);
       img.addEventListener("error", function () { fig.remove(); wall.classList.add("solo"); });
-      wall.appendChild(fig);
+      wall.appendChild(el("details.curator",null,[el("summary",null,"Room artwork"),fig]));
     }
     sec.appendChild(wall);
 
@@ -763,7 +782,7 @@
     var pos = el("span.pos", { "aria-live": "polite" });
     var ticks = el("div.ticks", { "aria-hidden": "true" });
     sec.appendChild(el("div.r-ctrl.wrap", null, [
-      el("p.hint", null, "Walk along the wall: Previous and Next, drag, or the arrow keys. Hover a painting to see the tool."),
+      el("p.hint", null, "Select a work to open the project."),
       el("div.nav", null, [ticks, prev, pos, next])
     ]));
     var ul = el("ul", null, list.map(work));
@@ -913,8 +932,8 @@
       return el("div", null, [el("h3", null, g[0]), el("ul", null, g[1].map(function (t) { return el("li", null, t); }))]);
     }))
   ]));
-  so.appendChild(el("div.s-sec", { id: "glossary" }, [
-    el("h2", null, "Glossary"),
+  so.appendChild(el("details.reference", { id: "glossary" }, [
+    el("summary",null,["Glossary",el("small",null,D.glossary.length+" terms")]),
     el("dl.gloss", null, D.glossary.map(function (g) {
       return el("div", null, [el("dt", null, g.term), el("dd", null, [g.def, el("span.used", null, ["Used in "].concat(linked(g.where)))])]);
     }))
@@ -928,15 +947,35 @@
     K.inPillar(pl.n).forEach(function (p) { var a = art(p); if (a) items.push(el("li", null, [el("button.link", { type: "button", title: p.short, onclick: function () { K.go(p.id); } }, p.id), " "].concat(creditLine(a)))); });
     cr.appendChild(el("div", null, [el("h3", null, "Room " + pl.roman), el("ol", null, items)]));
   });
-  so.appendChild(el("div.s-sec", { id: "credits" }, [el("h2", null, "Picture credits"), cr]));
+  so.appendChild(el("details.reference", { id: "credits" }, [el("summary", null, "Artwork credits"), cr]));
   so.appendChild(el("div.exit", null, [el("p.big", null, "Sortie"), el("a.link", { href: "#", "data-to": "entree" }, "Back to the entrance")]));
 
   /* ---------- Navigation: plan, menu, views ---------- */
   var mini = document.getElementById("mini"), whereEl = el("span.where");
   mini.appendChild(planSVG(false)); mini.appendChild(whereEl);
   var menu = document.getElementById("menu"), menuBtn = document.getElementById("menu-btn");
-  menu.appendChild(planList());
-  menu.appendChild(el("a.about-link", { href: "#about", "data-to": "about" }, "About"));
+  function navigation(){
+    return el("div.links",null,[
+      el("button",{type:"button",onclick:()=>setView("list")},"Projects"),
+      el("a",{href:"#method","data-to":"method"},"Method"),
+      el("a",{href:"#about","data-to":"about"},"About"),
+      el("button",{type:"button",disabled:""},"CV"),
+      el("button.contact-link",{type:"button",disabled:""},"Contact ↗")
+    ]);
+  }
+  document.querySelector(".primary").append(navigation());
+  menu.append(navigation(),planList());
+  met.prepend(el("button.back-plan",{type:"button","data-to":"entree"},"← Plan of the visit"));
+  function methodMode(active){
+    met.hidden = !active;
+    document.body.classList.toggle("method-open",active);
+    if(active) {
+      closeMenu();
+      window.scrollTo(0,0);
+      met.tabIndex=-1;
+      met.focus({preventScroll:true});
+    }
+  }
   var views2 = document.querySelector(".views").cloneNode(true); menu.appendChild(views2);
   menuBtn.addEventListener("click", function () { var o = !menu.classList.contains("open"); menu.classList.toggle("open", o); menuBtn.setAttribute("aria-expanded", String(o)); });
   function closeMenu() { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
@@ -946,8 +985,11 @@
     return document.getElementById(key);
   }
   function goTo(key) {
+    methodMode(key === "method");
+    if(key === "method") return;
     var t = target(key); if (!t) return;
     closeMenu();
+    if (key === "entree" && document.body.classList.contains("listview")) setView("wall", false, "entree");
     if (key === "entree") scrollTo({ top: 0, behavior: smooth }); else t.scrollIntoView({ behavior: smooth, block: "start" });
   }
   document.addEventListener("click", function (e) {
@@ -966,6 +1008,7 @@
   });
 
   function setView(v, keep, destination) {
+    if (!keep) methodMode(false);
     document.body.classList.toggle("listview", v === "list");
     [].forEach.call(document.querySelectorAll("[data-view]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === v)); });
     if (!keep) {
@@ -1006,17 +1049,107 @@
     if (s.length > 4) {
       s.slice(0, 3).forEach(function (t) { txt.appendChild(el("p", null, t)); });
       var more = el("div.more", { hidden: "", id: id }, s.slice(3).map(function (t) { return el("p", null, t); }));
-      var b = el("button.btn.more-btn", { type: "button", "aria-expanded": "false", "aria-controls": id }, "Read the full detail");
-      b.onclick = function () { var o = more.hidden; more.hidden = !o; b.setAttribute("aria-expanded", String(o)); b.textContent = o ? "Show less" : "Read the full detail"; };
+      var b = el("button.btn.more-btn", { type: "button", "aria-expanded": "false", "aria-controls": id }, label === "How it works" ? "Read implementation details +" : "Read more +");
+      b.onclick = function () { var o = more.hidden; more.hidden = !o; b.setAttribute("aria-expanded", String(o)); b.textContent = o ? "Show less" : label === "How it works" ? "Read implementation details +" : "Read more +"; };
       txt.appendChild(more); txt.appendChild(b);
     } else if (s.length > 2) s.forEach(function (t) { txt.appendChild(el("p", null, t)); });
     else txt.appendChild(el("p", null, text));
     return el("section.sec", null, [el("h3", null, label), txt]);
   }
+  var connections = {
+    "P-01": "An estate delivery in progress. The order tracker follows a delivery all the way to payment.",
+    "P-02": "The granary scribes record each delivery. The finance team needed a similar record of each closing check.",
+    "P-03": "Each estate has a name, just as each supplier needs a single entry in the risk register.",
+    "P-04": "Haremhab sits ready to report. The briefing brings the leadership team its figures before each meeting.",
+    "P-05": "Thoth kept the record. The tracker turns a spoken decision into a written commitment.",
+    "P-06": "The physician is at the centre of both this relief and the visit brief.",
+    "P-07": "A reusable practice board for a new scribe, a fresh training plan for each new hire.",
+    "P-08": "A symbol of recovery alongside a tool that helps finance check sick pay.",
+    "T-01": "The object in his hand is uncertain. A good catch-up leaves room for what the sources cannot confirm.",
+    "T-02": "Even the identity of this sitter is uncertain. A name alone is a poor way to match a prospect to a record.",
+    "T-03": "A banker with interests across Europe, paired with a tool that brings two commercial records together.",
+    "T-04": "A star guides the travellers. The agent helps a rep decide where to stop next.",
+    "T-05": "A room of books and instruments in wood, a library of clinical evidence in one file.",
+    "T-06": "Raphael accompanies Tobias on his journey. The sales companion travels with reps on their visits.",
+    "T-07": "Everyone can see the board. The scoring model makes the trade-offs behind each decision visible too.",
+    "T-08": "One message addressed to one person. Each rep gets a short list of their own priorities.",
+    "S-01": "Each dancer learns through practice. Coaching started with a task from each colleague's own work.",
+    "S-02": "Two people study a work together. The showcase gave colleagues a chance to see each other's tools.",
+    "S-03": "From above, separate journeys form a single picture. The audit brought scattered AI projects into one view."
+};
+  // Explain the first occurrence in each case study without interrupting the reader.
+  function addDefinitions(root) {
+    const glossary = new Map(D.glossary.map(g=>[g.term,g.def]));
+    const definitions = {
+      OCR:glossary.get("OCR"), JSON:glossary.get("Structured output (JSON)"),
+      webhook:glossary.get("Webhook"), MCP:glossary.get("MCP (Model Context Protocol)"),
+      ERP:"Enterprise resource planning software. Here it holds customer and order records.",
+      CRM:"Customer relationship management software. Sales teams use it to track accounts and conversations.",
+      API:"A way for software to request data or actions from another application.",
+      CSV:"A plain text file that stores a table of data and opens in a spreadsheet.",
+      ROI:"Return on investment compares the financial benefit of a project with its cost.",
+      P0:"The highest priority in this audit, reserved for issues that need immediate attention."
+    };
+    const seen = new Set();
+    root.querySelectorAll(".n-one,.txt p").forEach(line=>{
+      const text = line.textContent;
+      const parts = text.split(/\b(OCR|JSON|webhook|MCP|ERP|CRM|API|CSV|ROI|P0)\b/g);
+      if (parts.length===1) return;
+      line.replaceChildren();
+      parts.forEach((word,index)=>{
+        if(index%2===0 || seen.has(word)){line.append(word);return;}
+        seen.add(word);
+        const explanation = el("span.explain",{hidden:"",id:"term-"+word}," ("+definitions[word]+")");
+        const button = el("button.term",{type:"button","aria-controls":explanation.id,"aria-expanded":"false"},word);
+        button.onclick = ()=>{explanation.hidden=!explanation.hidden;button.setAttribute("aria-expanded",String(!explanation.hidden));};
+        line.append(button,explanation);
+      });
+    });
+  }
+  function attachEvidence(article,p) {
+    const header = article.querySelector(".n-head");
+    const nav = el("nav.evidence",{"aria-label":"Project materials"});
+    function jump(label,target){
+      if(!target) return;
+      nav.append(el("button",{type:"button",onclick:()=>{
+        if(target.matches("details"))target.open=true;
+        target.tabIndex=-1;
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:"start"});
+      }},label+" ↓"));
+    }
+    const gallery=article.querySelector(".gallery");
+    jump(gallery?.querySelector("video") ? "Watch demo" : "Screenshots",gallery);
+    jump("Diagram",article.querySelector(".dgfig"));
+    jump("Technical diagrams",article.querySelector(".technical"));
+    if(nav.childElementCount)header.append(nav);
+    const addSamples=()=>{
+      const samples=window.PORTFOLIO_CODE?.[p.id];
+      if(!samples?.length||article.querySelector(".samples"))return;
+      const count=samples.length;
+      const title=samples.every(x=>x.prompt)?"Agent instructions":samples.some(x=>x.prompt)?"Code & prompts":"Code excerpts";
+      const section=el("details.n-more.terms.samples",null,[
+        el("summary",null,[title,el("small",null,count+" "+(count===1?"excerpt":"excerpts"))]),
+        el("p.note",null,"Local preview · Selected excerpts in their original language. Identifying details have been removed."),
+        el("div.codes",null,samples.map(K.codeEl))
+      ]);
+      article.insertBefore(section,article.querySelector(".terms, .n-foot"));
+      jump(title,section);
+      if(!nav.parentNode)header.append(nav);
+    };
+    addSamples();
+    if(sampleLoader&&!window.PORTFOLIO_CODE)sampleLoader.addEventListener("load",addSamples,{once:true});
+  }
+  // The source archive and its derived samples stay outside the deployment tree.
+  let sampleLoader;
+  if(location.protocol==="file:" && location.pathname.endsWith("/Portfolio-Emma-V2/site/index.html")){
+    sampleLoader=el("script",{src:"../../Portfolio-Emma-Medias/excerpts.js"});
+    document.head.append(sampleLoader);
+  }
   function render(p) {
     var pl = K.pillar(p.pillar), nb = K.neighbours(p.id), a = art(p);
     notice.innerHTML = "";
-    var close = el("button.btn.close", { type: "button", onclick: function () { K.back(); } }, [el("span.ar", { "aria-hidden": "true" }, "←"), "Close", el("span.long", null, " and return to room " + WORDS[p.pillar])]);
+    var close = el("button.btn.close", { type: "button", onclick: function () { K.back(); } }, [el("span.ar", { "aria-hidden": "true" }, "←"), "Close"]);
     var bprev = el("button.btn", { type: "button", "aria-label": "Previous project: " + nb.prev.short, onclick: function () { K.go(nb.prev.id, true); } }, [el("span.ar", { "aria-hidden": "true" }, "←"), "Previous"]);
     var bnext = el("button.btn", { type: "button", "aria-label": "Next project: " + nb.next.short, onclick: function () { K.go(nb.next.id, true); } }, ["Next", el("span.ar", { "aria-hidden": "true" }, "→")]);
     notice.appendChild(el("div.n-bar", null, el("div.in", null, [close, el("div.n-step", null, [bprev, el("span.n-pos", null, nb.index + " of " + nb.total), bnext])])));
@@ -1032,48 +1165,91 @@
       var img = painting(a), pic = el("span.pic", null, img);
       if (a.ratio) pic.style.setProperty("--r", clampR(+a.ratio || .8));
       img.addEventListener("load", function () { if (!a.ratio) pic.style.setProperty("--r", clampR(img.naturalWidth / img.naturalHeight).toFixed(3)); });
-      var fig = el("figure.n-art", null, [frameEl(pic), el("figcaption", null, [el("span", null, "The related painting: "), el("span", null, creditLine(a)), a.why ? el("span.why", null, a.why) : ""])]);
+      var fig = el("figure.n-art", null, [frameEl(pic), el("figcaption")]);
       img.addEventListener("error", function () { fig.remove(); });
-      head.appendChild(fig);
+      fig.querySelector("figcaption").replaceChildren(el("p.connection",null,connections[p.id]),el("details.caption",null,[el("summary",null,"About the artwork"),el("p",null,creditLine(a))]));
+      img.alt = a.title; img.loading = "eager";
     }
-    body.appendChild(head);
+    headL.appendChild(el("div.outcome",null,[
+      el("strong",null,p.stat),el("span",null,p.statLabel)
+    ]));
+    var narrative = el("div.narrative",null,[head]);
 
     var facts = el("aside.facts", { "aria-label": "Key facts" }, [el("h2", null, "Key facts"), el("dl", null, [
-      ["Made for", p.users.join(", ")], ["In use since", since(p)], ["Built with", (p.stack || []).join(", ")], ["AI when it runs", K.runsOnAI(p)],
+      ["Made for", p.users.join(", ")], ["Status", p.phase], [p.phase === "Live" ? "In use since" : "Date", /\d/.test(p.dateLabel) ? since(p) : ""], ["Built with", (p.stack || []).join(", ")], ["AI when it runs", K.runsOnAI(p)],
       ["Before", p.before], ["After", p.after]
-    ].filter(function (f) { return f[1]; }).map(function (f) { return el("div", null, [el("dt", null, f[0]), el("dd", null, f[1])]); }).concat(p.stat ? [el("div.res", null, [el("dt", null, "Result"), el("dd", null, [cap(p.statLabel) + ": ", el("b", null, p.stat)])])] : []))]);
+    ].filter(function (f) { return f[1]; }).map(function (f) { return el("div", null, [el("dt", null, f[0]), el("dd", null, f[1])]); }))]);
 
-    var story = el("div.story");
+    var story = el("div.story"), rest = el("div.continuation");
     var dgs = K.diagramsFor(p), simple = dgs.filter(function (d) { return d.level === "simple"; }), detail = dgs.filter(function (d) { return d.level === "detail"; });
     var secs = K.sections(p), uid = 0;
     secs.forEach(function (s) {
-      story.appendChild(storySec(s.label, s.text, "more-" + p.id + "-" + (uid++)));
-      if (s.key === "approach" || (s.key === "challenge" && !p.approach)) simple.forEach(function (d) { story.appendChild(el("figure.dgfig", null, [el("p.lbl", null, "Diagram"), K.diagramEl(d)])); });
-      if (s.key === "how") detail.forEach(function (d) { story.appendChild(el("details.tech", null, [el("summary", null, "Technical detail: " + (d.title || "")), el("div", null, K.diagramEl(d))])); });
-      if (s.key === "result" && p.quote && p.quote.text) story.lastChild.querySelector(".txt").appendChild(el("blockquote", null, ["“" + p.quote.text + "”", p.quote.by ? el("footer", null, p.quote.by) : ""]));
+      const column = ["problem","challenge","approach"].includes(s.key) ? story : rest;
+      const label = p.sectionLabels?.[s.key] || (s.key === "approach" ? "My contribution" : s.label);
+      column.appendChild(storySec(label, s.text, "more-" + p.id + "-" + (uid++)));
+       if (s.key === "result" && p.quote && p.quote.text) column.lastChild.querySelector(".txt").appendChild(el("blockquote", null, ["“" + p.quote.text + "”", p.quote.by ? el("footer", null, p.quote.by) : ""]));
     });
-    body.appendChild(el("div.n-grid", null, [story, facts]));
+    narrative.appendChild(story);
+    var side = el("div.side",null,[facts]);
+    if (fig) side.prepend(fig);
+    body.appendChild(el("div.n-grid", null, [narrative, side]));
 
     var shots = K.shots(p);
-    if (shots.length) body.appendChild(el("section.n-more", null, [
-      el("h2", null, "What it looks like"),
-      el("p.note", null, (shots.length === 1 ? "A screenshot" : shots.some(function (m) { return m.type === "video"; }) ? "Screenshots and a demo video" : "Screenshots") + " of the tool, with fictitious data. Click an image to enlarge it."),
-      el("div.gal", null, shots.map(K.mediaEl))
-    ]));
-    if (p.concepts && p.concepts.length) body.appendChild(el("section.n-more", null, [
-      el("h2", null, "Key concepts"),
-      el("ul.concepts", null, p.concepts.map(function (c) { var g = K.define(c); return el("li", null, [el("b", null, cap(c)), g ? el("span", null, g.def) : ""]); }))
-    ]));
-    if (p.code && p.code.length) body.appendChild(el("section.n-more", null, [
-      el("h2", null, "Code and prompts"),
-      el("p.note", null, "Sanitised excerpts. Open one to read it."),
-      el("div.codes", null, p.code.map(K.codeEl))
+    const visuals = el("div.visuals");
+    if (shots.length) {
+      const demo = shots.find(m=>m.type==="video");
+      const photos = shots.filter(m=>m.type==="shot");
+      const extras = demo ? photos : photos.slice(1);
+      const gallery = el("section.n-more.gallery",null,[
+        el("h2",null,demo ? "Watch the demo" : "What it looks like"),
+        el("p.note",null,demo ? "See how the tool flags errors before generating the slides. Demo data." : "Demo data · Select an image to enlarge it."),
+        el("div.gal",null,K.mediaEl(demo || photos[0]))
+      ]);
+      if (extras.length) gallery.append(el("details.extra",null,[
+        el("summary",null,"View "+extras.length+(demo ? " " : " more ")+(extras.length===1 ? "screenshot" : "screenshots")),
+        el("div.gal",null,extras.map(K.mediaEl))
+      ]));
+      visuals.append(gallery);
+    }
+    simple.forEach(d=>visuals.append(el("figure.dgfig",null,K.diagramEl(d))));
+    body.append(visuals,rest);
+    if (detail.length) {
+      const diagrams = el("section.n-more.technical",null,el("h2",null,"Technical diagrams"));
+      const names = {architecture:"System architecture",swimlane:"Workflow",gate:"Validation checks","before-after":"Before and after",steps:"Process steps"};
+      detail.forEach(d=>{
+        const diagram = K.diagramEl(d);
+        const label = names[d.type] || "Technical diagram";
+        const box = el("div.tech");
+        const view = el("div.preview-dg",{inert:"","aria-hidden":"true"},diagram);
+        const control = el("button.diagram-toggle",{type:"button","aria-expanded":"false"},[
+          el("span",null,label),el("span.action",null,"View diagram ↓")
+        ]);
+        function expand(){
+          const open = box.classList.toggle("expanded");
+          control.setAttribute("aria-expanded",String(open));
+          control.lastChild.textContent = open ? "Collapse diagram ↑" : "View diagram ↓";
+          view.inert = !open;
+          view.setAttribute("aria-hidden",String(!open));
+          if(open) box.scrollIntoView({block:"start"});
+        }
+        control.onclick=expand;
+        box.onclick=e=>{if(!box.classList.contains("expanded") && !control.contains(e.target))expand();};
+        box.append(control,view);
+        diagrams.append(box);
+      });
+      body.append(diagrams);
+    }
+    if (p.concepts && p.concepts.length) body.appendChild(el("details.n-more.terms", null, [
+      el("summary", null, "Key concepts"),
+      el("ul.concepts", null, p.concepts.slice(0,5).map(function (c) { var g = K.define(c); return el("li", null, [el("b", null, cap(c)), g ? el("span", null, g.def) : ""]); }))
     ]));
     body.appendChild(el("nav.n-foot", { "aria-label": "Other works" }, [
       el("button.step", { type: "button", onclick: function () { K.go(nb.prev.id, true); } }, [el("span.k", null, "← Previous, " + nb.prev.id), el("span.v", null, nb.prev.short)]),
-      el("button.btn.mid", { type: "button", onclick: function () { K.back(); } }, "Back to room " + WORDS[p.pillar]),
+      el("button.btn.mid", { type: "button", onclick: function () { K.back(); } }, "Close project"),
       el("button.step", { type: "button", onclick: function () { K.go(nb.next.id, true); } }, [el("span.k", null, "Next, " + nb.next.id + " →"), el("span.v", null, nb.next.short)])
     ]));
+    attachEvidence(body,p);
+    addDefinitions(body);
     notice.appendChild(body);
     curl(notice);
     notice.scrollTop = 0;
@@ -1085,12 +1261,18 @@
       var was = notice.classList.contains("open");
       render(p);
       notice.classList.add("open");
+      if (jumpDiagram === p.id) {
+        jumpDiagram = null;
+        const dg = notice.querySelector(".dgfig, .tech");
+        if (dg) dg.scrollIntoView({block:"start"});
+      }
       if (!was && !K.thumb && !K.reducedMotion) { notice.classList.remove("enter"); void notice.offsetWidth; notice.classList.add("enter"); }
       document.documentElement.style.overflow = "hidden";
       main.inert = true; bar.inert = true;
       var h = document.getElementById("n-title"); if (h) h.focus({ preventScroll: true });
     },
     close: function () {
+      notice.querySelectorAll("video").forEach(v=>v.pause());
       notice.classList.remove("open", "enter");
       document.documentElement.style.overflow = "";
       main.inert = false; bar.inert = false;
@@ -1104,6 +1286,7 @@
   curl(document.getElementById("main"));
   if (Q.get("menu") === "open") menuBtn.click();
   setView(Q.get("view") === "list" ? "list" : "wall", true);
+  if(location.hash === "#method") methodMode(true);
   var hv = Q.get("hover");
   if (hv && K.get(hv)) {
     if (document.body.classList.contains("listview")) { preview(K.get(hv)); }
