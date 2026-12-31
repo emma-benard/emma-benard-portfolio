@@ -3,24 +3,6 @@
   var D = window.PORTFOLIO;
   var byId = {};
   D.projects.forEach(function (p) { byId[p.id] = p; p.code = (window.PORTFOLIO_CODE || {})[p.id] || p.code || []; });
-  // Only previously published files are available outside the local preview.
-  var PUBLISHED = ["s-P-01_cockpit_fake_data.png", "s-P-01_custom_menu.png", "s-P-01_dashboard_view.png", "s-P-01_executions_log.png",
-    "s-P-01_trigger_every_2_hours.png", "s-P-02_close_sheet.png", "s-P-05_gemini_extraction_fake_meeting.png",
-    "s-P-05_kanban_view_fake_data.png", "s-P-05_slack_recap_menu.png", "s-T-07_board_fictitious_topics.png"];
-  // Only the local file preview can load the separate media folder.
-  const preview = location.protocol === "file:" && location.pathname.endsWith("/Portfolio-Emma-V2/site/index.html");
-  D.projects.forEach(function (p) {
-    if (preview) {
-      (p.media || []).forEach(function (m) {
-        if (m.type === "shot" || m.type === "video") {
-          m.src = "../../Portfolio-Emma-Medias/" + m.src;
-          if (m.poster) m.poster = "../../Portfolio-Emma-Medias/" + m.poster;
-        }
-      });
-    } else {
-      p.media = (p.media || []).filter(m => PUBLISHED.includes(m.src.split("/").pop()));
-    }
-  });
   var LABELS = [
     ["problem", "Problem"], ["challenge", "The challenge"], ["approach", "How I handled it"], ["trigger", "Trigger"],
     ["how", "How it works"], ["safeguards", "Safeguards"], ["result", "Result"]

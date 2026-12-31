@@ -460,6 +460,7 @@
 <script src="editorial.js"></script>
 <script src="shared/diagrams.js"></script>
 <script src="shared/diagram.js"></script>
+<script src="evidence-excerpts.js"></script>
 <script src="shared/kit.js"></script>
 
 <script>
@@ -1130,7 +1131,7 @@
       const title=samples.every(x=>x.prompt)?"Agent instructions":samples.some(x=>x.prompt)?"Code & prompts":"Code excerpts";
       const section=el("details.n-more.terms.samples",null,[
         el("summary",null,[title,el("small",null,count+" "+(count===1?"excerpt":"excerpts"))]),
-        el("p.note",null,"Local preview · Selected excerpts in their original language. Identifying details have been removed."),
+        el("p.note",null,"Selected excerpts in their original language. Identifying details have been removed."),
         el("div.codes",null,samples.map(K.codeEl))
       ]);
       article.insertBefore(section,article.querySelector(".terms, .n-foot"));
@@ -1138,14 +1139,8 @@
       if(!nav.parentNode)header.append(nav);
     };
     addSamples();
-    if(sampleLoader&&!window.PORTFOLIO_CODE)sampleLoader.addEventListener("load",addSamples,{once:true});
   }
-  // The source archive and its derived samples stay outside the deployment tree.
-  let sampleLoader;
-  if(location.protocol==="file:" && location.pathname.endsWith("/Portfolio-Emma-V2/site/index.html")){
-    sampleLoader=el("script",{src:"../../Portfolio-Emma-Medias/excerpts.js"});
-    document.head.append(sampleLoader);
-  }
+
   function render(p) {
     var pl = K.pillar(p.pillar), nb = K.neighbours(p.id), a = art(p);
     notice.innerHTML = "";
